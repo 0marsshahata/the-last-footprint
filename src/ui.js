@@ -274,6 +274,7 @@ const STR = {
   teach3: { ar: '٥ دقايق: لعبة إنقاذ Spirit، و«من أثر لأثر»، واختبار «اتعلمت إيه؟» في الآخر.', en: '5 min: the “save Spirit” game, “From Footprint to Footprint” and the final “What did you learn?” quiz.' },
   teach4: { ar: 'دقيقتين: كل طالب يسيب أثره وياخد شهادته.', en: '2 min: each student leaves a footprint and gets a certificate.' },
   teachQ: { ar: 'أسئلة للنقاش:', en: 'Discussion questions:' },
+  teachPdf: { ar: 'حمّل دليل المدرس (PDF، صفحة عربي وصفحة إنجليزي)', en: 'Download the teacher guide (PDF, one page in Arabic, one in English)' },
   teachQ1: { ar: 'ليه الروفرز اشتغلت أطول بكتير من المخطط؟', en: 'Why did the rovers last so much longer than planned?' },
   teachQ2: { ar: 'إيه الفرق بين الحقيقة العلمية والقصة اللي بنحكيها عنها؟', en: 'What is the difference between a scientific fact and the story we tell about it?' },
   teachQ3: { ar: 'لو صممت روفر، هتعمل إيه عشان يعيش أطول؟', en: 'If you designed a rover, what would you do to make it last longer?' },

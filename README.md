@@ -57,6 +57,8 @@ The journey bar at the top shows your five footprints, and the ending shows thre
 
 Open **ⓘ → For teachers** for a 20-minute lesson plan and discussion questions. The site works in **Arabic and English**, on phones, tablets and computers.
 
+Printable **[teacher guide (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/teacher-guide.pdf)**: two A4 pages, one in Arabic and one in English, with the lesson plan, learning goals, discussion questions with answer notes, and a QR code to the site.
+
 ## Privacy and the learning data
 
 No accounts and no names. Only if the child ticks the box, the site sends their **age group** (for example 12–13) and their **answers** to the three “before” questions and the final quiz, anonymously, to the team’s own Google Sheet, so we can see what children actually learn and improve the project. The name typed on the certificate never leaves the device. Without the tick, nothing is sent.

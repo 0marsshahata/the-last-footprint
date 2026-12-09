@@ -1,7 +1,9 @@
 // AI disclosure (NASA Space Apps SI rules): written by Team 3M with AI coding assistance from Claude (Anthropic).
-import { TIMELINES, SOL18, QUIZ, CARDS, SOURCES, COMPARE, LAST } from './content.js';
+import { TIMELINES, SOL18, QUIZ, CARDS, SOURCES, COMPARE, LAST, SCIENCE } from './content.js';
 import { T } from './ui.js';
 import { srcButton } from './sources.js';
+import { GROUP, DATA_ENDPOINT, okGroup } from './learn.js';
+import { WORLD } from './worldid.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,9 +39,9 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
       <section class="ex-sec">
         <h3>${T('myLife', L)}</h3>
         <div class="life" role="img" aria-label="${esc(T('lifeAria', L).replace('{a}', num(tl.actual, L)).replace('{p}', num(tl.planned, L)))}">
-          <div class="life-track"><div class="life-fill"></div><div class="life-plan" style="inset-inline-start:${planPct}%"><i></i><span>${T('plannedStop', L)}</span></div></div>
-          <div class="life-legend"><span>${T('planned', L)}: <b>${num(tl.planned, L)}</b> ${tl.unit[L]}</span><span>${T('actual', L)}: <b>${num(tl.actual, L)}</b> ${tl.unit[L]}</span></div>
-          <p class="life-x">${T('timesLonger', L).replace('{n}', num(times, L))}</p>
+          <div class="life-track"><div class="life-fill"></div><div class="life-plan" style="inset-inline-start:${planPct}%"><i></i><span>${tl.labels ? tl.labels.stop[L] : T('plannedStop', L)}</span></div></div>
+          <div class="life-legend"><span>${tl.labels ? tl.labels.planned[L] : T('planned', L)}: <b>${num(tl.planned, L)}</b> ${tl.unit[L]}</span><span>${tl.labels ? tl.labels.actual[L] : T('actual', L)}: <b>${num(tl.actual, L)}</b> ${tl.unit[L]}</span></div>
+          <p class="life-x">${tl.note ? esc(tl.note[L]) : T('timesLonger', L).replace('{n}', num(times, L))}</p>
         </div>
         <ol class="tl">${items}</ol>
       </section>`;
@@ -197,14 +199,73 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
   cmp.querySelector('.cmp-close').addEventListener('click', closeCompare);
   cmp.addEventListener('click', (e) => { if (e.target === cmp) closeCompare(); });
 
+  // ---------- group results (anonymous averages for a class or test group) ----------
+  const R = { code: GROUP, state: 'idle', data: null };
+  const siteURL = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  const pct = (x) => Math.round(x * 100);
+  const pc = (x, L) => (L === 'ar' ? `${num(pct(x), L)}٪` : `${pct(x)}%`);
+  function bar(v, max, cls) { return `<span class="r-bar ${cls}" style="--w:${Math.max(0, Math.min(1, v / max)) * 100}%"></span>`; }
+  function resultsOut(L) {
+    if (R.state === 'loading') return `<p class="small">${T('resLoading', L)}</p>`;
+    if (R.state === 'error') return `<p class="r-err">${T('resErr', L)}</p>`;
+    if (R.state === 'bad') return `<p class="r-err">${T('resBad', L)}</p>`;
+    if (R.state !== 'ok' || !R.data) return '';
+    const d = R.data;
+    if (!d.enough) return `<p class="small">${T('resFew', L).replace('{n}', num(d.n || 0, L)).replaceAll('{m}', num(3, L))}</p>`;
+    const f2 = (x) => (L === 'ar' ? Number(x).toLocaleString('ar-EG', { maximumFractionDigits: 1 }) : Number(x).toLocaleString('en-US', { maximumFractionDigits: 1 }));
+    const qs = d.perQ.map((q, i) => `<li><span class="r-q">${L === 'ar' ? 'س' : 'Q'}${num(i + 1, L)}</span>
+      <span class="r-pair">${q.before == null ? '' : `<span class="r-line">${bar(q.before, 1, 'b')}<i>${pc(q.before, L)}</i></span>`}<span class="r-line">${bar(q.after, 1, 'a')}<i>${pc(q.after, L)}</i></span></span></li>`).join('');
+    return `<div class="r-out">
+      <div class="r-stats"><div><b>${num(d.n, L)}</b><span>${T('resKids', L)}</span></div><div><b>${num(d.finished, L)}</b><span>${T('resDone', L)}</span></div><div><b>${d.gain >= 0 ? '+' : ''}${f2(d.gain)}</b><span>${T('resGain', L)}</span></div></div>
+      <p class="r-h">${T('resSame', L)}</p>
+      <div class="r-ba"><span>${T('resBefore', L)}</span>${bar(d.before, 3, 'b')}<i>${f2(d.before)}</i></div>
+      <div class="r-ba"><span>${T('resAfter', L)}</span>${bar(d.after, 3, 'a')}<i>${f2(d.after)}</i></div>
+      ${d.finalAvg == null ? '' : `<p class="r-h">${T('resFinal', L)}: <b>${f2(d.finalAvg)}</b></p>`}
+      <p class="r-h">${T('resPerQ', L)}</p>
+      <div class="r-key"><span><i class="b"></i>${T('resBefore', L)}</span><span><i class="a"></i>${T('resAfter', L)}</span></div>
+      <ul class="r-qs">${qs}</ul>
+      <p class="small">${T('resNote', L)}</p></div>`;
+  }
+  function resultsHTML(L) {
+    const link = R.code ? `${siteURL()}?${WORLD !== 'mars' ? 'w=' + WORLD + '&' : ''}group=${encodeURIComponent(R.code)}` : '';
+    return `<section class="res" aria-labelledby="res-h"><h3 id="res-h">${T('resTitle', L)}</h3><p class="small">${T('resIntro', L)}</p>
+      <form class="res-form" data-res novalidate><label for="res-code">${T('resCode', L)}</label>
+        <div class="res-row"><input id="res-code" dir="ltr" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KFS-5A" value="${esc(R.code)}"><button type="submit" class="btn">${T('resShow', L)}</button></div></form>
+      ${link ? `<p class="res-link"><span>${T('resLink', L)}</span> <code dir="ltr" translate="no">${esc(link)}</code> <button type="button" class="btn" data-copy="${esc(link)}">${T('resCopy', L)}</button></p>` : ''}
+      <div id="res-out" aria-live="polite">${resultsOut(L)}</div></section>`;
+  }
+  async function loadResults(code) {
+    R.code = code;
+    if (!okGroup(code)) { R.state = 'bad'; renderAbout(); return; }
+    R.state = 'loading'; R.data = null; renderAbout(); focusRes();
+    try {
+      const r = await fetch(`${DATA_ENDPOINT}?group=${encodeURIComponent(code)}${WORLD !== 'mars' ? '&world=' + WORLD : ''}`, { cache: 'no-store' });
+      const d = await r.json();
+      if (d.group !== code) throw new Error('mismatch');
+      R.data = d; R.state = 'ok';
+    } catch { R.state = 'error'; }
+    if (!about.hidden && aboutTab === 'teacher') { renderAbout(); focusRes(); }
+  }
+  const focusRes = () => aboutBody.querySelector('#res-code')?.focus({ preventScroll: true });
+  aboutBody.addEventListener('submit', (e) => {
+    if (!e.target.closest('[data-res]')) return;
+    e.preventDefault();
+    loadResults(String(aboutBody.querySelector('#res-code').value || '').trim().toUpperCase());
+  });
+  aboutBody.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = T('resCopied', getLang()); } catch { /* clipboard blocked: the link is visible to copy by hand */ }
+  });
+
   // ---------- About / sources / teachers / AI ----------
   let aboutTab = 'project';
   function renderAbout() {
     const L = getLang();
-    const tabs = ['project', 'teacher', 'sources', 'ai'];
+    const tabs = ['project', 'science', 'teacher', 'sources', 'ai'];
     const content = {
       project: `<p>${T('aboutP1', L)}</p><p>${T('aboutP2', L)}</p><ul>${['aboutL8', 'aboutL1', 'aboutL5', 'aboutL6', 'aboutL2', 'aboutL3', 'aboutL7', 'aboutL4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul><p class="team">${T('teamLine', L)}</p>`,
-      teacher: `<p>${T('teachP1', L)}</p><ol>${['teach1', 'teach2', 'teach3', 'teach4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ol><p>${T('teachQ', L)}</p><ul>${['teachQ1', 'teachQ2', 'teachQ3', 'teachQ4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul><p><a class="btn pdf" href="assets/teacher-guide.pdf" target="_blank" rel="noopener" download>${T('teachPdf', L)}</a></p>`,
+      science: `<p>${T('sciIntro', L)}</p><ul class="sci">${SCIENCE.map((d) => `<li><h4>${esc(d.t[L])} <span class="by" dir="ltr">${esc(d.by)}</span></h4><p><span class="u">${T('sciUse', L)}</span> ${esc(d.use[L])}</p><ul class="sci-links" dir="ltr">${d.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></li>`).join('')}</ul><p class="sci-facts">${T('sciFacts', L)} <a href="https://github.com/0marsshahata/the-last-footprint/blob/main/FACT-CHECK.md" target="_blank" rel="noopener">${T('sciFactsLink', L)}</a></p><p class="small">${T('sciOther', L)}</p>`,
+      teacher: `<p>${T('teachP1', L)}</p><ol>${['teach1', 'teach2', 'teach3', 'teach4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ol><p>${T('teachQ', L)}</p><ul>${['teachQ1', 'teachQ2', 'teachQ3', 'teachQ4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul><p><a class="btn pdf" href="assets/teacher-guide.pdf" target="_blank" rel="noopener" download>${T('teachPdf', L)}</a></p>${resultsHTML(L)}`,
       sources: `<ul class="src">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="small">${T('factNote', L)}</p>`,
       ai: `<p>${T('aiP1', L)}</p><ul>${['ai1', 'ai2', 'ai3', 'ai4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul>`,
     };
@@ -217,7 +278,7 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
   // arrow keys move between the tabs (WAI-ARIA tabs pattern)
   aboutBody.addEventListener('keydown', (e) => {
     if (!e.target.closest('[role=tab]') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-    const tabs = ['project', 'teacher', 'sources', 'ai']; const rtl = document.documentElement.dir === 'rtl';
+    const tabs = ['project', 'science', 'teacher', 'sources', 'ai']; const rtl = document.documentElement.dir === 'rtl';
     const step = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
     aboutTab = tabs[(tabs.indexOf(aboutTab) + step + tabs.length) % tabs.length]; renderAbout();
     aboutBody.querySelector(`[data-tab="${aboutTab}"]`)?.focus(); e.preventDefault();
@@ -234,6 +295,7 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
 
   return {
     open, close, openAbout, closeAbout,
+    openResults(code) { aboutTab = 'teacher'; openAbout(); if (code) loadResults(code); },
     refresh() { if (!sheet.hidden) render(); if (!about.hidden) renderAbout(); if (!game.hidden) renderGame(); if (!cmp.hidden) renderCompare(); },
     get isOpen() { return !sheet.hidden || !game.hidden || !about.hidden || !cmp.hidden; },
   };

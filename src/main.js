@@ -1,4 +1,7 @@
 // AI disclosure (NASA Space Apps SI rules): written by Team 3M with AI coding assistance from Claude (Anthropic).
+import { CFG } from './worlds.js'; // first: swaps in the Moon / deep-space stories before anything is built
+import { WORLD, IS_MARS } from './worldid.js';
+import { buildHardware } from './hardware.js';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -30,6 +33,8 @@ const params = new URLSearchParams(location.search);
 const DT_MAX = Number(params.get('dtmax')) || 1 / 20;
 const DEBUG = params.has('debug') || location.hash.includes('debug');
 const VOICE_FILES = !params.has('nofiles'); // ?nofiles tests the device-voice fallback
+// SOL's recorded lines: the Moon and deep space have their own take on the lines they rewrite (sol_moon_guideHello_ar.mp3)
+const solFile = (k, L = S.lang) => `audio/v/sol_${CFG?.strings?.[k] ? WORLD + '_' : ''}${k}_${L}.mp3`;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('reduced');
 const isMobile = Math.min(window.innerWidth, window.innerHeight) < 600 || /Android|iPhone|iPad/i.test(navigator.userAgent);
 
@@ -46,15 +51,18 @@ const speech = createSpeech(audio);
 // "before we start" questions + the anonymous, opt-in learning data
 // Ghost Hardware Atlas: the first choice on the home screen (Mars opens the experience)
 document.body.classList.add('atlas-on');
+document.body.dataset.world = WORLD;
+if (!IS_MARS && params.has('go')) document.body.classList.remove('atlas-on'); // arrived from another world's Atlas: go straight in
 const atlas = createAtlas({
   getLang: () => S.lang,
   onMars: () => {
-    if (VOICE_FILES) speech.preload(['solPre', 'guideHello', 'guideChoose'].map((k) => `audio/v/sol_${k}_${S.lang}.mp3`));
+    if (VOICE_FILES) speech.preload(['solPre', 'guideHello', 'guideChoose'].map((k) => solFile(k)));
     document.body.classList.remove('atlas-on'); audio.beep(1); requestAnimationFrame(() => $('#go-warp').focus({ preventScroll: true })); },
+  onQuiz: (i, ok) => audio.beep(ok ? 2 : 0),
 });
 $('#atlas-back').addEventListener('click', () => { document.body.classList.add('atlas-on'); requestAnimationFrame(() => $('#atlas .atlas-card')?.focus({ preventScroll: true })); });
 const learn = createLearn({ getLang: () => S.lang, audio,
-  onOpen: () => speech.speak({ file: VOICE_FILES ? `audio/v/sol_solPre_${S.lang}.mp3` : null, lang: S.lang, role: 'sol', text: ttsText(T('solPre', S.lang), S.lang) }),
+  onOpen: () => speech.speak({ file: VOICE_FILES ? solFile('solPre') : null, lang: S.lang, role: 'sol', text: ttsText(T('solPre', S.lang), S.lang) }),
   onQuestions: () => speech.stop(),
   onClose: () => speech.stop() });
 
@@ -135,7 +143,7 @@ const world = buildWorld(scene, quality);
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader: `uniform vec3 uSun; varying vec3 vD;
       void main(){ float y = vD.y;
-        vec3 ground = vec3(0.30,0.15,0.08); vec3 hor = vec3(0.85,0.58,0.40); vec3 zen = vec3(0.30,0.20,0.17);
+        vec3 ground = ${IS_MARS ? 'vec3(0.30,0.15,0.08)' : 'vec3(0.16,0.16,0.16)'}; vec3 hor = ${IS_MARS ? 'vec3(0.85,0.58,0.40)' : 'vec3(0.42,0.43,0.46)'}; vec3 zen = ${IS_MARS ? 'vec3(0.30,0.20,0.17)' : 'vec3(0.03,0.035,0.05)'};
         vec3 c = y < 0.0 ? mix(hor*0.7, ground, smoothstep(0.0,-0.5,y)) : mix(hor, zen, smoothstep(0.0,0.7,y));
         float s = max(dot(vD, uSun), 0.0); c += vec3(0.55,0.70,0.95)*pow(s,10.0)*1.2 + vec3(4.0,3.4,2.8)*pow(s,300.0);
         gl_FragColor = vec4(c,1.0); }`,
@@ -220,8 +228,19 @@ let merTpl = null; // the raw rover model, reused for Spirit on the landing peta
 // on a web server the compressed model starts downloading at once, in parallel with everything else;
 // from a double-clicked file (no server) it comes from models/mer-model.js instead
 const HTTP = /^https?:$/.test(location.protocol);
-const merBuf = HTTP ? fetch('models/MER.glb').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : Promise.resolve(null);
+const merBuf = HTTP && IS_MARS ? fetch('models/MER.glb').then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null) : Promise.resolve(null);
 async function loadRovers() {
+  if (!IS_MARS) {
+    buildHardware(WORLD).forEach((r, i) => {
+      r.data = ROVERS[i];
+      r.pivot.rotation.y = r.baseYaw = [0.25, -0.2, -0.5][i];
+      r.yaw = r.pivot.rotation.y; r.yawVel = 0; r.wakeT = -1; r.baseY = r.pivot.position.y;
+      scene.add(r.pivot); rovers.push(r);
+    });
+    const withEnv0 = (root) => root.traverse((o) => { if (o.isMesh) [o.material].flat().forEach((m) => { if (m.isMeshStandardMaterial) { m.envMap = envTex; m.envMapIntensity = 0.45; m.needsUpdate = true; } }); });
+    rovers.forEach((r) => withEnv0(r.model)); withEnv0(glove.root);
+    return;
+  }
   let tpl;
   try { const buf = await merBuf; if (buf) tpl = await parseMER(buf); } catch (err) { console.warn('MER.glb failed, trying the embedded copy', err); }
   if (!tpl) {
@@ -262,15 +281,15 @@ function shotFor(i, out, look) {
   const r = rovers[i];
   const isSoj = r.id === 'sojourner';
   const portrait = innerWidth < innerHeight;
-  let D = isSoj ? 1.9 : 5.4;
+  let D = r.camD ?? (isSoj ? 1.9 : 5.4);
   if (portrait) D *= 1.35;
   const push = r.push ?? 1;
   const lift = D * 0.075; // look a little below the rover so it sits in the upper part of the frame, clear of the UI
   D *= push;
   const a = 0.38;
   const base = r.pivot.position;
-  look.set(base.x, base.y + r.height * (isSoj ? 0.42 : 0.5) - lift, base.z);
-  out.set(base.x + Math.sin(a) * D, look.y + D * (isSoj ? 0.3 : 0.17) + (1 - push) * -0.3 * (isSoj ? 0.3 : 1), base.z + Math.cos(a) * D);
+  look.set(base.x, base.y + r.height * (r.lookK ?? (isSoj ? 0.42 : 0.5)) - lift, base.z);
+  out.set(base.x + Math.sin(a) * D, look.y + D * (r.camUp ?? (isSoj ? 0.3 : 0.17)) + (1 - push) * -0.3 * (isSoj ? 0.3 : 1), base.z + Math.cos(a) * D);
   // in landscape the glove sits bottom-right, so shift the frame so the rover sits slightly left of centre
   if (!portrait) { const side = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)); out.addScaledVector(side, D * 0.07); look.addScaledVector(side, D * 0.07); }
 }
@@ -294,7 +313,7 @@ const home = {
   root: $('#home'), slot: $('#title-slot'), days: $('#c-days'), clock: $('#c-clock'), labels: $('#labels'),
   warp: $('#go-warp'), exp: $('#go-exp'), els: [],
 };
-const LAST_CONTACT = Date.UTC(2010, 2, 22);
+const LAST_CONTACT = CFG ? CFG.silentSince : Date.UTC(2010, 2, 22);
 const fmt = (n, L) => (L === 'ar' ? n.toLocaleString('ar-EG') : n.toLocaleString('en-US'));
 function renderCounter() {
   const ms = Date.now() - LAST_CONTACT;
@@ -321,6 +340,7 @@ function renderSiteStatus() {
   const st = opening.siteStatus();
   st.forEach((x, i) => {
     const el = home.els[i]; if (!el) return;
+    if (WORLD === 'space') { el.querySelector('.when').textContent = ''; return; }
     const h = Math.floor(x.hour), m = Math.floor((x.hour % 1) * 60);
     const t = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     const tt = S.lang === 'ar' ? t.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : t;
@@ -423,7 +443,7 @@ function showLine(i, n) {
   if (VOICE_FILES) {
     const next = [`audio/v/${r.id}_${n + 2}_${L}.mp3`];
     // waking the last rover leads straight into the ending: have SOL's lines ready
-    if (S.awake.every(Boolean)) next.push(...['endA', 'endB', 'endChain'].map((k) => `audio/v/sol_${k}_${L}.mp3`));
+    if (S.awake.every(Boolean)) next.push(...['endA', 'endB', 'endChain'].map((k) => solFile(k, L)));
     if (n + 1 < r.data.lines.length) speech.preload(next); else speech.preload(next.slice(1));
   }
   const voiced = speech.speak({ ...job, file: VOICE_FILES ? `audio/v/${r.id}_${n + 1}_${L}.mp3` : null, lang: L, role: r.id, text: ttsText(L === 'ar' ? (line.tts_ar || line.ar) : line.en, L) });
@@ -627,6 +647,7 @@ function update(dt, time) {
       if (r.wakeT < 2.5) shadowFrames = 1;
       if (r.wakeT > 3) { r.wakeT = -2; }
     }
+    r.onAwake?.(S.awake[i] ? Math.min(1, r.wakeT < 0 ? 1 : r.wakeT / 1.6) : 0);
     if (S.awake[i]) {
       // gentle idle "breathing": mast scan is baked into the mesh, so sway the whole rover slightly
       if (!drag || i !== S.focus) r.yawVel *= Math.pow(0.04, dt);
@@ -760,20 +781,23 @@ async function boot() {
   $('#signal').classList.add('ready');
   $('#start').disabled = false;
   window.__tlf.ready = true;
+  autoStart();
   // the surface (rovers, terrain) loads in the background while the opening plays
   await loadRovers();
-  edl = buildEDL(scene, { rover: merTpl, env: envTex });
+  if (IS_MARS) edl = buildEDL(scene, { rover: merTpl, env: envTex });
   renderTag();
   camera.position.copy(cam.pos); camera.lookAt(cam.look);
   await compileHidden(scene, camera);
   S.surfaceReady = true;
   window.__tlf.surfaceReady = true;
-  later(2, () => loadEarth().catch(() => {}));
+  later(2, () => loadEarth().then(() => { if (WORLD === 'moon') world.setEarth?.(window.EARTH_DAY_B64); }).catch(() => {}));
   // after the first visit the site opens from the device (and works offline): see sw.js
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || params.has('sw')) && !params.has('test')) navigator.serviceWorker.register('sw.js').catch(() => {});
   home.warp.classList.remove('loading');
   if (pendingWarp) startWarp(pendingWarp);
 }
+// arriving from another world's Atlas card (?go): the signal was already received there
+function autoStart() { if (!IS_MARS && params.has('go') && !S.started && $('#start') && !$('#start').disabled) receiveSignal(); }
 
 function receiveSignal() {
   if (S.started) return; S.started = true;
@@ -794,7 +818,7 @@ const guideUI = {
   typing: { full: '', shown: 0, acc: 0 }, after: null, selected: null,
 };
 // SOL's lines that have a recorded voice (tools/lines.mjs renders exactly these)
-const SOL_VOICED = new Set(['guideHello', 'guideChoose', 'guide_sojourner', 'guide_spirit', 'guide_opportunity', 'endA', 'endB', 'endC',
+const SOL_VOICED = new Set(['guideHello', 'guideChoose', ...ROVERS.map((r) => `guide_${r.id}`), 'endA', 'endB', 'endC',
   'expHello', 'expPad', 'expLaunched', 'expCruise1', 'expCruise2', 'expMars', 'expApproach', 'expEntry', 'expEntryOk',
   'edlChute', 'edlEarly', 'edlChuteLate', 'edlChuteOk', 'edlBags', 'edlBagsEarly', 'edlBagsLate', 'edlBagsOk', 'edlBounce', 'edlOpened', 'edlNow',
   'solPre', 'endChain', 'solQuiz']);
@@ -806,15 +830,16 @@ const SOL_EXP = ['expHello', 'expPad', 'expLaunched', 'expCruise1', 'expCruise2'
   'edlChute', 'edlEarly', 'edlChuteLate', 'edlChuteOk', 'edlBags', 'edlBagsEarly', 'edlBagsLate', 'edlBagsOk', 'edlBounce', 'edlOpened', 'edlNow'];
 function prefetchVoices(what = 'all', i = 0) {
   if (!VOICE_FILES) return;
-  const sol = (keys) => keys.map((k) => vfile('sol_' + k));
+  const sol = (keys) => keys.map((k) => solFile(k));
+  const exp = IS_MARS ? SOL_EXP : []; // the launch and landing game is Mars only
   if (what === 'rover') { speech.prefetch(roverVoice(i).map(vfile), true); return; }
-  if (what === 'exp') { speech.prefetch(sol(SOL_EXP), true); return; }
+  if (what === 'exp') { speech.prefetch(sol(exp), true); return; }
   speech.prefetch([
-    ...sol(['solPre', 'guideHello', 'guideChoose', 'guide_sojourner', 'guide_spirit', 'guide_opportunity', 'expHello', 'expPad']),
+    ...sol(['solPre', 'guideHello', 'guideChoose', ...ROVERS.map((r) => `guide_${r.id}`), ...exp.slice(0, 2)]),
     ...[0, 1, 2].map((r) => vfile(roverVoice(r)[0])),
     ...[0, 1, 2].flatMap((r) => roverVoice(r).slice(1).map(vfile)),
     ...sol(['endA', 'endB', 'endChain', 'solQuiz', 'endC']),
-    ...sol(SOL_EXP),
+    ...sol(exp),
   ]);
 }
 function guideSay(key, then) {
@@ -824,7 +849,7 @@ function guideSay(key, then) {
     onProgress: (f) => { if (guideUI.typing.job === job) guideUI.typing.progress = f; },
     onEnd: () => { if (guideUI.typing.job === job) guideUI.typing.spoken = true; },
   };
-  const voiced = speech.speak({ ...job, file: VOICE_FILES && SOL_VOICED.has(key) ? `audio/v/sol_${key}_${S.lang}.mp3` : null, lang: S.lang, role: 'sol', text: ttsText(full, S.lang) });
+  const voiced = speech.speak({ ...job, file: VOICE_FILES && SOL_VOICED.has(key) ? solFile(key) : null, lang: S.lang, role: 'sol', text: ttsText(full, S.lang) });
   guideUI.typing = makeTyping(full, voiced, S.lang, 1.04);
   Object.assign(guideUI.typing, { key, job, spoken: !voiced, el, then, stage: S.stage });
   el.textContent = reduceMotion ? full : '';
@@ -875,6 +900,14 @@ function renderGhostChips() {
   $('#ghost-chips').innerHTML = ATLAS.mars.map((g) => `<button type="button" data-ghost="${g.id}" aria-haspopup="dialog">${g.name}</button>`).join('');
 }
 renderGhostChips();
+// the Moon and deep space: their own three names on the chips and the hall buttons; Mars-only parts hidden
+if (!IS_MARS) {
+  guideUI.chips.innerHTML = SITES.map((x) => `<button type="button" data-site="${x.id}" aria-pressed="false"><b>${x.name}</b><small>${x.year}</small></button>`).join('');
+  guideUI.chips.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => selectSite(b.dataset.site)));
+  ui.nav.querySelectorAll('button').forEach((b, i) => { b.querySelector('b').textContent = ROVERS[i].name; b.querySelector('small').textContent = SITES[i].year; });
+  $('#ghost-row').style.display = 'none';
+  home.exp.closest('.portal').style.display = 'none';
+}
 $('#ghost-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-ghost]'); if (b) selectSite('ghost:' + b.dataset.ghost); });
 guideUI.back.addEventListener('click', backHome);
 guideUI.land.addEventListener('click', () => { if (guideUI.selected) startWarp(guideUI.selected); });
@@ -925,7 +958,7 @@ canvas.addEventListener('pointercancel', endGlobe);
 
 function enterSurface() {
   setStage('surface');
-  audio.setAmbient('mars');
+  audio.setAmbient(IS_MARS ? 'mars' : 'space');
   S.mode = 'intro';
   // start high in the sky, as if still falling, then glide down to the focused rover
   const r = rovers[S.focus];
@@ -1094,7 +1127,7 @@ function startEDL() {
   guide.hide(); opening.camera.add(guide.root);
   rovers.forEach((r) => { r.pivot.visible = false; });
   shadowFrames = 2;
-  audio.setAmbient('mars');
+  audio.setAmbient(IS_MARS ? 'mars' : 'space');
   edl.start(onEDLEvent);
   setStep(4); renderExpHUD(true);
   setExpButton('chute', 'tap', () => { const r = edl.press(); if (r === 'early') guideSay('edlEarly'); });
@@ -1144,7 +1177,7 @@ function leaveExpedition(where) {
     S.focus = 1;
     if (where === 'land') { enterSurface(); return; }
     // straight from the landing: a short glide to Spirit as it is today
-    setStage('surface'); audio.setAmbient('mars');
+    setStage('surface'); audio.setAmbient(IS_MARS ? 'mars' : 'space');
     S.mode = 'intro';
     const r = rovers[1];
     cam.pos.set(r.pivot.position.x + 7, r.pivot.position.y + 6, r.pivot.position.z + 14);
@@ -1375,7 +1408,6 @@ if (bench.on) runBench();
 window.__tlf = {
   ready: false, surfaceReady: false, S, rovers, renderer, focusRover, opening, receiveSignal, startWarp, setStage,
   selectSite, enterPick, backHome, audio, speech, explore, finale, learn, goEnding, replay, renderJourney,
-  startExpedition: () => startExpedition(), get xp() { return xp; }, get expd() { return expd; }, get edl() { return edl; }, expPress: (d) => expPress(d), leaveExpedition: (w) => leaveExpedition(w),
   goSurface: () => { S.started = true; document.body.classList.add('started'); enterSurface(); },
   wakeNow: () => { if (S.mode === 'hall' && !S.awake[S.focus]) { S.charge = 1; firePulse(); } },
 };

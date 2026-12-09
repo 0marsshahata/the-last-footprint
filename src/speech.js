@@ -10,6 +10,13 @@ const ROLES = {
   sojourner: { pref: ['Salma', 'Zariyah', 'Hoda'], gender: 'f', pitch: 1.2, rate: 1.02 },
   spirit: { pref: ['Shakir', 'Hamed', 'Naayf'], gender: 'm', pitch: 0.95, rate: 0.98 },
   opportunity: { pref: ['Shakir', 'Hamed', 'Naayf'], gender: 'm', pitch: 0.78, rate: 0.95 },
+  // the Moon and deep space
+  surveyor3: { pref: ['Shakir', 'Hamed', 'Naayf'], gender: 'm', pitch: 1.05, rate: 1.0 },
+  eagle: { pref: ['Shakir', 'Hamed', 'Naayf'], gender: 'm', pitch: 0.85, rate: 0.97 },
+  lrv: { pref: ['Salma', 'Zariyah', 'Hoda'], gender: 'f', pitch: 1.25, rate: 1.05 },
+  pioneer10: { pref: ['Salma', 'Zariyah', 'Hoda'], gender: 'f', pitch: 0.85, rate: 0.94 },
+  near: { pref: ['Salma', 'Zariyah', 'Hoda'], gender: 'f', pitch: 1.25, rate: 1.04 },
+  dawn: { pref: ['Salma', 'Zariyah', 'Hoda'], gender: 'f', pitch: 1.0, rate: 0.98 },
 };
 const EN_PREF = { m: ['Guy', 'Andrew', 'Christopher', 'Eric', 'David', 'Google US English'], f: ['Aria', 'Jenny', 'Ava', 'Emma', 'Zira', 'Google US English'] };
 

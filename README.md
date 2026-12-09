@@ -2,7 +2,11 @@
 
 **A mission may end, but its footprint remains.**
 
-An interactive 3D story for students aged 10–15 about three NASA rovers that finished their missions and stayed on Mars: **Sojourner** (1997), **Spirit** (2004) and **Opportunity** (2004).
+An interactive 3D story for students aged 10–15 about NASA machines that finished their missions and stayed where they are, in three worlds:
+
+- **Mars:** the rovers **Sojourner** (1997), **Spirit** (2004) and **Opportunity** (2004).
+- **The Moon:** **Surveyor 3** (1967), Apollo 11's **Eagle** (1969) and the **Apollo 17 rover** (1972), the last human footprint.
+- **Deep space:** **Pioneer 10** (1972), **NEAR Shoemaker** (on asteroid Eros, 2001) and **Dawn** (still circling Ceres).
 
 Built by **Team 3M** for **NASA Space Apps Challenge 2026 · Kafr El Sheikh**, challenge *“Abandoned but not Forgotten”*.
 
@@ -11,15 +15,70 @@ English by default; Arabic is one tap away (the language button), or open https:
 
 ---
 
+## For judges: see it in 3 minutes
+
+| Minute | Do this | What it shows |
+|---|---|---|
+| 0:00 | Open the **[live site](https://0marsshahata.github.io/the-last-footprint/)** on a phone or laptop, tap the signal, choose **Mars → Instant Warp** | Mars lit by the Sun as it is *right now* (NASA Mars24 algorithm), a live “Spirit has been silent for …” counter |
+| 0:45 | Pick a landing site, **press and hold** to wake the rover, then open **Explore** | Each line is labelled **Fact** or **Story**; every Fact has a **Source** button to the NASA page |
+| 1:45 | Back on the home screen (**Start** button), choose **The Moon** or **Deeper in space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
+| 2:15 | **ⓘ → Science & data**, then **ⓘ → For teachers** | The NASA data behind every part, and the teacher tools (lesson plan, group link, anonymous class results) |
+| 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 101 checked items against 96 sources (84 from NASA/JPL); how the project sustains itself |
+
+Works in **Arabic and English**, on phones, tablets and computers, and offline after the first visit. No sign-up, no names.
+
+## NASA data and resources we used
+
+| NASA resource | Where it is in the site |
+|---|---|
+| **NASA 3D Resources** — Mars Exploration Rover model | Spirit and Opportunity in 3D (compressed to about 1 MB) |
+| **NASA GISS Mars24** sunclock algorithm (Allison & McEwen 2000) | Live day/night and local time at each landing site, and the “silent for” counters |
+| **NASA/JPL Photojournal** — PIA05547, PIA12205, PIA22908, PIA00971 | Earth seen from Mars, Spirit at Troy from orbit (HiRISE), Opportunity’s last panorama, Sojourner’s last picture |
+| **NASA/JPL Photojournal** — PIA00405, PIA00407, PIA21906 | The Moon, Mars and Ceres cards of the Atlas |
+| **NASA Blue Marble / Black Marble** (NASA Earth Observatory) | Earth in the Expedition (launch and cruise) |
+| **NASA NSSDCA** master catalog | Every machine in the Ghost Hardware Atlas (Viking, Phoenix, InSight, Apollo, Pioneer, Dawn, …) |
+| **NASA mission pages and JPL news** | Every date and number the rovers say; Apollo 17 facts (NASA history features) |
+| **NASA APOD / Lunar Reconnaissance Orbiter** (NASA/GSFC/ASU) | What the Apollo 11, 12 and 17 sites look like today, tracks included |
+| **NASA Science, NASA History and JPL mission pages** for Surveyor 3, Apollo 11, 12 and 17, Pioneer 10, NEAR Shoemaker, Dawn, Artemis II and Psyche | Every fact the Moon and deep-space machines say |
+
+## Testing with children (pilot kit)
+
+- Each test group gets its own link, for example `…/the-last-footprint/?group=FAM1`. Children answer three questions **before**, play, and answer them again **after** (only if a parent agrees and the child ticks the box).
+- The teacher (or our team) opens **ⓘ → For teachers → Your group’s results**, types the code, and sees the averages: before vs after, the gain, and each question. Results appear only once **3 or more** children have finished, and never with names.
+- We are testing first with children of our families and friends, with parents’ written consent: **[consent form and test steps (PDF, Arabic)](https://0marsshahata.github.io/the-last-footprint/assets/parent-consent-and-test-steps.pdf)**. The same kit is ready for a school pilot.
+
+## Early results (real visitors, before the pilot)
+
+From 18 November to 4 December 2026, **9 visitors finished the whole journey** with the anonymous data box ticked (8 of them aged 15 or under; our own team test is left out). On the same three questions asked before and after:
+
+| Measure | Result |
+|---|---|
+| Average on the same 3 questions | 1.8 / 3 before → **2.3 / 3 after** |
+| Visitors who improved / stayed the same / dropped | 6 / 2 / 1 |
+| Final five-question quiz, average | 3.8 / 5 |
+
+This is a small, self-selected group with no control group, so we read it as a first signal, not proof. It is why we built the group links and the results panel: the next step is a proper before/after pilot with whole groups of children.
+
+## Business model (summary)
+
+**Free for every child. Paid for by institutions.** Schools buy a yearly package (hypothesis: **EGP 50 per student**, about the price of one month on other Egyptian learning platforms), plus workshops for clubs and science centres, and chapter or video sponsorships. Each paying school funds the same package for one public school. The site costs almost nothing to run (a static site on GitHub Pages, voices generated once). A natural partner is the **Egyptian Space Agency**, which runs school visits and a summer training for students aged 12–17; we have not contacted them yet. Full canvas, market numbers and sources: **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)**.
+
+## What comes next
+
+- A **live rover tracker**: today’s position and last photo of Curiosity and Perseverance from NASA’s public data, next to the silent rovers.
+- Real **traverse maps** of each rover’s drive, **badges**, more quizzes, and a short “today’s footprint” fact.
+- Recorded voices for the Moon and deep-space machines (they use the device's voice for now), and more machines in each world.
+- **Ask SOL**: a question box for children, starting with checked answers written by the team.
+
 ## The Ghost Hardware Atlas (the first screen)
 
-The site opens on a small atlas of machines people sent out and left behind, in three worlds:
+The site opens on an atlas of machines people sent out and left behind, in three worlds. Each world is the same experience: a 3D globe or map lit as it is today, SOL the guide, three machines to wake with the Power Pulse, their stories (every line labelled **Fact** or **Story**, every Fact with a **Source**), Explore, the mission chain, a quiz and a certificate.
 
-- **Mars** — the full experience below. On the landing-site globe, grey “ghost” pins also mark the other Mars machines that are still there: Viking 1 and 2, the Pathfinder lander, Phoenix, InSight and Ingenuity.
-- **The Moon** — *coming soon*: Apollo 11’s Eagle descent stage, the three Lunar Roving Vehicles, the ALSEP science stations, Surveyor 1 and Surveyor 3.
-- **Deeper in space** — *coming soon*: Pioneer 10 and 11, Dawn (still circling Ceres), NEAR Shoemaker (on asteroid Eros) and Kepler.
+- **Mars** — the full experience below, including the Immersive Expedition. On the landing-site globe, grey “ghost” pins also mark the other Mars machines that are still there: Viking 1 and 2, the Pathfinder lander, Phoenix, InSight and Ingenuity.
+- **The Moon** — a Moon globe lit by today's lunar phase, then the grey valley floor with Earth in the black sky. Wake **Surveyor 3** (the robot that dug the Moon's soil before people came, and the only robot ever visited by astronauts), **Eagle** (Apollo 11, the first humans, and the laser mirror still in use) and the **Apollo 17 rover** (the last human footprint, its tracks still visible from orbit). The chain runs to LRO and Artemis II (April 2026).
+- **Deeper in space** — a map of the solar system (not to scale). Wake **Pioneer 10** (first to Jupiter, still flying toward Aldebaran), **NEAR Shoemaker** (first to orbit and land on an asteroid) and **Dawn** (ion engines, first to orbit a dwarf planet, still circling Ceres). The chain runs to Psyche, on its way now.
 
-The Moon and deep-space pages are short previews of where the project goes next: each machine has one checked line and a **Source** button (NASA NSSDCA), with no story yet. Card images: NASA/JPL/USGS (PIA00405, PIA00407) and NASA/JPL-Caltech/UCLA/MPS/DLR/IDA (PIA21906).
+The Moon and deep-space machines are simplified models the team built in code. The Expedition (launch and landing) is for Mars. Card images: NASA/JPL/USGS (PIA00405, PIA00407) and NASA/JPL-Caltech/UCLA/MPS/DLR/IDA (PIA21906).
 
 ## Two ways in
 
@@ -79,7 +138,7 @@ Every date and number was checked against NASA sources. Every Fact has its own *
 - Spirit/Opportunity 3D model: NASA/JPL-Caltech (NASA 3D Resources).
 - Mars and Milky Way maps: Solar System Scope (CC BY 4.0), based on NASA data.
 - Earth: NASA Blue Marble: Next Generation (NASA Earth Observatory, Reto Stöckli) and NASA Earth at Night.
-- Photos: PIA05547 (NASA/JPL/Cornell/Texas A&M), PIA00971 (NASA/JPL), PIA12205 (NASA/JPL-Caltech/University of Arizona), PIA22908 (NASA/JPL-Caltech/Cornell/ASU).
+- Photos: PIA05547 (NASA/JPL/Cornell/Texas A&M), PIA00971 (NASA/JPL), PIA12205 (NASA/JPL-Caltech/University of Arizona), PIA22908 (NASA/JPL-Caltech/Cornell/ASU), and the Apollo 17 site from LRO (NASA/GSFC/Arizona State Univ.).
 - Voices: Microsoft Azure AI Speech neural voices (ar-EG Shakir and Salma; en-US Ana, Aria, Guy and Davis), rendered once with `tools/synth.sh`.
 - Fonts: IBM Plex Sans Arabic, Lalezar, Chakra Petch (SIL Open Font License).
 - Made by the team in code: Sojourner model, SOL, the glove, the terrain, the spacecraft, the parachute and airbags, effects and all sounds.

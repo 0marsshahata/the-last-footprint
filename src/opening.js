@@ -3,6 +3,50 @@ import * as THREE from 'three';
 import { marsSun, latLonToVec, localSolarHour } from './mars24.js';
 import { vnoise } from './noise.js';
 import { ATLAS } from './content.js';
+import { WORLD } from './worldid.js';
+
+const MOON = WORLD === 'moon', SPACEMAP = WORLD === 'space';
+// The Moon's Sun: estimated from today's phase. At full Moon the Sun is over the near side (0°), at new Moon over the far side.
+function moonSun(date = new Date()) {
+  const SYN = 29.530588853, NEW = Date.UTC(2000, 0, 6, 18, 14);
+  const age = ((((date.getTime() - NEW) / 86400000) % SYN) + SYN) % SYN;
+  const lonE = (((180 - (age / SYN) * 360) % 360) + 540) % 360 - 180;
+  return { lat: 1.5 * Math.sin((age / SYN) * Math.PI * 2), lonE };
+}
+const sunNow = (d) => (MOON ? moonSun(d) : marsSun(d));
+// The Moon's face, drawn on a canvas: grey highlands, the dark maria where they really are, craters and Tycho's rays.
+function moonTexture() {
+  const W = 1024, H = 512, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const X = (lon) => ((lon + 180) / 360) * W, Y = (lat) => ((90 - lat) / 180) * H;
+  g.fillStyle = '#a6a39c'; g.fillRect(0, 0, W, H);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 4000; i++) { const v = 140 + rnd() * 50; g.fillStyle = `rgba(${v},${v - 3},${v - 8},0.25)`; g.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 8, 2 + rnd() * 6); }
+  // maria: [lat, lon, radius in degrees]
+  const maria = [[33, -16, 18], [28, 17, 10], [8, 31, 11], [17, 59, 7], [-8, 51, 8], [-21, -17, 10], [18, -57, 22], [5, -40, 16], [56, 0, 5], [52, -20, 5], [-15, 35, 6], [-24, -39, 7], [-10, -23, 8], [2, 2, 5], [35, -40, 10]];
+  for (const [la, lo, r] of maria) {
+    for (let k = 0; k < 7; k++) {
+      const x = X(lo + (rnd() - 0.5) * r * 0.8), y = Y(la + (rnd() - 0.5) * r * 0.6), rr = (r * (0.55 + rnd() * 0.5)) * (W / 360);
+      const gr = g.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, 'rgba(58,58,62,0.7)'); gr.addColorStop(0.7, 'rgba(62,62,66,0.45)'); gr.addColorStop(1, 'rgba(70,70,72,0)');
+      g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rr / Math.max(0.35, Math.cos(la * Math.PI / 180)), rr, 0, 0, 7); g.fill();
+    }
+  }
+  for (let i = 0; i < 2600; i++) {
+    const x = rnd() * W, y = 8 + rnd() * (H - 16), r = 0.5 + Math.pow(rnd(), 6) * 9;
+    g.fillStyle = 'rgba(70,68,66,0.22)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(210,207,200,0.28)'; g.lineWidth = Math.max(0.5, r * 0.18); g.beginPath(); g.arc(x - r * 0.15, y - r * 0.15, r * 0.9, Math.PI * 0.9, Math.PI * 1.9); g.stroke();
+  }
+  // Tycho and Copernicus, with bright rays
+  for (const [la, lo, n] of [[-43, -11, 26], [10, -20, 14]]) {
+    const x = X(lo), y = Y(la);
+    g.strokeStyle = 'rgba(235,232,226,0.16)';
+    for (let k = 0; k < n; k++) { const a = rnd() * 6.28, L = 30 + rnd() * 120; g.lineWidth = 1 + rnd() * 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * L * 1.6, y + Math.sin(a) * L); g.stroke(); }
+    g.fillStyle = '#e8e4dc'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();
+  }
+  return c;
+}
+function canvasTex(c, srgb) { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }
+
 
 // Landing sites (planetocentric latitude, east longitude)
 // still-active rovers, shown in the ending as "the footprints continue"
@@ -60,6 +104,43 @@ function moon(radius, seed, color) {
   return m;
 }
 
+// Deep space: the Sun, a few planet orbits, the asteroid belt and the planets themselves (map, not to scale)
+function buildSystemMap(scene, dot) {
+  const g = new THREE.Group(); scene.add(g);
+  const sunCore = new THREE.Mesh(new THREE.SphereGeometry(0.075, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 3.2, 2.1), toneMapped: false }));
+  g.add(sunCore);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: new THREE.Color(1.6, 1.05, 0.5), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  halo.scale.setScalar(0.34); g.add(halo);
+  const ring = (r, color, op) => {
+    const pts = []; for (let i = 0; i <= 160; i++) { const a = (i / 160) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color, transparent: true, opacity: op, depthWrite: false }));
+    g.add(l); return l;
+  };
+  const planets = [];
+  const planet = (r, size, color, ang, name) => {
+    ring(r, '#8fb6ff', 0.22);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(size, 24, 12), new THREE.MeshStandardMaterial({ color, roughness: 0.8, emissive: new THREE.Color(color).multiplyScalar(0.25) }));
+    const a = THREE.MathUtils.degToRad(ang); m.position.set(Math.cos(a) * r, 0, -Math.sin(a) * r); g.add(m); planets.push({ m, r, a, w: 0.6 / Math.pow(r, 1.5), name }); return m;
+  };
+  planet(0.22, 0.016, '#c9b48d', 10, 'Venus');
+  planet(0.32, 0.02, '#4f86d6', 200, 'Earth');
+  planet(0.44, 0.016, '#c4643a', 300, 'Mars');
+  planet(1.12, 0.06, '#d2b48c', 120, 'Jupiter');
+  planet(1.42, 0.05, '#e1cd9a', 230, 'Saturn');
+  // the asteroid belt, where Eros' cousins, Vesta and Ceres live
+  const N = 1600, bp = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const a = Math.random() * Math.PI * 2, r = 0.62 + Math.random() * 0.3 + (Math.random() - 0.5) * 0.04; bp[i * 3] = Math.cos(a) * r; bp[i * 3 + 1] = (Math.random() - 0.5) * 0.025; bp[i * 3 + 2] = Math.sin(a) * r; }
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+  const belt = new THREE.Points(bg, new THREE.PointsMaterial({ color: '#b9ab97', size: 0.006, transparent: true, opacity: 0.75, depthWrite: false }));
+  g.add(belt);
+  // Pioneer 10's path out of the solar system
+  const path = []; for (let i = 0; i <= 60; i++) { const t = i / 60; const a = THREE.MathUtils.degToRad(200 - 50 * t); const r = 0.32 + t * 1.3; path.push(new THREE.Vector3(Math.cos(a) * r, 0, -Math.sin(a) * r)); }
+  const pl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path), new THREE.LineDashedMaterial({ color: new THREE.Color(1.6, 1.1, 0.5), dashSize: 0.02, gapSize: 0.015, transparent: true, opacity: 0.8, toneMapped: false }));
+  pl.computeLineDistances(); g.add(pl);
+  const light = new THREE.PointLight('#fff1dd', 5, 0, 0); g.add(light);
+  return { g, planets, belt, halo };
+}
+
 export function buildOpening(renderer, quality) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.01, 200);
@@ -94,16 +175,18 @@ export function buildOpening(renderer, quality) {
   scene.add(new THREE.Points(sg, starMat));
 
   // ----- Mars, lit by the real Sun position for this moment -----
-  const sun = marsSun(new Date());
-  const sunDir = latLonToVec(sun.lat, sun.lonE, new THREE.Vector3());
-  const marsTex = texFromB64(window.MARS_TEX_B64 || '');
+  const sun = sunNow(new Date());
+  const sunDir = SPACEMAP ? new THREE.Vector3(0, 1, 0) : latLonToVec(sun.lat, sun.lonE, new THREE.Vector3());
+  const moonCanvas = MOON ? moonTexture() : null;
+  const marsTex = MOON ? canvasTex(moonCanvas, true) : texFromB64(window.MARS_TEX_B64 || '');
   marsTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const bumpTex = texFromB64(window.MARS_TEX_B64 || '', false);
+  const bumpTex = MOON ? canvasTex(moonCanvas, false) : texFromB64(window.MARS_TEX_B64 || '', false);
   const planet = new THREE.Mesh(
     new THREE.SphereGeometry(1, quality.mobile ? 96 : 160, quality.mobile ? 48 : 80),
-    new THREE.MeshStandardMaterial({ map: marsTex, bumpMap: bumpTex, bumpScale: 1.4, roughness: 1, metalness: 0 }),
+    new THREE.MeshStandardMaterial({ map: marsTex, bumpMap: bumpTex, bumpScale: MOON ? 0.45 : 1.4, roughness: 1, metalness: 0 }),
   );
   scene.add(planet);
+  if (SPACEMAP) planet.visible = false;
   // thin dusty atmosphere: a fresnel rim, brighter on the day side
   const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.035, 96, 48), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
@@ -116,6 +199,7 @@ export function buildOpening(renderer, quality) {
         gl_FragColor = vec4(c * rim * day * 1.6 * uK, rim * day * uK); }`,
   }));
   scene.add(atmo);
+  if (!WORLD || WORLD !== 'mars') atmo.visible = false; // the Moon has no air, and deep space no planet
 
   const sunLight = new THREE.DirectionalLight('#fff1e0', 0);
   sunLight.position.copy(sunDir).multiplyScalar(10);
@@ -127,15 +211,25 @@ export function buildOpening(renderer, quality) {
   const phobos = moon(0.045, 3, '#6d625a');
   const deimos = moon(0.03, 9, '#8a7d70');
   scene.add(phobos, deimos);
+  if (WORLD !== 'mars') { phobos.visible = deimos.visible = false; }
+  // the Moon: Earth hangs in the distance
+  if (MOON) {
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(0.42, 48, 24), new THREE.MeshStandardMaterial({ color: '#3d74c2', roughness: 0.7, emissive: new THREE.Color('#081428') }));
+    earth.position.set(-14, 6, -30); scene.add(earth);
+    const tryEarth = () => { if (window.EARTH_DAY_B64) { earth.material.map = texFromB64(window.EARTH_DAY_B64); earth.material.color.set('#ffffff'); earth.material.needsUpdate = true; } else setTimeout(tryEarth, 3000); };
+    tryEarth();
+  }
+  // deep space: a map of the solar system (not to scale), the Sun in the middle
+  const mapParts = SPACEMAP ? buildSystemMap(scene, dot) : null;
 
   // ----- landing-site beacons -----
   const ALL = [...SITES, ...ACTIVE_SITES];
   const beacons = ALL.map((site, i) => {
     const green = !!site.extra;
-    const n = latLonToVec(site.lat, site.lon, new THREE.Vector3());
+    const n = SPACEMAP ? new THREE.Vector3(0, 1, 0) : latLonToVec(site.lat, site.lon, new THREE.Vector3());
     const g = new THREE.Group();
-    g.position.copy(n).multiplyScalar(1.003);
-    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+    if (SPACEMAP) { const a = THREE.MathUtils.degToRad(site.ang); g.position.set(Math.cos(a) * site.r, 0, -Math.sin(a) * site.r); g.scale.setScalar(1.6); }
+    else { g.position.copy(n).multiplyScalar(1.003); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); }
     const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: green ? new THREE.Color(1.6, 4.6, 2.2) : new THREE.Color(2.2, 4.4, 5.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
     core.scale.setScalar(0.05); g.add(core);
     const rings = [0, 1].map(() => {
@@ -157,7 +251,7 @@ export function buildOpening(renderer, quality) {
   });
 
   // ----- "coming soon" hardware: small grey pins, only while choosing a landing site -----
-  const ghosts = ATLAS.mars.filter((g) => g.pin !== false).map((site) => {
+  const ghosts = (WORLD === 'mars' ? ATLAS.mars : []).filter((g) => g.pin !== false).map((site) => {
     const n = latLonToVec(site.lat, site.lon, new THREE.Vector3());
     const g = new THREE.Group();
     g.position.copy(n).multiplyScalar(1.003);
@@ -174,7 +268,7 @@ export function buildOpening(renderer, quality) {
 
   // ----- the trail: great-circle arcs Sojourner -> Spirit -> Opportunity -> Curiosity -> Perseverance -----
   const trailPts = [];
-  const chain = ['sojourner', 'spirit', 'opportunity', 'curiosity', 'perseverance'].map((id) => ALL.find((x) => x.id === id));
+  const chain = WORLD === 'mars' ? ['sojourner', 'spirit', 'opportunity', 'curiosity', 'perseverance'].map((id) => ALL.find((x) => x.id === id)) : SPACEMAP ? [] : ALL;
   const va = new THREE.Vector3(), vb = new THREE.Vector3(), vq = new THREE.Vector3();
   for (let k = 0; k < chain.length - 1; k++) {
     latLonToVec(chain[k].lat, chain[k].lon, va); latLonToVec(chain[k + 1].lat, chain[k + 1].lon, vb);
@@ -261,7 +355,7 @@ export function buildOpening(renderer, quality) {
   const target = new THREE.Vector3();
   const rig = {
     // camera starts on the day side, 60° away from the noon meridian so the terminator shows
-    lon: startLon(sun.lonE), lat: 12, r: 13, look: new THREE.Vector3(), side: 0, sideTarget: 0, lift: 0, liftTarget: 0,
+    lon: startLon(sun.lonE), lat: SPACEMAP ? 34 : 12, r: 13, look: new THREE.Vector3(), side: 0, sideTarget: 0, lift: 0, liftTarget: 0,
   };
   const st = { t: -1, phase: 'idle', warp: null, spin: 0.018, focus: null, vLon: 0, vLat: 0, dragging: false, idle: 0 };
   const tmp = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), camUp = new THREE.Vector3();
@@ -280,7 +374,9 @@ export function buildOpening(renderer, quality) {
     camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   }
 
+  const camFree = { on: false, pos: new THREE.Vector3(), look: new THREE.Vector3() }; // deep space: the dive flies to a point on the map
   function placeCamera() {
+    if (camFree.on) { camera.position.copy(camFree.pos); camera.lookAt(camFree.look); return; }
     const la = THREE.MathUtils.degToRad(rig.lat), lo = THREE.MathUtils.degToRad(rig.lon);
     camera.position.set(Math.cos(lo) * Math.cos(la), Math.sin(la), -Math.sin(lo) * Math.cos(la)).multiplyScalar(rig.r);
     // look past the planet so it sits off-centre: offset along the camera's right/up vectors
@@ -302,25 +398,28 @@ export function buildOpening(renderer, quality) {
     const b = beacons.find((x) => x.site.id === siteId);
     st.phase = 'warp';
     st.warp = { t: 0, from: { lon: rig.lon, lat: rig.lat, r: rig.r, side: rig.side, lift: rig.lift }, to: { lon: b.site.lon, lat: b.site.lat }, onDone, done: false };
+    if (SPACEMAP) { b.g.getWorldPosition(st.warp.at = new THREE.Vector3()); st.warp.p0 = camera.position.clone(); st.warp.l0 = rig.look.clone(); }
   }
 
   function enterEnding() {
+    camFree.on = false;
     st.phase = 'ending'; st.focus = null; st.warp = null; amb.intensity = 0.32; trailState.k = 0;
-    rig.lon = 70; rig.lat = 10; // start facing Perseverance and Curiosity, the footprints that continue; the globe then turns east toward Spirit rig.r = rig.pickR * 1.6; title.opacity = 0;
+    rig.lon = WORLD === 'mars' ? 70 : MOON ? -10 : 40; rig.lat = SPACEMAP ? 32 : 10; // start facing Perseverance and Curiosity, the footprints that continue; the globe then turns east toward Spirit rig.r = rig.pickR * 1.6; title.opacity = 0;
     beacons.forEach((b) => { b.target = 1; });
   }
   function enterPick() {
+    camFree.on = false;
     st.phase = 'pick'; st.focus = null; st.idle = 0; st.vLon = 0; st.vLat = 0;
     beacons.forEach((b) => { b.target = b.site.extra ? 0 : 1; });
   }
   function focusSite(id) {
     const b = beacons.find((x) => x.site.id === id) || ghosts.map((g) => ({ site: { ...g.site, id: 'ghost:' + g.site.id } })).find((x) => x.site.id === id);
-    st.focus = b ? { id, lon: b.site.lon, lat: THREE.MathUtils.clamp(b.site.lat, -40, 40) } : null;
+    st.focus = b ? (SPACEMAP ? { id, lon: b.site.ang, lat: 30 } : { id, lon: b.site.lon, lat: THREE.MathUtils.clamp(b.site.lat, -40, 40) }) : null;
   }
   function dragStart() { st.dragging = true; st.focus = null; st.idle = 0; st.vLon = 0; st.vLat = 0; }
   function dragMove(dx, dy, dt) {
     const k = 0.22 * (rig.r / 4);
-    rig.lon -= dx * k; rig.lat = THREE.MathUtils.clamp(rig.lat + dy * k * 0.8, -55, 55);
+    rig.lon -= dx * k; rig.lat = THREE.MathUtils.clamp(rig.lat + dy * k * 0.8, SPACEMAP ? 12 : -55, SPACEMAP ? 75 : 55);
     if (dt > 0) { st.vLon = (-dx * k) / dt; st.vLat = (dy * k * 0.8) / dt; }
   }
   function dragEnd() { st.dragging = false; st.idle = 0; }
@@ -328,24 +427,26 @@ export function buildOpening(renderer, quality) {
   function pickAt(x, y) {
     ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const pHit = ray.intersectObject(planet, false)[0];
+    const pHit = SPACEMAP ? null : ray.intersectObject(planet, false)[0];
     const hits = ray.intersectObjects([...beacons, ...ghosts].filter((b) => b.pin.visible).map((b) => b.hit), false);
     for (const h of hits) if (!pHit || h.distance < pHit.distance + 0.02) return h.object.userData.site;
     return null;
   }
 
   function goHome(lang, instant = true) {
+    camFree.on = false;
     st.phase = 'home'; st.t = Math.max(st.t, 6); st.warp = null; st.focus = null; amb.intensity = 0.32; trail.visible = false;
     beacons.forEach((b) => { b.target = b.site.extra ? 0 : 1; });
     layout(lang);
-    if (instant) { rig.r = rig.rHome; rig.lat = 12; title.opacity = 0.38; rig.lon = startLon(marsSun(new Date()).lonE); }
+    if (instant) { rig.r = rig.rHome; rig.lat = SPACEMAP ? 34 : 12; title.opacity = 0.38; rig.lon = startLon(sunNow(new Date()).lonE); }
   }
 
   const proj = new THREE.Vector3();
   let sunClock = 0;
   function refreshSun() {
     // Mars turns ~15° an hour: keep the lighting true even if the page stays open
-    const s = marsSun(new Date());
+    if (SPACEMAP) return;
+    const s = sunNow(new Date());
     latLonToVec(s.lat, s.lonE, sunDir);
     sunLight.position.copy(sunDir).multiplyScalar(10);
   }
@@ -363,7 +464,7 @@ export function buildOpening(renderer, quality) {
     if (st.phase === 'intro' || st.phase === 'home') {
       const rT = THREE.MathUtils.lerp(13, rig.rHome, ease(clamp01(t / 4.2)));
       rig.r = st.phase === 'intro' ? rT : rig.r + (rT - rig.r) * Math.min(1, dt * 2.5);
-      if (st.phase === 'home') { rig.lat += (12 - rig.lat) * Math.min(1, dt * 1.5); amb.intensity += (0.32 - amb.intensity) * Math.min(1, dt * 2); }
+      if (st.phase === 'home') { rig.lat += ((SPACEMAP ? 34 : 12) - rig.lat) * Math.min(1, dt * 1.5); amb.intensity += (0.32 - amb.intensity) * Math.min(1, dt * 2); }
       rig.lon += st.spin * dt * (st.phase === 'home' ? 1 : 0.6) * 57.3 * 0.25;
       rig.side += (rig.sideTarget * smooth(2.5, 4.5, t) - rig.side) * Math.min(1, dt * 3);
       rig.lift += (rig.liftTarget * smooth(2.5, 4.5, t) - rig.lift) * Math.min(1, dt * 3);
@@ -379,7 +480,7 @@ export function buildOpening(renderer, quality) {
       // a little smaller and higher than in "pick", so SOL's panel (with the name field) never covers it
       rig.lift += (rig.pickLift + 0.12 - rig.lift) * Math.min(1, dt * 3);
       rig.r += (rig.pickR * 1.12 - rig.r) * Math.min(1, dt * 2);
-      rig.lat += (8 - rig.lat) * Math.min(1, dt * 1.5);
+      rig.lat += ((SPACEMAP ? 30 : 8) - rig.lat) * Math.min(1, dt * 1.5);
       rig.lon += 6 * dt;
       title.opacity += (0 - title.opacity) * Math.min(1, dt * 4);
       beacons.forEach((b) => { b.target = 1; });
@@ -400,13 +501,24 @@ export function buildOpening(renderer, quality) {
         rig.lon += dLon * Math.min(1, dt * 2.6);
         rig.lat += (st.focus.lat - rig.lat) * Math.min(1, dt * 2.6);
       } else if (!st.dragging) {
-        rig.lon += st.vLon * dt; rig.lat = THREE.MathUtils.clamp(rig.lat + st.vLat * dt, -55, 55);
+        rig.lon += st.vLon * dt; rig.lat = THREE.MathUtils.clamp(rig.lat + st.vLat * dt, SPACEMAP ? 12 : -55, SPACEMAP ? 75 : 55);
         st.vLon *= Math.pow(0.08, dt); st.vLat *= Math.pow(0.08, dt);
         st.idle += dt;
         if (st.idle > 2.5) rig.lon += 3 * dt; // drift slowly when nobody touches it
       }
     }
-    if (st.phase === 'warp') {
+    if (st.phase === 'warp' && SPACEMAP) {
+      // fly across the map to the spacecraft's spot, then plunge into it
+      const w = st.warp; w.t += dt;
+      const k = ease(clamp01(w.t / 2.6));
+      const end = w.at.clone().add(new THREE.Vector3(0, 0.012, 0.03));
+      camFree.on = true;
+      camFree.pos.lerpVectors(w.p0, end, k); camFree.pos.y += Math.sin(k * Math.PI) * 0.4;
+      camFree.look.lerpVectors(w.l0, w.at, Math.min(1, k * 1.6));
+      title.opacity = 1 - smooth(0, 0.6, w.t);
+      amb.intensity = THREE.MathUtils.lerp(0.32, 2.2, smooth(0.2, 1.5, w.t));
+      if (w.t > 2.9 && !w.done) { w.done = true; w.onDone?.(); }
+    } else if (st.phase === 'warp') {
       const w = st.warp; w.t += dt;
       const k = ease(clamp01(w.t / 1.9));
       // shortest way round in longitude
@@ -424,6 +536,11 @@ export function buildOpening(renderer, quality) {
     }
     placeCamera();
 
+    if (mapParts) {
+      mapParts.planets.forEach((p) => { p.a += p.w * dt * 0.06; p.m.position.set(Math.cos(p.a) * p.r, 0, -Math.sin(p.a) * p.r); });
+      mapParts.belt.rotation.y -= dt * 0.004;
+      mapParts.halo.scale.setScalar(0.32 + Math.sin(time * 1.3) * 0.015);
+    }
     // moons (sped up)
     const pa = time * 0.16, da = time * 0.05 + 2.0;
     phobos.position.set(Math.cos(pa) * 2.0, Math.sin(pa) * 0.05, -Math.sin(pa) * 2.0); phobos.rotation.y = -pa;
@@ -479,7 +596,8 @@ export function buildOpening(renderer, quality) {
   }
 
   function siteStatus() {
-    const s = marsSun(new Date());
+    const s = sunNow(new Date());
+    if (SPACEMAP) return [...SITES, ...ACTIVE_SITES].map((site) => ({ id: site.id, hour: 0, day: true }));
     return [...SITES, ...ACTIVE_SITES].map((site) => {
       const h = localSolarHour(s, site.lon);
       const n = latLonToVec(site.lat, site.lon, new THREE.Vector3());

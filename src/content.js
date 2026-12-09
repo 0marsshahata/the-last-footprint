@@ -224,7 +224,7 @@ export const SOURCES = Object.values(SRC);
 export const ATLAS = {
   worlds: [
     { id: 'mars', img: 'assets/PIA00407.jpg', credit: 'NASA/JPL/USGS · PIA00407', imgSrc: ['imgMars'], ready: true },
-    { id: 'moon', img: 'assets/PIA00405.jpg', credit: 'NASA/JPL/USGS · PIA00405', imgSrc: ['imgMoon'], ready: false },
+    { id: 'moon', img: 'assets/PIA00405.jpg', credit: 'NASA/JPL/USGS · PIA00405', imgSrc: ['imgMoon'], ready: false, story: true },
     { id: 'space', img: 'assets/PIA21906.jpg', credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA · PIA21906', imgSrc: ['imgCeres'], ready: false },
   ],
   moon: [
@@ -280,5 +280,78 @@ export const ATLAS = {
     { id: 'kepler', name: 'Kepler', year: '2009', src: ['nsKepler', 'keplerEnd'],
       ar: 'تلسكوب صيّاد كواكب: لقى أكتر من 2,600 كوكب برّه مجموعتنا الشمسية، والوقود خلص في أكتوبر 2018.',
       en: 'A planet-hunting telescope that found more than 2,600 planets beyond our solar system. It ran out of fuel in October 2018.' },
+  ],
+};
+
+// "Science behind the story": every NASA dataset and resource the site is built on, by name and ID.
+export const SCIENCE = [
+  { k: 'model', t: { ar: 'مودل 3D لمركبات MER', en: '3D model of the Mars Exploration Rovers' }, by: 'NASA 3D Resources',
+    use: { ar: 'Spirit و Opportunity اللي بتشوفهم وتلفّهم بإيدك.', en: 'The Spirit and Opportunity you see and turn by hand.' },
+    links: [['NASA 3D Resources', 'https://science.nasa.gov/3d-resources/']] },
+  { k: 'mars24', t: { ar: 'خوارزمية Mars24', en: 'Mars24 Sunclock algorithm' }, by: 'NASA GISS (Allison & McEwen 2000)',
+    use: { ar: 'مكان الشمس الحقيقي على المريخ دلوقتي: النهار والليل على الكرة، والساعة المحلية عند كل مركبة.', en: 'Where the Sun really is over Mars right now: day and night on the globe, and the local time at each rover.' },
+    links: [['NASA GISS — Mars24 algorithm', 'https://www.giss.nasa.gov/tools/mars24/help/algorithm.html']] },
+  { k: 'pia', t: { ar: 'صور ناسا الأصلية (Photojournal)', en: 'Original NASA images (Photojournal)' }, by: 'NASA/JPL-Caltech',
+    use: { ar: 'كل صورة حقيقية في الموقع، برقمها وصاحبها.', en: 'Every real image on the site, with its ID and credit.' },
+    links: [['PIA05547 — Earth seen from Mars by Spirit', 'https://science.nasa.gov/photojournal/you-are-here-earth-as-seen-from-mars/'],
+      ['PIA12205 — Spirit at “Troy”, seen from orbit (HiRISE)', 'https://photojournal.jpl.nasa.gov/catalog/PIA12205'],
+      ['PIA22908 — Opportunity’s final panorama', 'https://photojournal.jpl.nasa.gov/catalog/PIA22908'],
+      ['PIA00971 — Sojourner near the rock “Chimp”', 'https://photojournal.jpl.nasa.gov/catalog/PIA00971'],
+      ['PIA00407 — Global color views of Mars (Viking)', 'https://photojournal.jpl.nasa.gov/catalog/PIA00407'],
+      ['PIA00405 — Earth’s Moon, seen by Galileo', 'https://science.nasa.gov/photojournal/earths-moon/'],
+      ['PIA21906 — Ceres seen by Dawn', 'https://science.nasa.gov/photojournal/high-resolution-ceres-view/']] },
+  { k: 'earth', t: { ar: 'الأرض: Blue Marble و Black Marble', en: 'Earth: Blue Marble and Black Marble' }, by: 'NASA Earth Observatory',
+    use: { ar: 'الأرض بالنهار وأنوار المدن بالليل في رحلة الإطلاق.', en: 'Earth by day and city lights at night in the launch scenes.' },
+    links: [['Blue Marble: Next Generation', 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/'], ['Earth at Night', 'https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps']] },
+  { k: 'nssdc', t: { ar: 'سجلات المركبات (NSSDCA)', en: 'Spacecraft records (NSSDCA)' }, by: 'NASA Space Science Data Coordinated Archive',
+    use: { ar: 'تواريخ الإطلاق والهبوط والوزن لكل جهاز في الـ Atlas، برقمه الدولي (مثلاً 2003-027A).', en: 'Launch and landing dates and mass of every machine in the Atlas, by its international ID (e.g. 2003-027A).' },
+    links: [['NSSDCA Master Catalog', 'https://nssdc.gsfc.nasa.gov/nmc/']] },
+  { k: 'missions', t: { ar: 'صفحات المهمات في ناسا و JPL', en: 'NASA and JPL mission pages' }, by: 'NASA Science · NASA JPL',
+    use: { ar: 'خطوط الزمن (المدة المتخططة والحقيقية)، والاكتشافات، وآخر إشارة لكل مركبة.', en: 'The timelines (planned and real lifetimes), the discoveries, and each rover’s last signal.' },
+    links: [['Spirit', 'https://science.nasa.gov/mission/mer-spirit/'], ['Opportunity', 'https://science.nasa.gov/mission/mer-opportunity/'], ['Mars Pathfinder winds down (Sojourner)', 'https://www.jpl.nasa.gov/news/mars-pathfinder-winds-down-after-phenomenal-mission/']] },
+  { k: 'worlds', t: { ar: 'سجلات مهمات القمر والفضاء البعيد', en: 'Moon and deep-space mission records' }, by: 'NASA Science · NASA History · JPL · NSSDCA',
+    use: { ar: 'كل حقيقة عن Surveyor 3 وEagle وعربية Apollo 17، وPioneer 10 وNEAR وDawn، ومكان الشمس فوق القمر من مرحلته.', en: 'Every fact about Surveyor 3, Eagle and the Apollo 17 rover, and Pioneer 10, NEAR and Dawn; the Sun over the Moon from its phase.' },
+    links: [['Surveyor 3', 'https://science.nasa.gov/mission/surveyor-3'], ['Apollo 11', 'https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/'], ['Apollo LRV', 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html'], ['Pioneer 10', 'https://science.nasa.gov/mission/pioneer-10'], ['NEAR Shoemaker', 'https://science.nasa.gov/mission/near-shoemaker/'], ['Dawn', 'https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end']] },
+];
+
+// Moon chapter: the last human footprint (Apollo 17, December 1972). Every line is checked against a
+// NASA page (keys in sources.js, listed in FACT-CHECK.md). Shown as a short story inside the Moon page.
+export const MOON_STORY = {
+  sol: {
+    ar: 'أنا SOL. قبل ما أي روبوت يمشي على المريخ، الناس مشيت على القمر. آخر مرة كانت في ديسمبر ١٩٧٢، ومن ساعتها محدش نزل عليه تاني. تعالى أحكيلك حكاية آخر أثر رجل على القمر.',
+    en: 'I’m SOL. Before any robot rolled across Mars, people walked on the Moon. The last time was December 1972, and nobody has landed there since. Let me tell you about the last footprint on the Moon.',
+  },
+  facts: [
+    { id: 'land', date: { ar: '١١ ديسمبر ١٩٧٢', en: '11 Dec 1972' }, src: ['a17Land'],
+      h: { ar: 'الهبوط في وادي Taurus-Littrow', en: 'Landing in the Taurus-Littrow valley' },
+      t: { ar: 'مركبة Apollo 17 نزلت في وادي بين جبال القمر. Gene Cernan وJack Schmitt نزلوا يمشوا، وRon Evans فضل يلف حوالين القمر في المركبة الأم.',
+           en: 'Apollo 17’s lander touched down in a valley between lunar mountains. Gene Cernan and Jack Schmitt went out to explore, while Ron Evans stayed in orbit in the mother ship.' } },
+    { id: 'work', date: { ar: '٣ أيام', en: '3 days' }, src: ['a17Land', 'a17Home', 'lrvNssdc'],
+      h: { ar: 'تلات أيام شغل', en: 'Three days of work' },
+      t: { ar: 'تلات خرجات على السطح، مجموعهم حوالي ٢٢ ساعة. ساقوا عربية القمر حوالي ٣٦ كم، ورجّعوا حوالي ١١٥ كجم صخور وتراب. فضلوا على القمر ٧٥ ساعة، وده كان رقم قياسي.',
+           en: 'Three moonwalks, about 22 hours in total. They drove the lunar rover about 36 km and brought back about 115 kg of rock and soil. They stayed 75 hours, a record at the time.' } },
+    { id: 'last', date: { ar: '١٤ ديسمبر ١٩٧٢', en: '14 Dec 1972' }, src: ['a17Land', 'a17Mission'],
+      h: { ar: 'آخر خطوة', en: 'The last step' },
+      t: { ar: 'Cernan كان آخر إنسان يسيب أثر رجله على القمر. قبل ما يطلع المركبة قال إنهم ماشيين زي ما جم، «with peace and hope for all mankind»، يعني بسلام وأمل للبشر كلهم.',
+           en: 'Cernan was the last person to leave his footprints on the Moon. Before climbing aboard he said they were leaving as they came, “with peace and hope for all mankind.”' } },
+    { id: 'left', date: { ar: 'لحد النهارده', en: 'Still there' }, src: ['a17Land', 'a17Home'],
+      h: { ar: 'إيه اللي فضل هناك؟', en: 'What stayed behind?' },
+      t: { ar: 'النص التحتاني من المركبة واقف مكانه وعليه لوحة تذكارية، والعربية مركونة على بعد حوالي ١٥٨ متر، وجنبهم محطة علمية (ALSEP). النص الفوقاني من المركبة رجّع الرواد، وبعدين ناسا وقّعته على جبل جنب المكان.',
+           en: 'The lander’s lower half still stands with a plaque on its leg, the rover is parked about 158 m away, and a science station (ALSEP) sits nearby. The upper half flew the crew back up and was later steered into a nearby mountain.' } },
+    { id: 'lro', date: { ar: '٢٠١١', en: '2011' }, src: ['lroApod', 'moonWeather'],
+      h: { ar: 'الآثار لسه باينة', en: 'The tracks are still visible' },
+      t: { ar: 'سنة ٢٠١١ مركبة ناسا LRO صوّرت المكان من ارتفاع حوالي ٢٢ كم: المركبة والعربية والمحطة، وكمان خطوط عجل العربية ومشي الرواد. على القمر مفيش رياح ولا مطر يمسحوا الأثر، بس حبيبات صغيرة من الفضاء بتخبط في التراب وبتغيّره بالراحة جدًا.',
+           en: 'In 2011 NASA’s LRO photographed the site from about 22 km up: the lander, the rover, the station, and even the rover tracks and the astronauts’ paths. The Moon has no wind or rain to erase them, but tiny space particles keep hitting the soil and change it very slowly.' } },
+  ],
+  quiz: [
+    { q: { ar: 'مين آخر إنسان ساب أثر رجله على القمر؟', en: 'Who was the last person to leave footprints on the Moon?' },
+      opts: [{ t: { ar: 'Gene Cernan', en: 'Gene Cernan' }, ok: true }, { t: { ar: 'Neil Armstrong', en: 'Neil Armstrong' } }, { t: { ar: 'Ron Evans', en: 'Ron Evans' } }],
+      why: { ar: 'Cernan كان قائد Apollo 17 وآخر واحد طلع المركبة. Armstrong كان الأول سنة ١٩٦٩، وEvans فضل في المدار.', en: 'Cernan commanded Apollo 17 and was the last back aboard. Armstrong was the first, in 1969, and Evans stayed in orbit.' } },
+    { q: { ar: 'ليه آثار الرواد لسه باينة على القمر بعد أكتر من ٥٠ سنة؟', en: 'Why can we still see the astronauts’ tracks after more than 50 years?' },
+      opts: [{ t: { ar: 'مفيش رياح ولا مطر على القمر يمسحوها', en: 'There is no wind or rain on the Moon to erase them' }, ok: true }, { t: { ar: 'ناسا بتنضّفها كل سنة', en: 'NASA cleans them every year' } }, { t: { ar: 'التراب هناك بيتجمد زي الأسمنت', en: 'The dust there sets like cement' } }],
+      why: { ar: 'القمر ملوش غلاف جوي تقريبًا، فمفيش طقس زي عندنا. الأثر بيتغير بالراحة جدًا بس.', en: 'The Moon has almost no atmosphere, so there is no weather like ours. The tracks change only very slowly.' } },
+    { q: { ar: 'إزاي عرفنا إن الآثار لسه موجودة؟', en: 'How do we know the tracks are still there?' },
+      opts: [{ t: { ar: 'مركبة ناسا LRO صوّرتها من مدار القمر', en: 'NASA’s LRO photographed them from lunar orbit' }, ok: true }, { t: { ar: 'تليسكوب في بيت حد شافها', en: 'Someone saw them with a backyard telescope' } }, { t: { ar: 'رواد رجعوا هناك سنة ٢٠٢٠', en: 'Astronauts went back in 2020' } }],
+      why: { ar: 'LRO بيلف حوالين القمر من ٢٠٠٩، وسنة ٢٠١١ نزل لحد حوالي ٢٢ كم وصوّر موقع Apollo 17 بتفاصيل.', en: 'LRO has orbited the Moon since 2009; in 2011 it dipped to about 22 km and imaged the Apollo 17 site in detail.' } },
   ],
 };

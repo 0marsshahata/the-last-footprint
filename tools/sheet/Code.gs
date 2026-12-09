@@ -3,7 +3,9 @@
  * Team 3M · NASA Space Apps 2026. AI disclosure: written with AI assistance (Claude, Anthropic).
  *
  * The site sends, only with the child's permission and never with a name:
- *   age group, language, path, pre-quiz answers (3), final-quiz answers (5), minutes, finished.
+ *   age group, language, path, pre-quiz answers (3), final-quiz answers (5), minutes, finished,
+ *   and an optional group code (a class or test day, from a shared link like ?group=KFS-5A; never a name).
+ * GET ?group=CODE returns only that group's averages (3+ children), for the teacher results panel.
  * Run setup() once: it creates the spreadsheet (Data + Analysis tabs, charts) in the owner's Drive.
  * Then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  */
@@ -12,11 +14,13 @@ const TITLE = 'The Last Footprint — Learning Data';
 const HEAD = ['Received (UTC)', 'Session', 'Language', 'Age group', 'Path',
   'Before Q1', 'Before Q2', 'Before Q3', 'Before score (/3)',
   'After Q1', 'After Q2', 'After Q3', 'After Q4', 'After Q5', 'Final quiz (/5)',
-  'After, same 3 (/3)', 'Learning gain', 'Minutes', 'Finished', 'Team test', 'Exclude', 'Site version'];
+  'After, same 3 (/3)', 'Learning gain', 'Minutes', 'Finished', 'Team test', 'Exclude', 'Site version', 'Group'];
 const COL = Object.fromEntries(HEAD.map((h, i) => [h, i + 1]));
 const AGES = ['Under 10', '10–11', '12–13', '14–15', 'Over 15'];
 const LANGS = ['ar', 'en'];
 const PATHS = ['warp', 'expedition'];
+const GROUP_RE = /^[A-Z0-9-]{2,16}$/;
+const MIN_GROUP = 3; // never show a group's averages for fewer children than this
 
 function sheet_() {
   const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
@@ -97,6 +101,17 @@ function setup() {
     `=IFERROR(AVERAGEIFS(Data!$${after[i]}:$${after[i]},${inc}),"")`]));
   a.getRange('C14:D18').setNumberFormat('0%');
 
+  // by path and by language (same columns as the age table)
+  a.getRange('A26:E26').setValues([['Group', 'Children', 'Before (/3)', 'After, same 3 (/3)', 'Learning gain']]);
+  const bys = [['Path: Instant Warp', 'E', 'warp'], ['Path: Expedition', 'E', 'expedition'], ['Language: Arabic', 'C', 'ar'], ['Language: English', 'C', 'en']];
+  a.getRange(27, 1, bys.length, 1).setValues(bys.map((b) => [b[0]]));
+  a.getRange(27, 2, bys.length, 4).setFormulas(bys.map(([, col, v]) => {
+    const k = `Data!$${col}:$${col},"${v}"`;
+    return [`=COUNTIFS(${k},${inc})`, `=IFERROR(AVERAGEIFS(Data!$I:$I,${k},${inc}),"")`, `=IFERROR(AVERAGEIFS(Data!$P:$P,${k},${inc}),"")`, `=IFERROR(AVERAGEIFS(Data!$Q:$Q,${k},${inc}),"")`];
+  }));
+  a.getRange('C27:E30').setNumberFormat('0.00');
+  a.getRange('A26:E26').setFontWeight('bold').setBackground('#2a1810').setFontColor('#ffe2c8');
+
   a.getRange('A21').setValue('Left out of the analysis');
   a.getRange('A22:B23').setValues([['Team tests', ''], ['Excluded by hand', '']]);
   a.getRange('B22').setFormula('=COUNTIF(Data!$T:$T,TRUE)');
@@ -129,8 +144,37 @@ function setup() {
 }
 
 // ---------- receiving ----------
-function doGet() {
-  return ContentService.createTextOutput('The Last Footprint learning-data endpoint. It only accepts anonymous quiz results.');
+function doGet(e) {
+  const g = String((e && e.parameter && e.parameter.group) || '').trim().toUpperCase();
+  if (!GROUP_RE.test(g)) return ContentService.createTextOutput('The Last Footprint learning-data endpoint. It only accepts anonymous quiz results.');
+  return ContentService.createTextOutput(JSON.stringify(groupStats_(g, String((e.parameter && e.parameter.world) || '')))).setMimeType(ContentService.MimeType.JSON);
+}
+
+// averages only, for one group; team tests and excluded rows never count
+function groupStats_(g, world) {
+  const d = dataSheet_(world);
+  const n = Math.max(0, d.getLastRow() - 1);
+  const rows = n ? d.getRange(2, 1, n, HEAD.length).getValues() : [];
+  const c = (name) => COL[name] - 1;
+  const mine = rows.filter((r) => r[c('Session')] !== '' && String(r[c('Group')]).toUpperCase() === g && r[c('Team test')] !== true && r[c('Exclude')] !== true);
+  const out = { group: g, n: mine.length, enough: mine.length >= MIN_GROUP };
+  if (!out.enough) return out;
+  const num = (v) => typeof v === 'number' && !isNaN(v);
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  const both = mine.filter((r) => num(r[c('Before score (/3)')]) && num(r[c('After, same 3 (/3)')]));
+  out.finished = mine.filter((r) => r[c('Finished')] === true).length;
+  out.paired = both.length;
+  out.before = avg(both.map((r) => r[c('Before score (/3)')]));
+  out.after = avg(both.map((r) => r[c('After, same 3 (/3)')]));
+  out.gain = out.before == null ? null : out.after - out.before;
+  out.finalAvg = avg(mine.filter((r) => num(r[c('Final quiz (/5)')])).map((r) => r[c('Final quiz (/5)')]));
+  const qb = ['Before Q1', 'Before Q2', 'Before Q3'], qa = ['After Q1', 'After Q2', 'After Q3', 'After Q4', 'After Q5'];
+  out.perQ = qa.map((name, i) => ({
+    before: qb[i] ? avg(mine.filter((r) => num(r[c(qb[i])])).map((r) => r[c(qb[i])])) : null,
+    after: avg(mine.filter((r) => num(r[c(name)])).map((r) => r[c(name)])) || 0,
+  }));
+  if (out.before == null) { out.before = 0; out.after = 0; out.gain = 0; }
+  return out;
 }
 
 function doPost(e) {
@@ -141,7 +185,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const d = sheet_().getSheetByName('Data');
+    const d = dataSheet_(v.world);
     // the checkbox columns fill every row, so find the last real row by its Session cell
     const ids = d.getRange(2, COL['Session'], d.getMaxRows() - 1, 1).getValues();
     let row = 0, last = 1;
@@ -152,6 +196,7 @@ function doPost(e) {
       d.getRange(row, 1, 1, 5).setValues([[new Date(), v.session, v.lang, v.age, v.path]]);
       d.getRange(row, COL['Team test'], 1, 2).setValues([[v.test, false]]);
       d.getRange(row, COL['Site version']).setValue(v.version);
+      if (v.group) d.getRange(row, COL['Group']).setValue(v.group);
     }
     if (v.pre) {
       const s = v.pre.reduce((a, b) => a + b, 0);
@@ -188,7 +233,31 @@ function clean_(m) {
     finished: m.finished === true,
     test: m.test === true,
     version: String(m.version || '').slice(0, 16),
+    group: GROUP_RE.test(String(m.group || '')) ? String(m.group) : '',
+    world: WORLD_TABS[m.world] ? m.world : '',
   };
 }
 
 function out_(s) { return ContentService.createTextOutput(s); }
+
+// The Moon and deep space have their own questions, so their answers go to their own tabs
+// (the Mars "Data" tab and its Analysis stay exactly as they were).
+const WORLD_TABS = { moon: 'Data (Moon)', space: 'Data (Deep space)' };
+function dataSheet_(world) {
+  const ss = sheet_();
+  const name = WORLD_TABS[world];
+  if (!name) return ss.getSheetByName('Data');
+  let d = ss.getSheetByName(name);
+  if (!d) {
+    d = ss.insertSheet(name);
+    d.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#1b2230').setFontColor('#dfe8ff').setWrap(true);
+    d.setFrozenRows(1); d.setFrozenColumns(2);
+    const n = 1000;
+    if (d.getMaxRows() < n) d.insertRowsAfter(d.getMaxRows(), n - d.getMaxRows());
+    const box = SpreadsheetApp.newDataValidation().requireCheckbox().build();
+    d.getRange(2, COL['Team test'], n - 1, 1).setDataValidation(box);
+    d.getRange(2, COL['Exclude'], n - 1, 1).setDataValidation(box);
+    d.getRange(2, COL['Received (UTC)'], n - 1, 1).setNumberFormat('yyyy-mm-dd hh:mm');
+  }
+  return d;
+}

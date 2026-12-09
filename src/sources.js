@@ -57,6 +57,11 @@ export const SRC = {
   // Ghost Hardware Atlas
   nsEagle: ['NASA NSSDCA — Apollo 11 Lunar Module / EASEP (1969-059C)', 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C'],
   apollo11Home: ['NASA — 50 Years Ago: Apollo 11, The Journey Home (descent stage used as a launch pad)', 'https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home'],
+  a17Land: ['NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow', 'https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow'],
+  a17Home: ['NASA — 50 Years Ago: Apollo 17 Heads Home to Earth', 'https://www.nasa.gov/feature/50-years-ago-apollo-17-heads-home-to-earth'],
+  a17Mission: ['NASA — Apollo 17 mission page (Cernan, the last person to leave footprints on the Moon)', 'https://www.nasa.gov/?p=252022'],
+  lroApod: ['NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)', 'https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/'],
+  moonWeather: ['NASA — Is There Weather on the Moon? We Asked a NASA Scientist', 'https://nasa.gov/feature/is-there-weather-on-the-moon-we-asked-a-nasa-scientist-episode-34'],
   lrvNssdc: ['NASA NSSDCA — The Apollo Lunar Roving Vehicle (Apollo 17: 35.9 km)', 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html'],
   alsepNtrs: ['NASA NTRS — ALSEP Termination Report (stations turned off 30 Sept 1977)', 'https://ntrs.nasa.gov/citations/19790014808'],
   nsA15: ['NASA NSSDCA — Apollo 15 Lunar Module / ALSEP (1971-063C)', 'https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C'],

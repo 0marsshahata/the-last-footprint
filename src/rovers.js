@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Bake a static group of small meshes into one mesh per material (≈130 draw calls → 8).
-function mergeByMaterial(g) {
+export function mergeByMaterial(g) {
   g.updateMatrixWorld(true);
   const buckets = new Map(), drop = [];
   g.traverse((o) => {
@@ -24,7 +24,7 @@ function mergeByMaterial(g) {
 import { SPOTS, heightAt } from './world.js';
 
 // Every rover material gets two uniforms: uSleep (dusty, desaturated, dim) and uDim (pushed back when another rover is in focus).
-function patch(material, u) {
+export function patch(material, u, tint = '1.15, 0.78, 0.58') {
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uSleep = u.uSleep;
     shader.uniforms.uDim = u.uDim;
@@ -33,7 +33,7 @@ function patch(material, u) {
       '#include <dithering_fragment>',
       `float lum = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
        // asleep: buried under years of rust-coloured dust, flat and dim
-       vec3 dusty = vec3(lum) * vec3(1.15, 0.78, 0.58) * 0.55 + vec3(0.05, 0.022, 0.01);
+       vec3 dusty = vec3(lum) * vec3(${tint}) * 0.55 + vec3(0.05, 0.022, 0.01) * vec3(${tint});
        // awake: clean and a touch brighter, so the change reads instantly
        vec3 awake = gl_FragColor.rgb * 1.18;
        gl_FragColor.rgb = mix(awake, dusty, uSleep);
@@ -45,10 +45,10 @@ function patch(material, u) {
        #include <dithering_fragment>`,
     );
   };
-  material.customProgramCacheKey = () => 'tlf-rover';
+  material.customProgramCacheKey = () => 'tlf-rover' + tint;
 }
 
-function makeUniforms() {
+export function makeUniforms() {
   return { uSleep: { value: 1 }, uDim: { value: 0 }, uGlow: { value: 0 } };
 }
 
@@ -61,7 +61,7 @@ function finish(id, group, u, height, radius) {
   return { id, pivot, model: group, u, height, radius, baseYaw: 0 };
 }
 
-function cellsTexture() {
+export function cellsTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 192;
   const g = c.getContext('2d');
   g.fillStyle = '#1a2440'; g.fillRect(0, 0, 256, 192);

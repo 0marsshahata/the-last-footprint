@@ -60,11 +60,6 @@ async def main():
         print("after Esc focus:", await focus_desc(pg))
         # pick + land with keyboard
         await axe(pg, "atlas")
-        await pg.focus("#atlas .atlas-card[data-world=moon]"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(500)
-        await axe(pg, "atlas moon list")
-        print("atlas dialog focus:", await focus_desc(pg))
-        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
-        print("after atlas Esc:", await focus_desc(pg))
         await pg.focus("#atlas .atlas-card.ready"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(500)
         print("after Mars:", await focus_desc(pg))
         await pg.focus("#go-warp"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(800)

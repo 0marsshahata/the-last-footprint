@@ -3,13 +3,15 @@
 Every line the site marks **Fact**, every Explore card, the "Last footprint" cards and the mission chain, with the source each one was checked against.
 In the site, tap **Source** next to any Fact to open the same links.
 
-Lines marked **Story** are the rovers speaking in their own imagined voice. They are not listed here, and the site never presents them as facts.
+Lines marked **Story** are the machines speaking in their own imagined voice. They are not listed here, and the site never presents them as facts.
 
 _This file is generated from the site’s own data (`node tools/factcheck.mjs`), so it always matches what the site says._
 
+# Mars
+
 ## Sojourner
 
-### Fact lines (spoken by the rover)
+### Fact lines (spoken by the machine)
 
 | # | What the site says | Checked against |
 |---|---|---|
@@ -36,7 +38,7 @@ _This file is generated from the site’s own data (`node tools/factcheck.mjs`),
 
 ## Spirit
 
-### Fact lines (spoken by the rover)
+### Fact lines (spoken by the machine)
 
 | # | What the site says | Checked against |
 |---|---|---|
@@ -62,7 +64,7 @@ _This file is generated from the site’s own data (`node tools/factcheck.mjs`),
 
 ## Opportunity
 
-### Fact lines (spoken by the rover)
+### Fact lines (spoken by the machine)
 
 | # | What the site says | Checked against |
 |---|---|---|
@@ -87,7 +89,7 @@ _This file is generated from the site’s own data (`node tools/factcheck.mjs`),
 | Last place, image and signal (image: NASA/JPL-Caltech/Cornell/ASU · PIA22908) | From 13 May to 10 June 2018 I took my last panorama: 354 pictures of my spot in Perseverance Valley, where I was studying a rock when the dust storm arrived. A few frames stayed black-and-white because I ran out of time. My very last pictures were two tiny shots of a dark sky with a faint dot — the Sun. My last signal: 10 June 2018. | [NASA Science — Opportunity rover’s final Mars images (354-image panorama, 13 May–10 June 2018)](https://science.nasa.gov/?p=140583)<br>[NASA Science — Mars Exploration Rovers Spirit and Opportunity (Opportunity last communicated on 10 June 2018)](https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/) |
 | Where it is now | On 20 September 2018, after the storm cleared, the HiRISE camera photographed me from about 267 km up: a small dot halfway down Perseverance Valley, on the western rim of Endeavour Crater. I’m still waiting there. | [NASA Photojournal PIA22549 — Opportunity after the dust storm (HiRISE, 20 Sep 2018)](https://photojournal.jpl.nasa.gov/catalog/PIA22549) |
 
-## From footprint to footprint (mission chain)
+## Mars: from footprint to footprint (mission chain)
 
 | Mission | What it found | What it passed on | Checked against |
 |---|---|---|---|
@@ -97,21 +99,184 @@ _This file is generated from the site’s own data (`node tools/factcheck.mjs`),
 | Curiosity (2012) | Sent to ask: were the ingredients for life there? Soon after landing it found they were — and that Gale Crater once held a lake. | Since Mars was once habitable, the next step was to look for signs of life itself. | [JPL — 20 Years After Landing: How NASA’s Twin Rovers Changed Mars Science (about 30 bounces)](https://www.jpl.nasa.gov/news/20-years-after-landing-how-nasas-twin-rovers-changed-mars-science/)<br>[The Planetary Society — Curiosity found Gale Crater once held a lake](https://www.planetary.org/space-missions/curiosity)<br>[NASA Science — Perseverance science: looking for signs of past life](https://science.nasa.gov/mission/mars-2020-perseverance/science/) |
 | Perseverance (2021) | It searches Jezero Crater for signs of ancient life and collects rock samples that could come back to Earth. In 2025 NASA said one sample holds a “potential biosignature” that still needs study. On 11 October 2026 it passed Opportunity’s distance, becoming the record holder for driving on another world. | One day these samples could help answer the biggest question: was there ever life on Mars? | [NASA Science — Perseverance science: looking for signs of past life](https://science.nasa.gov/mission/mars-2020-perseverance/science/)<br>[NASA Science — Mars Sample Return](https://science.nasa.gov/mission/mars-sample-return/)<br>[NASA — Mars rover discovered a potential biosignature (2025)](https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year/)<br>[NASA Science — Perseverance sets off-world record for total distance driven (11 Oct 2026, passing Opportunity’s 45.16 km)](https://science.nasa.gov/blogs/perseverance-mars-rover/2026/10/12/nasas-perseverance-sets-off-world-record-for-total-distance-driven/) |
 
-## Ghost Hardware Atlas (other machines left behind — “coming soon” pages)
+# The Moon
 
-The home screen opens on the Atlas. Mars is the full story; the Moon and deep space are short preview lists, each line checked here.
+## Surveyor 3
 
-### Moon
+### Fact lines (spoken by the machine)
 
-| Machine | What the site says | Checked against |
+| # | What the site says | Checked against |
 |---|---|---|
-| Apollo 11 · Eagle (1969) | The lower half of Apollo 11’s lander has stood on the Moon since 20 July 1969. It was the launch pad that sent the astronauts home. | [NASA NSSDCA — Apollo 11 Lunar Module / EASEP (1969-059C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C)<br>[NASA — 50 Years Ago: Apollo 11, The Journey Home (descent stage used as a launch pad)](https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home) |
-| Lunar Roving Vehicles (1971–1972) | Three electric cars driven by the Apollo 15, 16 and 17 crews, still parked on the Moon. Apollo 17’s alone drove about 36 km. | [NASA NSSDCA — The Apollo Lunar Roving Vehicle (Apollo 17: 35.9 km)](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html) |
-| ALSEP (1969–1977) | Science stations the astronauts left behind. Their seismometers recorded moonquakes until they were switched off on 30 September 1977. | [NASA NTRS — ALSEP Termination Report (stations turned off 30 Sept 1977)](https://ntrs.nasa.gov/citations/19790014808)<br>[NASA NSSDCA — Apollo 15 Lunar Module / ALSEP (1971-063C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C) |
-| Surveyor 1 (1966) | The first US spacecraft to soft-land on the Moon (2 June 1966). It showed the ground could hold a lander, before people went. | [NASA NSSDCA — Surveyor 1 (1966-045A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-045A)<br>[NASA — 55 Years Ago: Surveyor 1 makes a soft landing on the Moon](https://www.nasa.gov/feature/55-years-ago-surveyor-1-makes-a-soft-landing-on-the-moon) |
-| Surveyor 3 (1967) | Landed in 1967. Two and a half years later, Apollo 12 astronauts walked over and brought its camera back to Earth. | [NASA NSSDCA — Surveyor 3 (1967-035A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A) |
+| 2 | When I landed, shiny rocks confused my radar, so my engines kept firing and I bounced twice. The first bounce was about 10 metres high! | [NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3) |
+| 3 | I carried a little scoop, and I was the first machine to dig into the Moon’s soil. People feared spacecraft would sink into the dust; I showed it could hold them up. | [NASA NSSDCA — Surveyor 3 (1967-035A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A)<br>[NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3) |
+| 4 | I sent 6,315 pictures to Earth. Then night fell on the Moon, my solar panels found no light, and I went silent. | [NASA NTRS — Surveyor 3 preliminary science results (6,315 pictures)](https://ntrs.nasa.gov/citations/19690074497) |
+| 5 | Two and a half years later, in 1969, two Apollo 12 astronauts landed about 160 m away and walked over to me. It is the only time humans have visited a robot on another world! | [NASA Science — Footpads and footprints: humans and machine meet on the Moon](https://science.nasa.gov/earth/moon/footpads-and-footprints-humans-and-machine-meet-on-the-moon/)<br>[NASA — Lunar encore leads to first precision extraterrestrial landing (Apollo 12)](https://www.nasa.gov/humans-in-space/lunar-encore-leads-to-first-precision-extraterrestrial-landing) |
 
-### Mars (besides the three rovers)
+### Explore cards
+
+| Card | What the site says | Checked against |
+|---|---|---|
+| The first scoop on the Moon | Surveyor 3 was the first mission with a scoop to dig the soil. Digging showed the ground could carry a spacecraft’s weight, which mattered before sending people. | [NASA NSSDCA — Surveyor 3 (1967-035A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A)<br>[NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3) |
+| A robot that got visitors | Apollo 12 tried the first precision landing on another world and set down right beside it. The astronauts brought back its camera and scoop so scientists could study what two and a half years on the Moon had done to them. | [NASA Science — Footpads and footprints: humans and machine meet on the Moon](https://science.nasa.gov/earth/moon/footpads-and-footprints-humans-and-machine-meet-on-the-moon/)<br>[NASA — Lunar encore leads to first precision extraterrestrial landing (Apollo 12)](https://www.nasa.gov/humans-in-space/lunar-encore-leads-to-first-precision-extraterrestrial-landing) |
+
+### Last footprint
+
+| Part | What the site says | Checked against |
+|---|---|---|
+| Last place, image and signal | My last place: the slope of a shallow crater in the Ocean of Storms. My last contact was on 4 May 1967, two days after night began on the Moon. | [NASA — Lunar encore leads to first precision extraterrestrial landing (Apollo 12)](https://www.nasa.gov/humans-in-space/lunar-encore-leads-to-first-precision-extraterrestrial-landing)<br>[NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3) |
+| Where it is now | Now: I still stand on my three legs, and NASA’s LRO has photographed me from above next to the Apollo 12 landing site. | [NASA Science — Footpads and footprints: humans and machine meet on the Moon](https://science.nasa.gov/earth/moon/footpads-and-footprints-humans-and-machine-meet-on-the-moon/) |
+
+## Eagle
+
+### Fact lines (spoken by the machine)
+
+| # | What the site says | Checked against |
+|---|---|---|
+| 2 | We landed in the Sea of Tranquility on 20 July 1969, with Armstrong flying part of the landing by hand. Michael Collins stayed in orbit in Columbia. | [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/) |
+| 3 | Neil Armstrong climbed down my ladder and became the first person to walk on the Moon. Buzz Aldrin followed about 20 minutes later. | [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/) |
+| 4 | On my leg there is a plaque signed by the three astronauts and the US President. My top half used me as a launch pad to fly back to Columbia. | [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/)<br>[NASA — 50 Years Ago: Apollo 11, The Journey Home (descent stage used as a launch pad)](https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home) |
+| 5 | Next to me they left a special mirror that reflects lasers. Scientists still fire lasers at it from Earth to measure exactly how far away the Moon is! | [NASA JPL — The Apollo experiment that keeps on giving (laser reflectors)](https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/)<br>[NASA/GSFC/ASU — LRO: High Noon at Tranquility Base](https://www.lroc.asu.edu/images/65) |
+
+### Explore cards
+
+| Card | What the site says | Checked against |
+|---|---|---|
+| The first step | On 20 July 1969 Eagle landed in the Sea of Tranquility, and Armstrong and Aldrin spent 21 hours 36 minutes on the Moon. | [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/) |
+| A mirror that still works | The laser mirror left beside Eagle is the Apollo 11 experiment still in use today. With it, scientists keep measuring the distance to the Moon very precisely. | [NASA JPL — The Apollo experiment that keeps on giving (laser reflectors)](https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/)<br>[NASA/GSFC/ASU — LRO: High Noon at Tranquility Base](https://www.lroc.asu.edu/images/65) |
+
+### Last footprint
+
+| Part | What the site says | Checked against |
+|---|---|---|
+| Last place, image and signal | My last moment: on 21 July 1969 my top half fired its engine, lifted off from me and flew back to Columbia. | [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/)<br>[NASA — 50 Years Ago: Apollo 11, The Journey Home (descent stage used as a launch pad)](https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home) |
+| Where it is now | Now: I stand at Tranquility Base. LRO has imaged the site and the astronauts’ paths around me, and the laser mirror beside me still works. | [NASA/GSFC/ASU — LRO: High Noon at Tranquility Base](https://www.lroc.asu.edu/images/65)<br>[NASA JPL — The Apollo experiment that keeps on giving (laser reflectors)](https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/) |
+
+## LRV
+
+### Fact lines (spoken by the machine)
+
+| # | What the site says | Checked against |
+|---|---|---|
+| 2 | Gene Cernan and Jack Schmitt landed in the Taurus-Littrow valley on 11 December 1972, while Ron Evans stayed in orbit. | [NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow](https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow) |
+| 3 | In three moonwalks, about 22 hours in all, I carried them 35.9 km between mountains and boulders, the farthest of any Apollo rover. | [NASA NSSDCA — The Apollo Lunar Roving Vehicle (Apollo 17: 35.9 km)](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html)<br>[NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow](https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow) |
+| 4 | They took about 115 kg of rock and soil home, after 75 hours on the Moon, a record at the time. | [NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow](https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow)<br>[NASA — 50 Years Ago: Apollo 17 Heads Home to Earth](https://www.nasa.gov/feature/50-years-ago-apollo-17-heads-home-to-earth) |
+| 5 | On 14 December 1972, Cernan was the last person to leave footprints on the Moon. Before climbing aboard he said they were leaving with peace and hope for all mankind. | [NASA — Apollo 17 mission page (Cernan, the last person to leave footprints on the Moon)](https://www.nasa.gov/?p=252022)<br>[NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow](https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow) |
+| 6 | In 2011 NASA’s LRO photographed me from above, and my wheel tracks were still visible. There is no wind or rain on the Moon to erase them. | [NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/)<br>[NASA — Is There Weather on the Moon? We Asked a NASA Scientist](https://nasa.gov/feature/is-there-weather-on-the-moon-we-asked-a-nasa-scientist-episode-34) |
+
+### Explore cards
+
+| Card | What the site says | Checked against |
+|---|---|---|
+| The longest drive | Three lunar rovers drove on Apollo 15, 16 and 17. The Apollo 17 rover went farthest: 35.9 km. | [NASA NSSDCA — The Apollo Lunar Roving Vehicle (Apollo 17: 35.9 km)](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html) |
+| Tracks still visible | In 2011 LRO imaged the site from about 22 km up: the lander, the rover, the wheel tracks and the astronauts’ paths. With no wind or rain on the Moon, tracks last a very long time. | [NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/)<br>[NASA — Is There Weather on the Moon? We Asked a NASA Scientist](https://nasa.gov/feature/is-there-weather-on-the-moon-we-asked-a-nasa-scientist-episode-34) |
+
+### Last footprint
+
+| Part | What the site says | Checked against |
+|---|---|---|
+| Last place, image and signal | My last place: Cernan parked me about 158 m from the lander so my camera could film the liftoff. | [NASA — 50 Years Ago: Apollo 17 Heads Home to Earth](https://www.nasa.gov/feature/50-years-ago-apollo-17-heads-home-to-earth)<br>[NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/) |
+| Where it is now | Now: I’m still parked there, and LRO images show me and my wheel tracks. Nobody has landed on the Moon since 1972. | [NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/)<br>[NASA — NASA welcomes record-setting Artemis II Moonfarers back to Earth (10 Apr 2026)](https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/) |
+
+## The Moon: from footprint to footprint (mission chain)
+
+| Mission | What it found | What it passed on | Checked against |
+|---|---|---|---|
+| Surveyor 3 (1967) | It dug the Moon’s soil for the first time and showed it could carry a spacecraft. | The confidence that a crewed lander could touch down safely. | [NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3)<br>[NASA NSSDCA — Surveyor 3 (1967-035A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A) |
+| Apollo 11 (1969) | The first humans on the Moon brought back the first rock samples and left a laser mirror that still works. | Proof that people could get there and back, so later crews went to harder places and stayed longer. | [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/)<br>[NASA JPL — The Apollo experiment that keeps on giving (laser reflectors)](https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/) |
+| Apollo 17 (1972) | The rover carried the crew 35.9 km, and they brought back about 115 kg of rock from a mountain valley. | The last footprint on the Moon, and rocks scientists still study today. | [NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow](https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow)<br>[NASA NSSDCA — The Apollo Lunar Roving Vehicle (Apollo 17: 35.9 km)](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html)<br>[NASA — Apollo 17 mission page (Cernan, the last person to leave footprints on the Moon)](https://www.nasa.gov/?p=252022) |
+| LRO (2009) | NASA’s orbiter photographed the Apollo sites, with the tracks still visible. | Detailed maps of the Moon that help choose future landing sites. | [NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/)<br>[NASA/GSFC/ASU — LRO: High Noon at Tranquility Base](https://www.lroc.asu.edu/images/65) |
+| Artemis II (2026) | In April 2026 four astronauts flew around the Moon and came home, the first crewed trip to the Moon since 1972. | The next step: people landing on the Moon again and leaving new footprints. | [NASA — NASA welcomes record-setting Artemis II Moonfarers back to Earth (10 Apr 2026)](https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/) |
+
+# Deep space
+
+## Pioneer 10
+
+### Fact lines (spoken by the machine)
+
+| # | What the site says | Checked against |
+|---|---|---|
+| 2 | I was the first spacecraft through the asteroid belt and the first to visit Jupiter. I passed it on 4 December 1973, about 130,000 km away. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+| 3 | Out there the Sun is too weak, so instead of solar panels I carried small nuclear generators that make electricity from heat. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+| 4 | On my side is a gold plaque showing a man and a woman and a map of our solar system, in case beings out there ever find me. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+| 5 | I was built for a 21-month mission… and lasted more than 30 years! My last faint signal reached Earth on 23 January 2003. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10)<br>[NASA Science — Pioneer 10 sends last signal (and Pioneer 11, 1995)](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/) |
+| 6 | Now I’m heading toward a red star called Aldebaran, and I’ll pass it in about two million years. When you look at the night sky, remember me. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10)<br>[NASA Ames — Pioneer 10 spacecraft sends last signal (2003)](https://nssdc.gsfc.nasa.gov/planetary/text/pion10_pr_20030225.txt) |
+
+### Explore cards
+
+| Card | What the site says | Checked against |
+|---|---|---|
+| The spacecraft of firsts | The first spacecraft through the asteroid belt, the first to visit Jupiter, the first human-made object beyond Neptune, and the first to run on nuclear electric power alone. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+| A message for anyone | Its plaque shows a man and a woman, the solar system, and its position relative to 14 pulsars, so anyone who finds it can tell where it came from. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+
+### Last footprint
+
+| Part | What the site says | Checked against |
+|---|---|---|
+| Last place, image and signal | My last signal: 23 January 2003, from 12.23 billion km away. My generators weakened until my signal could no longer be heard. | [NASA Science — Pioneer 10 sends last signal (and Pioneer 11, 1995)](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/)<br>[NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+| Where it is now | Now: I’m still flying out of the solar system toward Aldebaran, which I will pass in about two million years. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+
+## NEAR Shoemaker
+
+### Fact lines (spoken by the machine)
+
+| # | What the site says | Checked against |
+|---|---|---|
+| 2 | On 14 February 2000, Valentine’s Day, I became the first spacecraft ever to orbit an asteroid. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+| 3 | I circled it for a whole year, photographing it piece by piece. I sent about 160,000 pictures home, and we learned it is about 34 km long. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+| 4 | I was never designed to land! But engineers set me down gently on 12 February 2001, at about 6 km/h, slower than a jog. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/)<br>[NASA JPL — Navigators guide NEAR to historic landing on asteroid Eros (2001)](https://www.jpl.nasa.gov/news/jpl-navigators-guide-near-to-historic-landing-on-asteroid-eros/) |
+| 5 | I became the first spacecraft to land on an asteroid, and I kept sending data for two weeks after landing, which nobody expected. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/)<br>[NASA — Flashback: NEAR at Eros (first to land on an asteroid)](https://www.nasa.gov/image-article/flashback-near-eros) |
+| 6 | The cold here reached about −173 °C, and my last contact was on 28 February 2001. I’m named after the scientist Eugene Shoemaker. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+
+### Explore cards
+
+| Card | What the site says | Checked against |
+|---|---|---|
+| A year around an asteroid | NEAR mapped more than 70% of Eros, found it has no magnetic field, and found its density is similar to Earth’s crust. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+| A landing nobody planned | At the end of the mission it was lowered gently while taking pictures, returned 69 close-up images on the way down, and its gamma-ray spectrometer kept working after landing. | [NASA JPL — Navigators guide NEAR to historic landing on asteroid Eros (2001)](https://www.jpl.nasa.gov/news/jpl-navigators-guide-near-to-historic-landing-on-asteroid-eros/)<br>[NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+
+### Last footprint
+
+| Part | What the site says | Checked against |
+|---|---|---|
+| Last place, image and signal | My last contact: 28 February 2001. The cold beat me, and an attempt to wake me in December 2002 failed. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+| Where it is now | Now: I’m still sitting on Eros, just south of a saddle-shaped area called Himeros. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+
+## Dawn
+
+### Fact lines (spoken by the machine)
+
+| # | What the site says | Checked against |
+|---|---|---|
+| 2 | I flew with ion engines that push out charged xenon gas with a blue glow. Their push is very gentle, but they run for months, so the speed adds up. | [NASA JPL — Legacy of NASA’s Dawn, near the end of its mission (Vesta 14 months)](https://www.jpl.nasa.gov/news/legacy-of-nasas-dawn-near-the-end-of-its-mission)<br>[NASA JPL — Dawn’s engines complete firing, science continues (2018)](https://www.jpl.nasa.gov/news/dawns-engines-complete-firing-science-continues/) |
+| 3 | First I visited the giant asteroid Vesta in 2011 and orbited it for 14 months. | [NASA JPL — Legacy of NASA’s Dawn, near the end of its mission (Vesta 14 months)](https://www.jpl.nasa.gov/news/legacy-of-nasas-dawn-near-the-end-of-its-mission) |
+| 4 | Then on 6 March 2015 I reached Ceres, becoming the first spacecraft to orbit a dwarf planet, and the first to orbit two worlds in deep space. | [NASA JPL — NASA spacecraft becomes first to orbit a dwarf planet (6 Mar 2015)](https://www.jpl.nasa.gov/news/nasa-spacecraft-becomes-first-to-orbit-a-dwarf-planet/) |
+| 5 | I found shining spots in Occator Crater. They turned out to be salts, mostly sodium carbonate, a sign of salty water below the surface. | [NASA — Occator Crater and Carbonates (PIA20694)](https://www.nasa.gov/image-article/occator-crater-carbonates/) |
+| 6 | In November 2018 the fuel that pointed me ran out, so I could no longer aim my antenna at Earth. But I will keep circling Ceres for at least 20 years. | [NASA JPL — NASA’s Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end) |
+
+### Explore cards
+
+| Card | What the site says | Checked against |
+|---|---|---|
+| A science-fiction engine | Ion propulsion let Dawn orbit two different worlds in one trip. Its engines thrust for almost six years in total. | [NASA JPL — Legacy of NASA’s Dawn, near the end of its mission (Vesta 14 months)](https://www.jpl.nasa.gov/news/legacy-of-nasas-dawn-near-the-end-of-its-mission)<br>[NASA JPL — Dawn’s engines complete firing, science continues (2018)](https://www.jpl.nasa.gov/news/dawns-engines-complete-firing-science-continues/) |
+| Shining spots | The brightest area on Ceres, in Occator Crater, has the highest concentration of carbonate minerals ever seen outside Earth. | [NASA — Occator Crater and Carbonates (PIA20694)](https://www.nasa.gov/image-article/occator-crater-carbonates/) |
+
+### Last footprint
+
+| Part | What the site says | Checked against |
+|---|---|---|
+| Last place, image and signal | My last contact: I missed my calls with Earth on 31 October and 1 November 2018, because my pointing fuel ran out. | [NASA JPL — NASA’s Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end) |
+| Where it is now | Now: I circle Ceres, and engineers are more than 99% confident my orbit will last at least 50 years. | [NASA JPL — NASA’s Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end) |
+
+## Deep space: from footprint to footprint (mission chain)
+
+| Mission | What it found | What it passed on | Checked against |
+|---|---|---|---|
+| Pioneer 10 (1972) | It proved a spacecraft could cross the asteroid belt safely and took the first close-up images of Jupiter. | The way was open for later trips to the outer solar system. | [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10) |
+| NEAR Shoemaker (1996) | The first to orbit an asteroid and land on one; it mapped Eros. | We learned how to approach and orbit a small body with very weak gravity. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+| Dawn (2007) | With ion engines it orbited Vesta and Ceres, and found salts on Ceres that point to salty water. | It proved ion propulsion can take one spacecraft to several destinations. | [NASA JPL — NASA spacecraft becomes first to orbit a dwarf planet (6 Mar 2015)](https://www.jpl.nasa.gov/news/nasa-spacecraft-becomes-first-to-orbit-a-dwarf-planet/)<br>[NASA JPL — Legacy of NASA’s Dawn, near the end of its mission (Vesta 14 months)](https://www.jpl.nasa.gov/news/legacy-of-nasas-dawn-near-the-end-of-its-mission)<br>[NASA — Occator Crater and Carbonates (PIA20694)](https://www.nasa.gov/image-article/occator-crater-carbonates/) |
+| Psyche (2023) | NASA’s new spacecraft is heading to a metal-rich asteroid with solar electric propulsion, arriving in July 2029. | It could help us understand how the cores of planets like Earth formed. | [NASA — Psyche mission overview (launched 13 Oct 2023, arrives July 2029)](https://science.nasa.gov/mission/psyche/mission-overview) |
+
+## Mars: other machines left behind (grey pins on the Mars globe)
 
 | Machine | What the site says | Checked against |
 |---|---|---|
@@ -121,16 +286,6 @@ The home screen opens on the Atlas. Mars is the full story; the Moon and deep sp
 | Phoenix (2008) | Landed near the north pole in 2008 and dug down to water ice under the soil. Its last signal came on 2 November 2008. | [NASA NSSDCA — Phoenix Mars Lander (2007-034A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-034A)<br>[NASA JPL — Phoenix mission (water ice, perchlorate)](https://www.jpl.nasa.gov/missions/phoenix/) |
 | InSight (2018) | It listened to the heart of Mars, recording 1,319 marsquakes until dust covered its solar panels in December 2022. | [NASA NSSDCA — InSight (2018-042A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A)<br>[EarthSky (NASA release) — InSight falls silent: 1,319 marsquakes](https://earthsky.org/space/insight-falls-silent-nasa-declares-mission-end/) |
 | Ingenuity (2021) | The first aircraft on another world. It flew 72 times; after a rotor blade broke in January 2024, it stayed where it landed. | [NASA NSSDCA — Mars 2020, with the Ingenuity Helicopter (2020-052A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A)<br>[NASASpaceflight — Ingenuity’s mission ends after 72 flights](https://nasaspaceflight.com/2024/01/ingenuity-final-flight) |
-
-### Deeper in space
-
-| Machine | What the site says | Checked against |
-|---|---|---|
-| Pioneer 10 (1972) | The first spacecraft to cross the asteroid belt and visit Jupiter (1973). Its last faint signal came in January 2003, and it is still heading out of the solar system. | [NASA NSSDCA — Pioneer 10 (1972-012A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-012A)<br>[NASA Science — Pioneer 10 sends last signal (and Pioneer 11, 1995)](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/) |
-| Pioneer 11 (1973) | The first spacecraft to fly past Saturn (1979). Its last transmission arrived in September 1995. | [NASA NSSDCA — Pioneer 11 (1973-019A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-019A)<br>[NASA Science — Pioneer 10 sends last signal (and Pioneer 11, 1995)](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/) |
-| Dawn (2007) | It orbited Vesta and Ceres, the two largest bodies in the asteroid belt. It ran out of fuel in 2018 and still circles Ceres. | [NASA NSSDCA — Dawn (2007-043A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A)<br>[NASA — Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://solarsystem.nasa.gov/news/746/nasas-dawn-mission-to-asteroid-belt-comes-to-end) |
-| NEAR Shoemaker (1996) | The first spacecraft to orbit an asteroid and land on one: it touched down on Eros on 12 February 2001. | [NASA NSSDCA — NEAR Shoemaker (1996-008A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A)<br>[NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
-| Kepler (2009) | A planet-hunting telescope that found more than 2,600 planets beyond our solar system. It ran out of fuel in October 2018. | [NASA NSSDCA — Kepler (2009-011A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-011A)<br>[NASA — NASA retires Kepler space telescope (2,600+ planets)](https://www.nasa.gov/news-release/nasa-retires-kepler-space-telescope-passes-planet-hunting-torch) |
 
 Atlas card images: NASA/JPL/USGS · PIA00407 · NASA/JPL/USGS · PIA00405 · NASA/JPL-Caltech/UCLA/MPS/DLR/IDA · PIA21906.
 
@@ -180,13 +335,18 @@ Atlas card images: NASA/JPL/USGS · PIA00407 · NASA/JPL/USGS · PIA00405 · NAS
 - [NASA Earth Observatory — Blue Marble: Next Generation, Reto Stöckli (Earth in the expedition)](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA Earth Observatory — Earth at Night / Black Marble (night lights in the expedition)](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps) — used for the journey and landing scenes, 3D models, textures or background
 - [Solar System Scope — Mars & Milky Way textures (CC BY 4.0)](https://www.solarsystemscope.com/textures/) — used for the journey and landing scenes, 3D models, textures or background
-- [NASA NSSDCA — Apollo 11 Lunar Module / EASEP (1969-059C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C)
+- [NASA NSSDCA — Apollo 11 Lunar Module / EASEP (1969-059C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1969-059C) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA — 50 Years Ago: Apollo 11, The Journey Home (descent stage used as a launch pad)](https://www.nasa.gov/history/50-years-ago-apollo-11-the-journey-home)
+- [NASA — 50 Years Ago: Apollo 17 Lands at Taurus-Littrow](https://www.nasa.gov/feature/50-years-ago-apollo-17-lands-at-taurus-littrow)
+- [NASA — 50 Years Ago: Apollo 17 Heads Home to Earth](https://www.nasa.gov/feature/50-years-ago-apollo-17-heads-home-to-earth)
+- [NASA — Apollo 17 mission page (Cernan, the last person to leave footprints on the Moon)](https://www.nasa.gov/?p=252022)
+- [NASA APOD — Apollo 17 Site: A Sharper View (LRO, 2011)](https://science.nasa.gov/image-article/apod-2011-september-8-apollo-17-site-a-sharper-view/)
+- [NASA — Is There Weather on the Moon? We Asked a NASA Scientist](https://nasa.gov/feature/is-there-weather-on-the-moon-we-asked-a-nasa-scientist-episode-34)
 - [NASA NSSDCA — The Apollo Lunar Roving Vehicle (Apollo 17: 35.9 km)](https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html)
-- [NASA NTRS — ALSEP Termination Report (stations turned off 30 Sept 1977)](https://ntrs.nasa.gov/citations/19790014808)
-- [NASA NSSDCA — Apollo 15 Lunar Module / ALSEP (1971-063C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C)
-- [NASA NSSDCA — Surveyor 1 (1966-045A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-045A)
-- [NASA — 55 Years Ago: Surveyor 1 makes a soft landing on the Moon](https://www.nasa.gov/feature/55-years-ago-surveyor-1-makes-a-soft-landing-on-the-moon)
+- [NASA NTRS — ALSEP Termination Report (stations turned off 30 Sept 1977)](https://ntrs.nasa.gov/citations/19790014808) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA NSSDCA — Apollo 15 Lunar Module / ALSEP (1971-063C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA NSSDCA — Surveyor 1 (1966-045A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1966-045A) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA — 55 Years Ago: Surveyor 1 makes a soft landing on the Moon](https://www.nasa.gov/feature/55-years-ago-surveyor-1-makes-a-soft-landing-on-the-moon) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA NSSDCA — Surveyor 3 (1967-035A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A)
 - [NASA NSSDCA — Viking 1 Lander (1975-075C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C)
 - [NASA NSSDCA — Viking 2 Lander (1975-083C)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-083C)
@@ -197,17 +357,35 @@ Atlas card images: NASA/JPL/USGS · PIA00407 · NASA/JPL/USGS · PIA00405 · NAS
 - [NASA NSSDCA — Mars 2020, with the Ingenuity Helicopter (2020-052A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2020-052A)
 - [NASASpaceflight — Ingenuity’s mission ends after 72 flights](https://nasaspaceflight.com/2024/01/ingenuity-final-flight)
 - [NASA Science — Mars Pathfinder winds down (last data 27 Sept 1997)](https://science.nasa.gov/solar-system/mars-pathfinder-winds-down-after-phenomenal-mission/)
-- [NASA NSSDCA — Pioneer 10 (1972-012A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-012A)
-- [NASA NSSDCA — Pioneer 11 (1973-019A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-019A)
+- [NASA NSSDCA — Pioneer 10 (1972-012A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1972-012A) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA NSSDCA — Pioneer 11 (1973-019A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1973-019A) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA Science — Pioneer 10 sends last signal (and Pioneer 11, 1995)](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/)
-- [NASA NSSDCA — Dawn (2007-043A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A)
-- [NASA — Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://solarsystem.nasa.gov/news/746/nasas-dawn-mission-to-asteroid-belt-comes-to-end)
-- [NASA NSSDCA — NEAR Shoemaker (1996-008A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A)
+- [NASA NSSDCA — Dawn (2007-043A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-043A) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA — Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://solarsystem.nasa.gov/news/746/nasas-dawn-mission-to-asteroid-belt-comes-to-end) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA NSSDCA — NEAR Shoemaker (1996-008A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-008A) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/)
-- [NASA NSSDCA — Kepler (2009-011A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-011A)
-- [NASA — NASA retires Kepler space telescope (2,600+ planets)](https://www.nasa.gov/news-release/nasa-retires-kepler-space-telescope-passes-planet-hunting-torch)
+- [NASA NSSDCA — Kepler (2009-011A)](https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2009-011A) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA — NASA retires Kepler space telescope (2,600+ planets)](https://www.nasa.gov/news-release/nasa-retires-kepler-space-telescope-passes-planet-hunting-torch) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA/JPL/USGS — PIA00405: Earth’s Moon, seen by Galileo](https://science.nasa.gov/photojournal/earths-moon/) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA/JPL/USGS — PIA00407: Global color views of Mars (Viking)](https://photojournal.jpl.nasa.gov/catalog/PIA00407) — used for the journey and landing scenes, 3D models, textures or background
 - [NASA/JPL-Caltech/UCLA/MPS/DLR/IDA — PIA21906: Ceres seen by Dawn](https://science.nasa.gov/photojournal/high-resolution-ceres-view/) — used for the journey and landing scenes, 3D models, textures or background
+- [NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3)
+- [NASA NTRS — Surveyor 3 preliminary science results (6,315 pictures)](https://ntrs.nasa.gov/citations/19690074497)
+- [NASA Science — Footpads and footprints: humans and machine meet on the Moon](https://science.nasa.gov/earth/moon/footpads-and-footprints-humans-and-machine-meet-on-the-moon/)
+- [NASA — Lunar encore leads to first precision extraterrestrial landing (Apollo 12)](https://www.nasa.gov/humans-in-space/lunar-encore-leads-to-first-precision-extraterrestrial-landing)
+- [NASA — Apollo 11 Mission Overview](https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/)
+- [NASA JPL — The Apollo experiment that keeps on giving (laser reflectors)](https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/)
+- [NASA/GSFC/ASU — LRO: High Noon at Tranquility Base](https://www.lroc.asu.edu/images/65)
+- [NASA — NASA welcomes record-setting Artemis II Moonfarers back to Earth (10 Apr 2026)](https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/)
+- [NASA Science — Pioneer 10 (firsts, Jupiter, plaque, Aldebaran)](https://science.nasa.gov/mission/pioneer-10)
+- [NASA Ames — Pioneer 10 spacecraft sends last signal (2003)](https://nssdc.gsfc.nasa.gov/planetary/text/pion10_pr_20030225.txt)
+- [NASA JPL — Navigators guide NEAR to historic landing on asteroid Eros (2001)](https://www.jpl.nasa.gov/news/jpl-navigators-guide-near-to-historic-landing-on-asteroid-eros/)
+- [NASA — Flashback: NEAR at Eros (first to land on an asteroid)](https://www.nasa.gov/image-article/flashback-near-eros)
+- [NASA JPL — NASA’s Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end)
+- [NASA JPL — NASA spacecraft becomes first to orbit a dwarf planet (6 Mar 2015)](https://www.jpl.nasa.gov/news/nasa-spacecraft-becomes-first-to-orbit-a-dwarf-planet/)
+- [NASA JPL — Legacy of NASA’s Dawn, near the end of its mission (Vesta 14 months)](https://www.jpl.nasa.gov/news/legacy-of-nasas-dawn-near-the-end-of-its-mission)
+- [NASA JPL — Dawn’s engines complete firing, science continues (2018)](https://www.jpl.nasa.gov/news/dawns-engines-complete-firing-science-continues/)
+- [NASA — Occator Crater and Carbonates (PIA20694)](https://www.nasa.gov/image-article/occator-crater-carbonates/)
+- [NASA — Psyche mission overview (launched 13 Oct 2023, arrives July 2029)](https://science.nasa.gov/mission/psyche/mission-overview)
 
-_50 checked items, 73 sources._
+_101 checked items, 96 sources._

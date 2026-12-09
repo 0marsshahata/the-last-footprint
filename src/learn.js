@@ -3,6 +3,7 @@
 // how much they learned. With a one-tap opt-in, we also send the age group and the answers, anonymously,
 // to the team's Google Sheet. No names, no accounts, nothing that identifies a child.
 import { FINAL_QUIZ } from './content.js';
+import { WORLD } from './worldid.js';
 import { T } from './ui.js';
 
 // Google Apps Script web app (writes only to the team's own sheet). Empty = send nothing.
@@ -13,6 +14,20 @@ const PRE_N = 3;
 const QKEY = 'tlf_queue';
 // team trials: ?test, our private preview and local runs are flagged so the analysis leaves them out
 const TEST = /[?&]test\b/.test(location.search) || /claude|localhost|127\.0\.0\.1/.test(location.hostname);
+// group code (a class or a test day), from a shared link like ?group=FAM1. Kept for the visit, sent with the
+// anonymous answers so a teacher can see the averages of their own group. Never a name: 2–16 letters/digits.
+const GKEY = 'tlf_group';
+const okGroup = (g) => /^[A-Z0-9-]{2,16}$/.test(g);
+function readGroup() {
+  const p = new URLSearchParams(location.search);
+  let g = String(p.get('group') || p.get('code') || '').trim().toUpperCase();
+  if (!okGroup(g)) g = '';
+  try { if (g) sessionStorage.setItem(GKEY, g); else g = sessionStorage.getItem(GKEY) || ''; } catch { /* storage off */ }
+  return okGroup(g) ? g : '';
+}
+export const GROUP = readGroup();
+export const DATA_ENDPOINT = ENDPOINT;
+export { okGroup };
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const digits = (n, L) => (L === 'ar' ? String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n));
@@ -59,7 +74,7 @@ export function createLearn({ getLang, audio, onOpen, onClose, onQuestions }) {
     root.querySelector('#pre-eye').textContent = T('preEyebrow', L);
     root.querySelector('#pre-title').textContent = T('preTitle', L);
     if (step === 'intro') {
-      body.innerHTML = `<p class="pre-p">${T('preIntro', L)}</p>
+      body.innerHTML = `${GROUP ? `<p class="pre-grp">${T('groupOn', L)} <b dir="ltr" translate="no">${esc(GROUP)}</b></p>` : ''}<p class="pre-p">${T('preIntro', L)}</p>
         <div class="consent">
           <label class="c-check"><input type="checkbox" id="pre-ok" ${S.consent ? 'checked' : ''}><span>${T('consentLabel', L)}</span></label>
           <fieldset class="ages" ${S.consent ? '' : 'hidden'}><legend>${T('ageQ', L)}</legend>
@@ -147,7 +162,7 @@ export function createLearn({ getLang, audio, onOpen, onClose, onQuestions }) {
   // one message per moment; the sheet merges them into one row by session id
   function report(extra = {}) {
     if (!S.consent || !S.session) return;
-    send({ session: S.session, lang: getLang(), age: S.age, path: S.path, pre: S.pre, post: S.post, minutes: S.t0 ? (performance.now() - S.t0) / 60000 : null, test: TEST, version: VERSION, ...extra });
+    send({ session: S.session, lang: getLang(), age: S.age, path: S.path, pre: S.pre, post: S.post, minutes: S.t0 ? (performance.now() - S.t0) / 60000 : null, test: TEST, version: VERSION, ...(GROUP ? { group: GROUP } : {}), ...(WORLD !== 'mars' ? { world: WORLD } : {}), ...extra });
   }
 
   return {

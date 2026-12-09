@@ -67,7 +67,7 @@ This is a small, self-selected group with no control group, so we read it as a f
 
 - A **live rover tracker**: today’s position and last photo of Curiosity and Perseverance from NASA’s public data, next to the silent rovers.
 - Real **traverse maps** of each rover’s drive, **badges**, more quizzes, and a short “today’s footprint” fact.
-- Recorded voices for the Moon and deep-space machines (they use the device's voice for now), and more machines in each world.
+- More machines in each world (for example Lunokhod on the Moon and Voyager in deep space).
 - **Ask SOL**: a question box for children, starting with checked answers written by the team.
 
 ## The Ghost Hardware Atlas (the first screen)

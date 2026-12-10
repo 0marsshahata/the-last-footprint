@@ -240,6 +240,14 @@ python3 -m http.server 8000 -d docs
 # open http://localhost:8000
 ```
 
+**Run the tests** (from the repository folder; the tests expect the site on port 8777)
+
+```bash
+pip install playwright
+python3 -m http.server 8777 -d docs &
+python3 test/sw_update.py      # for example: an update reaches the very first reload
+```
+
 **Rebuild after changing the code**
 
 ```bash

@@ -1,7 +1,7 @@
 """After an update, the very first reload already runs the new code (never new page + old cached code)."""
 import asyncio, re, shutil
 from playwright.async_api import async_playwright
-D = "/home/claude/p1/dist/site/"
+D = "docs/"
 async def main():
     shutil.copy(D + "index.html", "/tmp/idx.bak"); shutil.copy(D + "app.js", "/tmp/app.bak"); shutil.copy(D + "sw.js", "/tmp/sw.bak")
     try:

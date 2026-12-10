@@ -19,7 +19,7 @@ English by default; Arabic is one tap away (the language button), or open https:
 
 | Minute | Do this | What it shows |
 |---|---|---|
-| 0:00 | Open the **[live site](https://0marsshahata.github.io/the-last-footprint/)** on a phone or laptop, tap the signal, choose **Mars → Instant Warp** | Mars lit by the Sun as it is *right now* (NASA Mars24 algorithm), a live “Spirit has been silent for …” counter |
+| 0:00 | Open the **[live site](https://0marsshahata.github.io/the-last-footprint/)** on a phone or laptop, tap the signal, choose **Mars → Instant Warp** | Mars lit by the Sun as it is *right now* (NASA Mars24 algorithm), a live “Spirit, silent for … days” counter |
 | 0:45 | Pick a landing site, **press and hold** to wake the rover, then open **Explore** | Each line is labelled **Fact** or **Story**; every Fact has a **Source** button to the NASA page |
 | 1:45 | Back on the home screen (**Start** button), choose **The Moon** or **Deeper in space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
 | 1:15 | On the home screen: **Who is listening right now?**, then **Some still answer… in another language** and **Why did they go silent?** | Live from NASA's Deep Space Network: which dish is hearing which spacecraft now. Laser mirrors on the Moon still answering (163 times in the past year, ILRS), and Lunokhod 1, lost for 39 years. Nine machines classified by why they fell silent, with live silence clocks |

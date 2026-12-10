@@ -297,11 +297,11 @@ Counts are the "Passes" cells of Table L1 in the ILRS report card for October 20
 
 | Mirror | Passes in the past year | Stations |
 |---|---|---|
-| Apollo 11 | 32 | Apache Point, USA · Grasse, France |
-| Apollo 14 | 28 | Apache Point, USA · Grasse, France |
-| Apollo 15 | 59 | Apache Point, USA · Grasse, France · Matera, Italy · Wettzell, Germany |
-| Lunokhod 1 | 22 | Apache Point, USA · Grasse, France |
-| Lunokhod 2 | 22 | Apache Point, USA · Grasse, France · Wettzell, Germany |
+| Apollo 11 | 32 | Apache Point (USA) · Grasse (France) |
+| Apollo 14 | 28 | Apache Point (USA) · Grasse (France) |
+| Apollo 15 | 59 | Apache Point (USA) · Grasse (France) · Matera (Italy) · Wettzell (Germany) |
+| Lunokhod 1 | 22 | Apache Point (USA) · Grasse (France) |
+| Lunokhod 2 | 22 | Apache Point (USA) · Grasse (France) · Wettzell (Germany) |
 
 ## Why they went silent, and what was passed on
 

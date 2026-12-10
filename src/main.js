@@ -1228,7 +1228,7 @@ ui.explore.addEventListener('click', () => {
 });
 $('#about-btn').addEventListener('click', () => explore.openAbout());
 // the home column scrolls on small or crowded screens: the dust copy of the title stays put, so it fades while scrolled
-document.querySelector('.home-col').addEventListener('scroll', (e) => opening.setDustOff(e.currentTarget.scrollTop > 4), { passive: true });
+document.querySelector('.home-col').addEventListener('scroll', (e) => { const up = e.currentTarget.scrollTop > 4; opening.setDustOff(up); document.body.classList.toggle('home-scrolled', up); }, { passive: true });
 // Ask SOL: recorded answers once they exist (sol_ask_<id>_<lang>.mp3), the device voice until then
 const ASK_FILES = false;
 const askSol = createAskSol({ getLang: () => S.lang,

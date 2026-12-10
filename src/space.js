@@ -222,7 +222,7 @@ export const SPACE = {
 
   strings: {
     loading: { ar: 'بنضبط الإريال على الفضاء البعيد…', en: 'Tuning the antenna to deep space…' },
-    silentA: { ar: 'Pioneer 10 ساكتة بقالها', en: 'Pioneer 10 has been silent for' },
+    silentA: { ar: 'Pioneer 10 ساكتة بقالها', en: 'Pioneer 10, silent for' },
     warpDesc: { ar: 'انزل علطول جنب المركبات وصحّيها', en: 'Fly straight to the spacecraft and wake them' },
     marsTime: { ar: 'الفضاء البعيد', en: 'Deep space' },
     guideHello: { ar: 'أهلًا يا مستكشف! أنا SOL، والنهارده رايحين أبعد من أي كوكب.', en: 'Hi, explorer! I’m SOL, and today we go farther than any planet.' },

@@ -24,12 +24,13 @@ const NAMES = {
   LRO: { ar: 'LRO اللي بيلف حوالين القمر', en: 'LRO, orbiting the Moon', moon: 1 }, JWST: { ar: 'تلسكوب جيمس ويب', en: 'the James Webb Space Telescope' },
 };
 const IGNORE = new Set(['DSN', 'DSS', 'TEST', 'TBD', 'RFC', 'GBRA']);
+const C_KMS = 299792.458; // light, km per second: time = distance / c, so both numbers come from one reading
 const SILENT = { mars: 'Spirit', moon: 'Surveyor 3', space: 'Pioneer 10' };
 
 const dig = (s, L) => (L === 'ar' ? String(s).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g, '٫') : String(s));
 function distance(km, L) {
   if (km >= 1e9) return `${dig((km / 1e9).toFixed(1).replace(/\.0$/, ''), L)} ${L === 'ar' ? 'مليار كم' : 'billion km'}`;
-  if (km >= 1e6) return `${dig(Math.round(km / 1e6), L)} ${L === 'ar' ? 'مليون كم' : 'million km'}`;
+  if (km >= 1e6) return `${dig(km < 1e7 ? (km / 1e6).toFixed(1).replace(/\.0$/, '') : Math.round(km / 1e6), L)} ${L === 'ar' ? 'مليون كم' : 'million km'}`;
   return `${dig(Math.round(km / 1000), L)} ${L === 'ar' ? 'ألف كم' : 'thousand km'}`;
 }
 // Arabic counts: 1 ساعة, 2 ساعتين, 3–10 ساعات, 11+ ساعة
@@ -48,7 +49,7 @@ function lightTime(sec, L) {
 export function createDSN({ getLang }) {
   const el = document.getElementById('dsn');
   if (!el) return { refresh() {} };
-  let links = [], friendly = {}, at = 0, idx = 0, live = false, rot = null, poll = null;
+  let links = [], friendly = {}, at = 0, idx = 0, live = false, more = false, rot = null, poll = null;
 
   function parse(xml) {
     const doc = new DOMParser().parseFromString(xml, 'text/xml');
@@ -64,7 +65,7 @@ export function createDSN({ getLang }) {
       const tg = [...n.getElementsByTagName('target')].find((t) => (t.getAttribute('name') || '').toUpperCase() === sc);
       const km = tg ? +tg.getAttribute('downlegRange') : -1, rtlt = tg ? +tg.getAttribute('rtlt') : -1;
       if (!(km > 0 && rtlt > 0)) continue;
-      out.push({ dish: n.getAttribute('name').replace('DSS', 'DSS '), site, sc, km, oneWay: rtlt / 2 });
+      out.push({ dish: n.getAttribute('name').replace('DSS', 'DSS '), site, sc, km, oneWay: km / C_KMS });
     }
     // the most telling first: Mars, then the farthest
     const rank = (l) => (NAMES[l.sc]?.mars ? 3 : NAMES[l.sc]?.far ? 2 : NAMES[l.sc] ? 1 : 0) * 1e12 + l.km;
@@ -81,8 +82,10 @@ export function createDSN({ getLang }) {
       : `<span class="dsn-old">${T('dsnLast', L).replace('{t}', new Date(at).toLocaleTimeString(L === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }))}</span>`;
     el.innerHTML = `<div class="dsn-top"><b>${T('dsnTitle', L)}</b>${when}</div>
       <p class="dsn-line" aria-live="off">${T('dsnLine', L).replace('{dish}', `<bdi>${l.dish}</bdi>`).replace('{site}', (SITES[l.site] || { ar: l.site, en: l.site })[L])
-        .replace('{sc}', `<b><bdi>${name(l.sc, L)}</bdi></b>`).replace('{km}', distance(l.km, L)).replace('{lt}', lightTime(l.oneWay, L))}</p>
-      <p class="dsn-why">${T('dsnWhy_' + WORLD, L).replace('{silent}', SILENT[WORLD])} <span class="src-line">${srcButton(['dsnNow', ...(WORLD === 'mars' ? ['spiritStop'] : [])], L)}</span></p>`;
+        .replace('{sc}', `<b><bdi${L === 'ar' ? ' dir="rtl"' : ''}>${name(l.sc, L)}</bdi></b>`).replace('{km}', distance(l.km, L)).replace('{lt}', lightTime(l.km / C_KMS, L))}</p>
+      <details class="dsn-more"${more ? ' open' : ''}><summary><span>${T('dsnShort_' + WORLD, L)}</span> <span class="dsn-more-btn">${T(more ? 'readLess' : 'readMore', L)}</span></summary>
+      <p class="dsn-why">${T('dsnWhy_' + WORLD, L)} <span class="src-line">${srcButton(['dsnNow', ...(WORLD === 'mars' ? ['spiritStop'] : [])], L)}</span></p></details>`;
+    el.querySelector('details').addEventListener('toggle', (e) => { more = e.target.open; e.target.querySelector('.dsn-more-btn').textContent = T(more ? 'readLess' : 'readMore', L); });
   }
   async function load() {
     try {

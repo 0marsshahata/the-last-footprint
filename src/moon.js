@@ -223,7 +223,7 @@ export const MOON = {
 
   strings: {
     loading: { ar: 'بنضبط الإريال على القمر…', en: 'Tuning the antenna to the Moon…' },
-    silentA: { ar: 'محدش مشي على القمر من', en: 'Nobody has walked on the Moon for' },
+    silentA: { ar: 'محدش مشي على القمر من', en: 'No one has walked on the Moon for' },
     warpDesc: { ar: 'انزل علطول جنب الأجهزة وصحّيها', en: 'Drop straight to the machines and wake them' },
     marsTime: { ar: 'الوقت على القمر', en: 'Moon local time' },
     guideHello: { ar: 'أهلًا يا مستكشف! أنا SOL، والنهارده إحنا على القمر.', en: 'Hi, explorer! I’m SOL, and today we are on the Moon.' },

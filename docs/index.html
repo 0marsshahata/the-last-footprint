@@ -780,7 +780,8 @@ html[lang=ar] .stepper li::before{content:counter(st,arabic-indic)}
 .wit-beam .photon{animation:witshot 2.6s linear infinite}
 @keyframes witshot{0%{transform:translateX(0)}50%{transform:translateX(236px)}100%{transform:translateX(0)}}
 html[dir=rtl] .wit-beam svg{transform:scaleX(-1)}
-.wit-h{font-size:16px;margin:18px 0 6px}
+.wit-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;font-size:16px;margin:18px 0 6px}
+.wit-h .src-line,.wit-beam figcaption .src-line{display:inline-flex;margin:0;font-size:12px;font-weight:400}
 .wit-sub{font-size:13px;color:var(--ink-2);line-height:1.6}
 .wit-list{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:8px}
 .wm{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
@@ -788,8 +789,8 @@ html[dir=rtl] .wit-beam svg{transform:scaleX(-1)}
 .wm-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .wm-n{font-family:"Chakra",var(--body);font-size:20px;font-weight:600;color:#7ff0ff}.wm-n small{font-size:12px;color:var(--ink-2);font-weight:400}
 .wm-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin:6px 0}.wm-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#3fb5d1,#7ff0ff)}
-.wm p{font-size:13px;line-height:1.55;margin:0}.wm .wm-st{color:var(--ink-3);font-size:12px;margin-top:2px}
-.wit-note{display:block;color:var(--ink-3);font-size:11.5px;margin-top:4px}
+.wm p{font-size:13px;line-height:1.55;margin:0}.wm-st .st{white-space:nowrap}.wm .wm-st{color:var(--ink-3);font-size:12px;margin-top:2px}
+.wit-note{display:block;color:var(--ink-3);font-size:11.5px;margin:6px 0 0}
 .wit-learn{margin:6px 0;padding-inline-start:20px;font-size:14px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.wit-ico i,.wit-beam .photon{animation:none}.wit-ico i{opacity:1}}
 .cz-card{background:linear-gradient(135deg,rgba(90,60,30,.45),rgba(20,11,8,.55));border-color:rgba(255,190,120,.3)}
@@ -831,6 +832,38 @@ html[dir=rtl] .wit-beam svg{transform:scaleX(-1)}
 .ask-chips .chip.on{border-color:var(--cyan);background:rgba(127,240,255,.14)}
 @media (hover:hover) and (pointer:fine){.ask-chips .chip:hover{background:rgba(255,255,255,.12)}}
 .pill.story{background:rgba(160,120,255,.2);color:#cdb8ff}
+
+/* ---------- first screen on phones: text readable over the planet, Start in view, quiet header ---------- */
+.home-intro{display:flex;flex-direction:column;gap:10px}
+.dsn-more summary{list-style:none;cursor:pointer;margin-top:4px;color:var(--ink-2);font-size:12.5px}
+.dsn-more summary::-webkit-details-marker{display:none}
+.dsn-more-btn{color:#bff4ff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.dsn-more summary:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.dsn-more .dsn-why{margin-top:6px}
+#top::before{content:"";position:absolute;z-index:-1;inset:calc(-14px - var(--safe-t)) -16px -14px;background:linear-gradient(180deg,rgba(9,5,4,.94) 62%,rgba(9,5,4,0));opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+body.home-scrolled[data-stage=home] #top::before{opacity:1}
+@media (max-width:600px),(max-aspect-ratio:19/20){
+  .home-intro{position:relative;isolation:isolate;gap:6px;padding:8px 10px;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+  .home-intro::before{content:"";position:absolute;z-index:-1;inset:-4px -8px;border-radius:40px;background:rgba(9,5,4,.66);filter:blur(12px)}
+  .home-intro .challenge-line{margin:0;text-align:center;color:rgba(240,243,250,.92)}
+  .atlas-head{position:relative;isolation:isolate;padding:4px 2px;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+  .atlas-head::before{content:"";position:absolute;z-index:-1;inset:-4px -10px;border-radius:30px;background:rgba(9,5,4,.6);filter:blur(10px)}
+  .home-col{-webkit-mask-image:linear-gradient(180deg,transparent calc(52px + var(--safe-t)),#000 calc(70px + var(--safe-t)));mask-image:linear-gradient(180deg,transparent calc(52px + var(--safe-t)),#000 calc(70px + var(--safe-t)))}
+  .counter{max-width:100%;min-width:0;font-size:12.5px;gap:8px;padding:8px 12px}
+  .counter b{font-size:15px}
+  .counter .c-clock{font-size:12px;padding-inline-start:8px}
+  .atlas-card.ready{order:-1}
+  .counter>span:nth-child(2){min-width:0;text-wrap:balance}
+  .counter{border-radius:18px}
+  .counter .c-clock{flex:none}
+  #top{height:40px}
+  #top .chip-btn{flex:none}
+  .atlas-card:not(.ready){grid-template-columns:48px 1fr;grid-template-areas:"img tag" "img txt";align-items:start;row-gap:6px}
+  .atlas-card:not(.ready) .ac-img{grid-area:img;align-self:center}
+  .atlas-card:not(.ready) .ac-txt{grid-area:txt}
+  .atlas-card:not(.ready) .ac-tag{grid-area:tag;position:static;justify-self:start}
+  .ac-txt b{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -855,17 +888,19 @@ html[dir=rtl] .wit-beam svg{transform:scaleX(-1)}
     <h1 class="sr-only">The Last Footprint</h1>
     <div id="title-slot" aria-hidden="true"></div>
     <div class="home-body">
+      <div class="home-intro">
       <p class="tagline" data-t="tagline">المهمة ممكن تخلص… بس أثرها بيفضل</p>
       <p class="challenge-line"><span data-t="challengeA">تحدي</span> <bdi dir="ltr">NASA Space Apps 2026 · “Abandoned but not Forgotten”</bdi><br><span data-t="challengeB">مبني على بيانات ناسا المفتوحة</span> · <button id="challenge-data" class="link-btn" type="button" data-t="challengeData">شوف البيانات</button></p>
+      </div>
       <div class="counter glass" role="timer" aria-live="off">
         <span class="pulse" aria-hidden="true"></span>
         <span><span data-t="silentA">Spirit ساكت بقاله</span> <b id="c-days">0</b> <span data-t="silentB">يوم</span></span>
         <span id="c-clock" class="c-clock">00:00:00</span>
       </div>
-      <div id="dsn" class="dsn glass" hidden></div>
       <div id="atlas" class="atlas">
         <p class="atlas-head"><span class="eyebrow-sm" data-t="atlasEyebrow">أطلس الأجهزة المنسية</span><span class="atlas-lead" data-t="atlasLead">اختار هتستكشف فين</span></p>
         <div class="atlas-cards"></div>
+        <div id="dsn" class="dsn glass" hidden></div>
         <div class="atlas-extra"></div>
         <p class="atlas-credit"></p>
       </div>
@@ -1059,7 +1094,7 @@ html[dir=rtl] .wit-beam svg{transform:scaleX(-1)}
 <p id="credit" class="ui hall-ui" data-t="credit"></p>
 <div id="fps"></div>
 
-<script src="models/space-tex.js?v=095324e0d413"></script>
-<script src="app.js?v=095324e0d413"></script>
+<script src="models/space-tex.js?v=5d0a4039fb97"></script>
+<script src="app.js?v=5d0a4039fb97"></script>
 </body>
 </html>

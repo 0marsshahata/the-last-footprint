@@ -90,7 +90,7 @@ p(`Counts are the "Passes" cells of Table L1 in the ILRS report card for October
 p();
 p('| Mirror | Passes in the past year | Stations |');
 p('|---|---|---|');
-ILRS.mirrors.forEach((m) => { n++; p(`| ${m.name} | ${Object.values(m.rows).reduce((a, b) => a + b, 0)} | ${Object.keys(m.rows).map((k) => ILRS.stations[k].en).join(' · ')} |`); });
+ILRS.mirrors.forEach((m) => { n++; p(`| ${m.name} | ${Object.values(m.rows).reduce((a, b) => a + b, 0)} | ${Object.keys(m.rows).map((k) => `${ILRS.stations[k].name} (${ILRS.stations[k].en})`).join(' · ')} |`); });
 p();
 p('## Why they went silent, and what was passed on');
 p();

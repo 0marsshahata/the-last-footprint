@@ -22,7 +22,7 @@ Object.assign(SRC, {
 // (Grasse reports each laser colour on its own row, so its rows are listed as the report gives them.)
 export const ILRS = {
   period: { ar: 'من ١ نوفمبر ٢٠٢٥ لحد ٣١ أكتوبر ٢٠٢٦', en: '1 November 2025 to 31 October 2026' },
-  stations: { apache: { ar: 'Apache Point، أمريكا', en: 'Apache Point, USA' }, grasse: { ar: 'Grasse، فرنسا', en: 'Grasse, France' }, matera: { ar: 'Matera، إيطاليا', en: 'Matera, Italy' }, wettzell: { ar: 'Wettzell، ألمانيا', en: 'Wettzell, Germany' } },
+  stations: { apache: { name: 'Apache Point', ar: 'أمريكا', en: 'USA' }, grasse: { name: 'Grasse', ar: 'فرنسا', en: 'France' }, matera: { name: 'Matera', ar: 'إيطاليا', en: 'Italy' }, wettzell: { name: 'Wettzell', ar: 'ألمانيا', en: 'Germany' } },
   mirrors: [
     { id: 'a11', name: 'Apollo 11', by: { ar: 'سابها رواد Apollo 11 جنب Eagle، سنة ١٩٦٩', en: 'Left by the Apollo 11 crew next to Eagle, 1969' }, rows: { apache: 15, grasse: 14 + 3 } },
     { id: 'a14', name: 'Apollo 14', by: { ar: 'سابها رواد Apollo 14', en: 'Left by the Apollo 14 crew' }, rows: { apache: 11, grasse: 14 + 3 } },
@@ -60,27 +60,25 @@ export function createWitness({ getLang, audio }) {
     dlg.querySelector('.close').setAttribute('aria-label', T('close', L));
     const max = Math.max(...ILRS.mirrors.map(total));
     const rows = ILRS.mirrors.map((m) => {
-      const n = total(m), st = Object.keys(m.rows).map((k) => ILRS.stations[k][L]).join(' · ');
+      const n = total(m), st = Object.keys(m.rows).map((k) => `<span class="st"><bdi translate="no">${ILRS.stations[k].name}</bdi> (${ILRS.stations[k][L]})</span>`).join(' · ');
       return `<li class="wm${m.star ? ' star' : ''}"><div class="wm-head"><b translate="no">${m.name}</b><span class="wm-n">${dig(n, L)} <small>${T('witTimes', L)}</small></span></div>
         <span class="wm-bar" aria-hidden="true"><i style="width:${Math.round((n / max) * 100)}%"></i></span>
-        <p>${esc(m.by[L])}</p><p class="wm-st">${esc(st)}</p></li>`;
+        <p>${esc(m.by[L])}</p><p class="wm-st">${st}</p></li>`;
     }).join('');
     const story = LUNOKHOD.map((s) => `<li><span class="ms-date">${esc(s.date[L])}</span><p>${esc(s.t[L].replace('{n}', dig(s.n ? s.n() : '', L)))}</p>
       <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(s.src, L)}</p></li>`).join('');
     body.innerHTML = `
       <p class="wit-lead">${T('witLead', L)}</p>
       <figure class="wit-beam" aria-hidden="true"><svg viewBox="0 0 320 70"><circle cx="26" cy="35" r="18" fill="#3a78c9"/><path d="M14 30c6-6 14-8 22-4M12 40c8 4 16 4 24-2" stroke="#7fd28a" stroke-width="3" fill="none"/><circle cx="296" cy="35" r="12" fill="#cfcac2"/><line x1="46" y1="35" x2="282" y2="35" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="3 5"/><circle class="photon" cx="46" cy="35" r="4" fill="#7ff0ff"/></svg>
-        <figcaption>${T('witBeam', L)}</figcaption></figure>
-      <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(['a11Laser'], L)}</p>
-      <h3 class="wit-h">${T('witMirrors', L)}</h3>
+        <figcaption>${T('witBeam', L)} <span class="src-line">${srcButton(['a11Laser'], L)}</span></figcaption></figure>
+      <h3 class="wit-h"><span>${T('witMirrors', L)}</span><span class="src-line">${srcButton(['ilrsOct26'], L)}</span></h3>
       <p class="wit-sub">${T('witMirrorsSub', L).replace('{p}', esc(ILRS.period[L])).replace('{n}', dig(ILRS_TOTAL, L))}</p>
       <ul class="wit-list">${rows}</ul>
-      <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(['ilrsOct26'], L)} <small class="wit-note">${T('witNote', L)}</small></p>
+      <p class="wit-note">${T('witNote', L)}</p>
       <h3 class="wit-h">${T('witL1Title', L)}</h3>
       <ol class="ms-time wit-time">${story}</ol>
-      <h3 class="wit-h">${T('witLearn', L)}</h3>
-      <ul class="wit-learn"><li>${T('witLearn1', L)}</li><li>${T('witLearn2', L)}</li><li>${T('witLearn3', L)}</li></ul>
-      <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(['a11Laser'], L)}</p>`;
+      <h3 class="wit-h"><span>${T('witLearn', L)}</span><span class="src-line">${srcButton(['a11Laser'], L)}</span></h3>
+      <ul class="wit-learn"><li>${T('witLearn1', L)}</li><li>${T('witLearn2', L)}</li><li>${T('witLearn3', L)}</li></ul>`;
   }
   function open() {
     lastFocus = document.activeElement; render();

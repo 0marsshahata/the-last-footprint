@@ -1,6 +1,6 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
-OUT="/home/claude/p1/shots/"
+OUT="shots/"
 W, LANG, M = sys.argv[1], sys.argv[2], (len(sys.argv) > 3)
 VW, VH = (390, 844) if M else (1280, 800)
 async def main():

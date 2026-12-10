@@ -469,7 +469,8 @@ export function buildOpening(renderer, quality) {
       rig.side += (rig.sideTarget * smooth(2.5, 4.5, t) - rig.side) * Math.min(1, dt * 3);
       rig.lift += (rig.liftTarget * smooth(2.5, 4.5, t) - rig.lift) * Math.min(1, dt * 3);
       beacons.forEach((b, i) => { b.target = !b.site.extra && t > 1.5 + i * 0.45 ? 1 : 0; });
-      title.progress = smooth(1.7, 4.3, t); title.opacity = smooth(1.5, 2.2, t);
+      title.progress = smooth(1.7, 4.3, t);
+      if (st.phase === 'intro') title.opacity = smooth(1.5, 2.2, t); // after that, home eases it (below), so the fade is not undone every frame
       if (st.phase === 'intro' && t > 4.4) st.phase = 'home';
       // once the crisp title is on screen the dust stays as a soft shimmer behind it
       if (st.phase === 'home') title.opacity += ((st.dustOff ? 0 : 0.38) - title.opacity) * Math.min(1, dt * (st.dustOff ? 6 : 1.2));

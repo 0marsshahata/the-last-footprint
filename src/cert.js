@@ -17,7 +17,7 @@ function footprint(g, x, y, s, rot, color) {
   g.restore();
 }
 
-export function drawCertificate(name, lang, date = new Date(), badges = [], quiz = null) {
+export function drawCertificate(name, lang, date = new Date(), badges = [], quiz = null, opts = {}) {
   const W = 1600, H = 1100;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -39,7 +39,7 @@ export function drawCertificate(name, lang, date = new Date(), badges = [], quiz
   g.font = `600 30px ${DISPLAY}`; g.fillStyle = 'rgba(246,238,230,0.7)';
   g.fillText('NASA SPACE APPS 2026 · KAFR EL SHEIKH · TEAM 3M', W / 2, 140);
   g.font = ar ? `68px ${ARABIC_DISPLAY}` : `600 70px ${DISPLAY}`; g.fillStyle = '#ffe2c8';
-  g.fillText(T('certTitle', lang), W / 2, 250);
+  g.fillText(opts.title || T('certTitle', lang), W / 2, 250);
 
   // the name
   let size = 112; g.font = `600 ${size}px ${ar ? ARABIC : DISPLAY}`;
@@ -52,7 +52,7 @@ export function drawCertificate(name, lang, date = new Date(), badges = [], quiz
   // the line, wrapped
   g.font = `400 36px ${ar ? ARABIC : '"IBM Plex Sans Arabic", "Plex Arabic", "Segoe UI", sans-serif'}`; g.fillStyle = 'rgba(246,238,230,0.9)';
   // balanced wrap: same number of lines as a greedy wrap, but evenly long (no lonely last word)
-  const text = T('certLine', lang), words = text.split(' ');
+  const text = opts.line || T('certLine', lang), words = text.split(' ');
   const maxW = W - 420, nLines = Math.max(1, Math.ceil(g.measureText(text).width / maxW));
   const target = g.measureText(text).width / nLines + 40;
   const lines = []; let cur = '';
@@ -62,7 +62,7 @@ export function drawCertificate(name, lang, date = new Date(), badges = [], quiz
 
   // three footprints for the three rovers, then a glowing one: yours
   const fy = 715;
-  [['Sojourner', 1997], ['Spirit', 2004], ['Opportunity', 2004]].forEach(([n, y], i) => {
+  (opts.marks || [['Sojourner', 1997], ['Spirit', 2004], ['Opportunity', 2004]]).forEach(([n, y], i) => {
     const x = W / 2 - 420 + i * 230;
     footprint(g, x, fy, 1.15, -0.25 + i * 0.12, 'rgba(255,214,180,0.75)');
     g.font = `600 24px ${DISPLAY}`; g.fillStyle = 'rgba(246,238,230,0.8)'; g.fillText(n, x, fy + 80); g.font = `500 20px ${DISPLAY}`; g.fillStyle = 'rgba(246,238,230,0.5)'; g.fillText(String(y), x, fy + 108);
@@ -75,7 +75,7 @@ export function drawCertificate(name, lang, date = new Date(), badges = [], quiz
   if (badges.includes('sol18')) extras.push(ar ? '★ أنقذ Spirit في يوم ١٨' : '★ SAVED SPIRIT ON SOL 18');
   if (quiz) {
     const n = (v) => (ar ? String(v).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(v));
-    extras.push('★ ' + T('certQuiz', lang).replace('{n}', n(quiz.score)).replace('{t}', n(quiz.total)));
+    extras.push('★ ' + T(opts.quizKey || 'certQuiz', lang).replace('{n}', n(quiz.score)).replace('{t}', n(quiz.total)));
   }
   if (extras.length) {
     g.font = `600 24px ${ar ? ARABIC : DISPLAY}`; g.fillStyle = '#ffb36b';

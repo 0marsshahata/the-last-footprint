@@ -24,6 +24,7 @@ import { createFinale } from './finale.js';
 import { srcButton, initSourcePopover } from './sources.js';
 import { createLearn } from './learn.js';
 import { createAtlas } from './atlas.js';
+import { createGame } from './game.js';
 import { ATLAS } from './content.js';
 import { drawCertificate } from './cert.js';
 import { buildExpedition } from './expedition.js';
@@ -68,6 +69,11 @@ const atlas = createAtlas({
     if (VOICE_FILES) speech.preload(['solPre', 'guideHello', 'guideChoose'].map((k) => solFile(k)));
     document.body.classList.remove('atlas-on'); audio.beep(1); requestAnimationFrame(() => $('#go-warp').focus({ preventScroll: true })); },
   onQuiz: (i, ok) => audio.beep(ok ? 2 : 0),
+});
+const game = createGame({
+  getLang: () => S.lang,
+  sound: (ok) => { if (ok) audio.beep(2); }, // no error sound for a wrong pick
+  onCert: (name, quiz) => makeCert(name, [], quiz, { title: T('wgCertTitle', S.lang), line: T('wgCertLine', S.lang), quizKey: 'wgCertQuiz', marks: [['Opportunity', 2018], ['Eagle', 1969], ['Pioneer 10', 2003]] }),
 });
 $('#atlas-back').addEventListener('click', () => { document.body.classList.add('atlas-on'); requestAnimationFrame(() => $('#atlas .atlas-card')?.focus({ preventScroll: true })); });
 const learn = createLearn({ getLang: () => S.lang, audio,
@@ -583,7 +589,7 @@ $('#lang').addEventListener('click', () => {
   try { localStorage.setItem('tlf-lang', S.lang); } catch (e) {}
   applyLang(S.lang); renderTag(); if (S.started) prefetchVoices();
   opening.resize(S.lang); rebuildTitle(); renderCounter(); renderSiteStatus();
-  layoutGuide(); renderChips(); renderJourney(); explore.refresh(); finale.refresh(); learn.refresh(); atlas.refresh(); witness.render(); causes.render(); dsn.refresh(); askSol.render(); renderGhostChips();
+  layoutGuide(); renderChips(); renderJourney(); explore.refresh(); finale.refresh(); learn.refresh(); atlas.refresh(); game.render(); witness.render(); causes.render(); dsn.refresh(); askSol.render(); renderGhostChips();
   if ((S.stage === 'pick' || S.stage === 'ending' || S.stage === 'exp' || S.stage === 'edl') && guideUI.typing.key) guideSay(guideUI.typing.key, guideUI.typing.then);
   renderExpButton(); renderExpHUD(true); if (xp.step) setStep(xp.step);
   if (ui.bubble.classList.contains('show')) showLine(S.focus, S.line[S.focus]);
@@ -1350,9 +1356,14 @@ endUI.form.addEventListener('submit', async (e) => {
   audio.chime();
   await fontsReady();
   learn.finished(); endStep(3);
-  const c = drawCertificate(name, S.lang, new Date(), [...S.badges], S.quiz);
+  makeCert(name, [...S.badges], S.quiz, {}, () => { endUI.busy = false; S.done = true; renderJourney(); });
+});
+// draws a certificate, puts it in the dialog and opens it (used by the ending and by the why-silent game)
+async function makeCert(name, badges, quiz, opts, after) {
+  await fontsReady();
+  const c = drawCertificate(name, S.lang, new Date(), badges, quiz, opts);
   c.toBlob((blob) => {
-    endUI.busy = false;
+    after?.();
     if (!blob) return;
     if (cert.url) URL.revokeObjectURL(cert.url);
     cert.url = URL.createObjectURL(blob); cert.blob = blob;
@@ -1360,10 +1371,9 @@ endUI.form.addEventListener('submit', async (e) => {
     cert.img.alt = `${T('certTitle', S.lang)}: ${name}`;
     cert.dl.href = cert.url;
     cert.dl.download = `The-Last-Footprint-${name.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'explorer'}.png`;
-    S.done = true; renderJourney();
     openCert();
   }, 'image/png');
-});
+}
 function openCert() {
   cert.back = document.activeElement;
   cert.root.hidden = false; void cert.root.offsetWidth; cert.root.classList.add('open');

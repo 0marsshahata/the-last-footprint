@@ -188,7 +188,7 @@ export const MACHINES = [
     revive: [] },
 ];
 const NO_REVIVE = {
-  eagle: { ar: 'مش محتاج: لسه بيرد، بس بالنور مش بالراديو.', en: 'No need: it still answers, by light instead of radio.', src: ['ilrsOct26', 'a11Laser'], wit: true },
+  eagle: { ar: 'مش محتاج: المراية اللي جنبه لسه بترد، بالنور مش بالراديو.', en: 'No need: the mirror beside it still answers, by light instead of radio.', src: ['ilrsOct26', 'a11Laser'], wit: true },
   lrv: { ar: 'مفيش محاولة: محدش كان ناوي يرجعلها. اتسابت بقصد.', en: 'No attempt: nobody planned to come back for it. It was left on purpose.', src: ['a17Home'] },
   dawn: { ar: 'مفيش محاولة: من غير وقود مش هتقدر توجّه الإريال للأرض تاني. ناسا أعلنت النهاية يوم ١ نوفمبر ٢٠١٨، وهي هتفضل تلف حوالين Ceres ٢٠ سنة على الأقل.', en: 'No attempt: without fuel it can never point its antenna home again. NASA declared the end on 1 November 2018; it will keep circling Ceres for at least 20 years.', src: ['dawnJplEnd'] },
 };
@@ -204,14 +204,14 @@ export const verdictSrc = (m) => m[m.verdictSrc];
 const mirrorN = (id) => { const m = ILRS.mirrors.find((x) => x.id === id); return m ? total(m) : 0; };
 const lessonText = (m, L) => m.lesson[L].replace('{n}', dig(m.lessonN ? mirrorN(m.lessonN) : '', L));
 
-function counterHTML(m, L) {
+export function counterHTML(m, L) {
   if (m.still) return `<span class="sc sc-live"><i aria-hidden="true"></i>${T('stillAnswers', L)}</span>`;
   const f = silentFor(m.silent, L);
   return `<span class="sc" data-silent="${m.silent}"><span class="sc-l">${T('silentFor', L)}</span> <b class="sc-d">${f.days}</b> ${T('days', L)} <span class="sc-c" translate="no">${f.clock}</span></span>`;
 }
 // keeps every visible silence clock ticking, once a second
 let tick = null;
-function startTicks(getLang) {
+export function startTicks(getLang) {
   if (tick) return;
   tick = setInterval(() => {
     const els = document.querySelectorAll('.sc[data-silent]');

@@ -249,8 +249,8 @@ html[lang=ar] .eyebrow-sm.t{font-family:var(--body);letter-spacing:.02em;font-si
 .btn{height:46px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .15s var(--ease),background .2s,box-shadow .3s}
 .btn:hover{background:rgba(255,255,255,.14)}
 .btn:active{transform:scale(.97)}
-.btn.primary,#explore button.primary,#game button.primary{color:#0c1418;background:linear-gradient(180deg,#bff4ff,#6fd9f5);border:0;box-shadow:0 8px 30px rgba(111,217,245,.3)}
-#explore button.primary,#game button.primary{height:44px;padding:0 20px;border-radius:999px;font-weight:600;margin-top:12px}
+.btn.primary,#explore button.primary,#game button.primary,#wg button.primary{color:#0c1418;background:linear-gradient(180deg,#bff4ff,#6fd9f5);border:0;box-shadow:0 8px 30px rgba(111,217,245,.3)}
+#explore button.primary,#game button.primary,#wg button.primary{height:44px;padding:0 20px;border-radius:999px;font-weight:600;margin-top:12px}
 a:focus-visible,input:focus-visible,[role=tabpanel]:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 
 /* ---------- explore sheet ---------- */
@@ -881,6 +881,42 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 }
 .verdict{margin:0 0 8px;font-size:15.5px;font-weight:600;line-height:1.55;color:#fff3e6;text-wrap:pretty}
 .cz-m .verdict{font-size:14px;margin:4px 0 6px}
+
+/* ---------- play: why did they go silent? ---------- */
+.wg{padding:14px 16px 16px;border-radius:20px;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(255,190,120,.3);background:linear-gradient(160deg,rgba(70,40,22,.55),rgba(20,11,8,.6))}
+.wg-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wg-top h3{margin:0;font-size:17px;color:#ffe2c8}
+.wg-n{font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+.wg-m{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.wg-m b{font-size:18px;color:#fff}.wg-m>span:not(.cause){font-size:12.5px;color:var(--ink-3)}
+.wg-sit{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.wg-q{margin:2px 0 0;font-size:15.5px;font-weight:600;color:#ffd7ad}
+.wg-opts{display:flex;flex-direction:column;gap:8px}
+.wg-opt{min-height:52px;padding:10px 14px;border-radius:14px;text-align:start;font-size:15px;line-height:1.45;color:var(--ink);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);transition:transform .14s ease-out,background .18s ease-out,border-color .18s ease-out}
+.wg-opt:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.wg-opt:not([aria-disabled]):hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}}
+.wg-opt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wg-opt[aria-disabled]{cursor:default}
+.wg-opt.right{color:#0d1f12;background:linear-gradient(180deg,#d9f7e0,#9be3ae);border-color:transparent;font-weight:600}
+.wg-opt.picked{opacity:.7;border-style:dashed}
+.wg-opt[aria-disabled]:not(.right):not(.picked){opacity:.45}
+.wg-fb:empty{display:none}
+.wg-fb{display:flex;flex-direction:column;gap:6px;outline:none}
+.wg-say{margin:0;font-size:15px;color:#ffd7ad}
+.wg-fb .verdict{margin:0}
+.wg-fb .src-line{margin:0}
+#wg .primary.wg-next{align-self:stretch;height:auto;min-height:48px;margin-top:4px}
+#wg .wg-cert .primary{margin-top:0;height:46px}
+.wg-score{margin:4px 0 0;font-size:26px;color:#fff;outline:none}
+.wg-cert{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.wg-cert label{font-size:13.5px;color:var(--ink-2)}
+.wg-cert-row{display:flex;gap:8px}
+.wg-cert input{flex:1;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;font-size:16px;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.wg-cert input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.wg-cert .primary{min-height:46px;padding:0 16px;white-space:nowrap}
+.wg-err{margin:0;min-height:1em;font-size:13px;color:#ffc2a6}
+.wg-again{align-self:center;min-height:40px}
+@media (prefers-reduced-motion:reduce){.wg-opt{transition:none}}
 </style>
 </head>
 <body>
@@ -922,6 +958,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
         <div id="hp-trip" class="home-panel" role="tabpanel" aria-labelledby="ht-trip">
           <p class="atlas-head"><span class="eyebrow-sm" data-t="atlasEyebrow">أطلس الأجهزة المنسية</span><span class="atlas-lead" data-t="atlasLead">اختار هتستكشف فين</span></p>
           <div class="atlas-cards"></div>
+          <section id="wg" class="wg glass" aria-labelledby="wg-h"></section>
           <p class="atlas-credit"></p>
         </div>
         <div id="hp-data" class="home-panel" role="tabpanel" aria-labelledby="ht-data" hidden>
@@ -1121,7 +1158,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 <p id="credit" class="ui hall-ui" data-t="credit"></p>
 <div id="fps"></div>
 
-<script src="models/space-tex.js?v=8d843bcb7f7c"></script>
-<script src="app.js?v=8d843bcb7f7c"></script>
+<script src="models/space-tex.js?v=988b8f2f9b90"></script>
+<script src="app.js?v=988b8f2f9b90"></script>
 </body>
 </html>

@@ -22,8 +22,9 @@ English by default; Arabic is one tap away (the language button), or open https:
 | 0:00 | Open the **[live site](https://0marsshahata.github.io/the-last-footprint/)** on a phone or laptop, tap the signal, choose **Mars → Instant Warp** | Mars lit by the Sun as it is *right now* (NASA Mars24 algorithm), a live “Spirit has been silent for …” counter |
 | 0:45 | Pick a landing site, **press and hold** to wake the rover, then open **Explore** | Each line is labelled **Fact** or **Story**; every Fact has a **Source** button to the NASA page |
 | 1:45 | Back on the home screen (**Start** button), choose **The Moon** or **Deeper in space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
+| 1:15 | On the home screen: **Who is listening right now?**, then **Some still answer… in another language** and **Why did they go silent?** | Live from NASA's Deep Space Network: which dish is hearing which spacecraft now. Laser mirrors on the Moon still answering (163 times in the past year, ILRS), and Lunokhod 1, lost for 39 years. Nine machines classified by why they fell silent, with live silence clocks |
 | 2:15 | **ⓘ → Science & data**, then **ⓘ → For teachers** | The NASA data behind every part, and the teacher tools (lesson plan, group link, anonymous class results) |
-| 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 101 checked items against 96 sources (84 from NASA/JPL); how the project sustains itself |
+| 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 149 checked items against 105 sources (92 from NASA/JPL); how the project sustains itself |
 
 Works in **Arabic and English**, on phones, tablets and computers, and offline after the first visit. No sign-up, no names.
 
@@ -39,7 +40,18 @@ Works in **Arabic and English**, on phones, tablets and computers, and offline a
 | **NASA NSSDCA** master catalog | Every machine in the Ghost Hardware Atlas (Viking, Phoenix, InSight, Apollo, Pioneer, Dawn, …) |
 | **NASA mission pages and JPL news** | Every date and number the rovers say; Apollo 17 facts (NASA history features) |
 | **NASA APOD / Lunar Reconnaissance Orbiter** (NASA/GSFC/ASU) | What the Apollo 11, 12 and 17 sites look like today, tracks included |
+| **NASA Deep Space Network Now** live feed (`eyes.nasa.gov/dsn/data/dsn.xml`) | “Who is listening right now?” on the home screen: dish, place, spacecraft, distance, signal time |
+| **ILRS global report card** (NASA CDDIS), October 2026, Table L1 | How many times each laser mirror on the Moon answered in the past year |
+| **NASA and JPL end-of-mission releases** (Pathfinder, Spirit, Opportunity, Pioneer 10, NEAR, Dawn) | Why each machine went silent, and every try to wake it (Explore → Revival) |
 | **NASA Science, NASA History and JPL mission pages** for Surveyor 3, Apollo 11, 12 and 17, Pioneer 10, NEAR Shoemaker, Dawn, Artemis II and Psyche | Every fact the Moon and deep-space machines say |
+
+## Not forgotten, in numbers
+
+- **Some still answer… in another language.** The machines are silent on the radio, but five mirrors on the Moon (Apollo 11, 14 and 15, Lunokhod 1 and 2) still bounce lasers back to Earth: **163 ranging passes in the past year**, from Apache Point (USA), Grasse (France), Matera (Italy) and Wettzell (Germany), per the ILRS report card. Lunokhod 1 was lost from 1971 until LRO photographed it in March 2010; on 22 April 2010 it answered on the first good night.
+- **Why did they go silent?** All nine machines in one board, grouped by cause: dust, cold, power, lost link, fuel, or left on purpose. Each has a live silence clock, the reason, and what the next mission took from it, each with its NASA source.
+- **Revival** (a tab in Explore): every documented try to wake each machine, with dates and numbers. Opportunity: more than 1,000 commands over about eight months, from June 2018 to February 2019. NEAR: one try, on 10 December 2002.
+- **Who is listening right now?** NASA's Deep Space Network, live. The same network once listened for Spirit; in 2011 NASA needed it to prepare for Curiosity and stopped trying to wake her.
+- **Ask SOL:** 20 questions children ask, each answered from NASA sources. Children can type their own; SOL finds the closest question it knows, or says it doesn't know yet. No live AI.
 
 ## Testing with children (pilot kit)
 
@@ -66,9 +78,9 @@ This is a small, self-selected group with no control group, so we read it as a f
 ## What comes next
 
 - A **live rover tracker**: today’s position and last photo of Curiosity and Perseverance from NASA’s public data, next to the silent rovers.
-- Real **traverse maps** of each rover’s drive, **badges**, more quizzes, and a short “today’s footprint” fact.
+- Real **traverse maps** of each rover’s drive, more quizzes, and a short “today’s footprint” fact.
 - More machines in each world (for example Lunokhod on the Moon and Voyager in deep space).
-- **Ask SOL**: a question box for children, starting with checked answers written by the team.
+- **Ask SOL**: more questions, and recorded answers in SOL's voice.
 
 ## The Ghost Hardware Atlas (the first screen)
 

@@ -132,12 +132,24 @@ export function initSourcePopover(getLang) {
     pop.innerHTML = `<div class="srcpop-head"><h3 id="srcpop-h">${T('sourceTitle', L)}</h3><button type="button" class="srcpop-x icon-btn" aria-label="${T('close', L)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <ul>${keys.map((k) => `<li><a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a></li>`).join('')}</ul>`;
     pop.hidden = false;
-    // place it next to the button, inside the screen
-    const r = b.getBoundingClientRect(), w = Math.min(360, innerWidth - 24);
+    // place it outside the bubble or card that holds the button, so the line it backs stays readable
+    const narrow = innerWidth < 600;
+    const w = narrow ? innerWidth - 24 : Math.min(440, innerWidth - 24);
     pop.style.width = w + 'px';
-    const h = pop.offsetHeight;
-    let x = r.left + r.width / 2 - w / 2; x = Math.max(12, Math.min(innerWidth - w - 12, x));
-    let y = r.top - h - 10; if (y < 12) y = Math.min(innerHeight - h - 12, r.bottom + 10);
+    pop.classList.toggle('sheet', narrow);
+    const h = Math.min(pop.offsetHeight, innerHeight - 24);
+    const host = (b.closest('#bubble, #guide, #ending, li, figure, .ex-sec') || b).getBoundingClientRect();
+    const r = b.getBoundingClientRect();
+    let x, y;
+    if (narrow) {
+      x = 12;
+      y = host.top + host.height / 2 > innerHeight / 2 ? 12 : innerHeight - h - 12; // the half of the screen the bubble is not in
+    } else {
+      x = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+      y = host.top - h - 10;
+      if (y < 12) y = host.bottom + 10;
+      if (y + h > innerHeight - 12) y = Math.max(12, Math.min(innerHeight - h - 12, r.top - h - 10)); // no room outside: stay clear of the button at least
+    }
     pop.style.left = x + 'px'; pop.style.top = y + 'px';
     pop.querySelector('a')?.focus({ preventScroll: true });
   }

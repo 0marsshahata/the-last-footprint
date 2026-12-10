@@ -37,6 +37,12 @@ async def main():
         await pg.screenshot(path=OUT+tag+"_7explore.png")
         await pg.click("#ext-last"); await pg.wait_for_timeout(300)
         await pg.screenshot(path=OUT+tag+"_8last.png")
+        await pg.click("#ext-play"); await pg.wait_for_timeout(300)
+        await pg.click("#exp-play .fsq [data-fs=fact]"); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=OUT+tag+"_8play.png")
+        sb = await pg.query_selector("#exp-play .fs-src:not([hidden]) button")
+        if sb:
+            await sb.click(); await pg.wait_for_timeout(400); await pg.screenshot(path=OUT+tag+"_8src.png"); await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
         await pg.click("#explore .ex-close"); await pg.wait_for_timeout(500)
         await pg.evaluate("__tlf.goEnding()"); await pg.wait_for_timeout(6000)
         await pg.evaluate("__tlf.showFullText?.()"); await pg.wait_for_timeout(1500)

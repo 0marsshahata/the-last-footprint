@@ -472,7 +472,7 @@ export function buildOpening(renderer, quality) {
       title.progress = smooth(1.7, 4.3, t); title.opacity = smooth(1.5, 2.2, t);
       if (st.phase === 'intro' && t > 4.4) st.phase = 'home';
       // once the crisp title is on screen the dust stays as a soft shimmer behind it
-      if (st.phase === 'home') title.opacity += (0.38 - title.opacity) * Math.min(1, dt * 1.2);
+      if (st.phase === 'home') title.opacity += ((st.dustOff ? 0 : 0.38) - title.opacity) * Math.min(1, dt * (st.dustOff ? 6 : 1.2));
     }
     if (st.phase === 'ending') {
       amb.intensity += (1.05 - amb.intensity) * Math.min(1, dt * 2);
@@ -611,6 +611,7 @@ export function buildOpening(renderer, quality) {
   placeCamera();
 
   return {
+    setDustOff(on) { st.dustOff = !!on; },
     scene, camera, update, start, warpTo, goHome, resize, enterPick, enterEnding, focusSite, dragStart, dragMove, dragEnd, pickAt, planet, buildTitle, labelPositions, siteStatus, beacons, sun,
     get phase() { return st.phase; }, get t() { return st.t; }, title, sfx,
   };

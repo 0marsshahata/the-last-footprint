@@ -1,5 +1,8 @@
 // AI disclosure (NASA Space Apps SI rules): written by Team 3M with AI coding assistance from Claude (Anthropic).
 import { CFG } from './worlds.js'; // first: swaps in the Moon / deep-space stories before anything is built
+import { createWitness, createCauses } from './witness.js';
+import { createDSN } from './dsn.js';
+import { createAskSol } from './asksol.js';
 import { WORLD, IS_MARS } from './worldid.js';
 import { buildHardware } from './hardware.js';
 import * as THREE from 'three';
@@ -30,7 +33,7 @@ import { createSpeech } from './speech.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
-const DT_MAX = Number(params.get('dtmax')) || 1 / 20;
+const DT_MAX = Number(params.get('dtmax')) || 1 / 10;
 const DEBUG = params.has('debug') || location.hash.includes('debug');
 const VOICE_FILES = !params.has('nofiles'); // ?nofiles tests the device-voice fallback
 // SOL's recorded lines: the Moon and deep space have their own take on the lines they rewrite (sol_moon_guideHello_ar.mp3)
@@ -53,7 +56,12 @@ const speech = createSpeech(audio);
 document.body.classList.add('atlas-on');
 document.body.dataset.world = WORLD;
 if (!IS_MARS && params.has('go')) document.body.classList.remove('atlas-on'); // arrived from another world's Atlas: go straight in
+const witness = createWitness({ getLang: () => S.lang, audio });
+const dsn = createDSN({ getLang: () => S.lang });
+const causes = createCauses({ getLang: () => S.lang, onWitness: () => witness.open() });
 const atlas = createAtlas({
+  onWitness: () => witness.open(),
+  onCauses: () => causes.open(),
   getLang: () => S.lang,
   onMars: () => {
     if (VOICE_FILES) speech.preload(['solPre', 'guideHello', 'guideChoose'].map((k) => solFile(k)));
@@ -92,7 +100,10 @@ function stepTyping(ty, dt, pitch) {
   }
   return true;
 }
-// timers that run on scene time (they pause and slow down with the scene)
+// timers, fades and typing run on the real clock (capped at 1/4 s), so a slow device never leaves a blank screen waiting;
+// the scene's own motion uses the shorter DT_MAX step
+let uiDt = 0, busyT = 0;
+const busyUI = { el: document.getElementById('busy'), on: false };
 const jobs = [];
 const later = (sec, fn) => jobs.push({ t: sec, fn });
 
@@ -207,6 +218,7 @@ const SPACE = new Set(['loading', 'signal', 'opening', 'home', 'pick', 'warp', '
 function setStage(stage) {
   S.stage = stage;
   document.body.dataset.stage = stage;
+  if (stage === 'home') dsn.start();
   const space = SPACE.has(stage);
   renderPass.scene = stage === 'exp' ? expd.scene : space ? opening.scene : scene;
   renderPass.camera = stage === 'exp' ? expd.camera : space ? opening.camera : camera;
@@ -443,7 +455,7 @@ function showLine(i, n) {
   if (VOICE_FILES) {
     const next = [`audio/v/${r.id}_${n + 2}_${L}.mp3`];
     // waking the last rover leads straight into the ending: have SOL's lines ready
-    if (S.awake.every(Boolean)) next.push(...['endA', 'endB', 'endChain'].map((k) => solFile(k, L)));
+    if (S.awake.every(Boolean)) next.push(...['endA', 'endB', 'endChain', 'solQuiz', 'endC'].map((k) => solFile(k, L)));
     if (n + 1 < r.data.lines.length) speech.preload(next); else speech.preload(next.slice(1));
   }
   const voiced = speech.speak({ ...job, file: VOICE_FILES ? `audio/v/${r.id}_${n + 1}_${L}.mp3` : null, lang: L, role: r.id, text: ttsText(L === 'ar' ? (line.tts_ar || line.ar) : line.en, L) });
@@ -570,7 +582,7 @@ $('#lang').addEventListener('click', () => {
   try { localStorage.setItem('tlf-lang', S.lang); } catch (e) {}
   applyLang(S.lang); renderTag(); if (S.started) prefetchVoices();
   opening.resize(S.lang); rebuildTitle(); renderCounter(); renderSiteStatus();
-  layoutGuide(); renderChips(); renderJourney(); explore.refresh(); finale.refresh(); learn.refresh(); atlas.refresh(); renderGhostChips();
+  layoutGuide(); renderChips(); renderJourney(); explore.refresh(); finale.refresh(); learn.refresh(); atlas.refresh(); witness.render(); causes.render(); dsn.refresh(); askSol.render(); renderGhostChips();
   if ((S.stage === 'pick' || S.stage === 'ending' || S.stage === 'exp' || S.stage === 'edl') && guideUI.typing.key) guideSay(guideUI.typing.key, guideUI.typing.then);
   renderExpButton(); renderExpHUD(true); if (xp.step) setStep(xp.step);
   if (ui.bubble.classList.contains('show')) showLine(S.focus, S.line[S.focus]);
@@ -602,7 +614,7 @@ let shadowFrames = 2;
 let lastSec = -1;
 function stepGuide(dt) {
   const gt = guideUI.typing;
-  if (stepTyping(gt, dt, 1.45)) (gt.el || guideUI.text).textContent = gt.full.slice(0, gt.shown);
+  if (stepTyping(gt, uiDt, 1.45)) (gt.el || guideUI.text).textContent = gt.full.slice(0, gt.shown);
   // SOL's eyes and antenna move while he talks
   if (speech.speaking || (gt.shown < gt.full.length && !gt.voiced)) guide.talk(0.12);
   // next line once the text is out and the voice has finished
@@ -687,7 +699,7 @@ function update(dt, time) {
 
   // typewriter (follows the voice)
   const rid = rovers[S.focus]?.id;
-  if (stepTyping(typing, dt, rid === 'sojourner' ? 1.25 : rid === 'opportunity' ? 0.85 : 1)) ui.text.textContent = typing.full.slice(0, typing.shown);
+  if (stepTyping(typing, uiDt, rid === 'sojourner' ? 1.25 : rid === 'opportunity' ? 0.85 : 1)) ui.text.textContent = typing.full.slice(0, typing.shown);
 }
 
 const adaptQ = { hitches: 0, high: 0, ups: 0, pr0: S.pr };
@@ -722,17 +734,22 @@ function frame() {
   if (bench.on && S.started) { const raw = timer.getDelta(); (bench.data[bench.phase] ||= []).push(raw * 1000); }
   const rawDt = timer.getDelta(); if (rawDt > 0.1) { hitch.n++; hitch.worst = Math.max(hitch.worst, rawDt); }
   const dt = Math.min(rawDt, DT_MAX) * S.timeScale;
+  uiDt = Math.min(rawDt, 0.25) * S.timeScale;
   const time = timer.getElapsed();
-  for (let k = jobs.length - 1; k >= 0; k--) { jobs[k].t -= dt; if (jobs[k].t <= 0) { const j = jobs.splice(k, 1)[0]; j.fn(); } }
+  for (let k = jobs.length - 1; k >= 0; k--) { jobs[k].t -= uiDt; if (jobs[k].t <= 0) { const j = jobs.splice(k, 1)[0]; j.fn(); } }
   if (S.fade !== S.fadeTarget) {
-    const step = dt * S.fadeSpeed;
+    const step = uiDt * S.fadeSpeed;
     S.fade = Math.abs(S.fadeTarget - S.fade) <= step ? S.fadeTarget : S.fade + Math.sign(S.fadeTarget - S.fade) * step;
   }
   grade.uniforms.uFade.value = S.fade;
+  // a black screen that lasts more than a moment always says what is happening
+  busyT = S.fade < 0.08 && S.stage !== 'loading' ? busyT + rawDt : 0;
+  const busyOn = busyT > 0.8;
+  if (busyOn !== busyUI.on) { busyUI.on = busyOn; busyUI.el.classList.toggle('on', busyOn); busyUI.el.lastChild.textContent = busyOn ? T('busy', S.lang) : ''; }
   grade.uniforms.uTime.value = time;
   if (S.stage === 'exp') updateExp(dt, time);
   else if (S.stage === 'edl') updateEDL(dt, time);
-  else if (SPACE.has(S.stage)) updateSpace(dt, time); else update(dt, time);
+  else if (SPACE.has(S.stage)) updateSpace(uiDt, time); else update(dt, time);
   if (shadowFrames > 0) { renderer.shadowMap.needsUpdate = true; shadowFrames--; }
   composer.render(dt);
   adapt(dt);
@@ -837,10 +854,8 @@ function prefetchVoices(what = 'all', i = 0) {
   speech.prefetch([
     ...sol(['solPre', 'guideHello', 'guideChoose', ...ROVERS.map((r) => `guide_${r.id}`), ...exp.slice(0, 2)]),
     ...[0, 1, 2].map((r) => vfile(roverVoice(r)[0])),
-    ...[0, 1, 2].flatMap((r) => roverVoice(r).slice(1).map(vfile)),
-    ...sol(['endA', 'endB', 'endChain', 'solQuiz', 'endC']),
-    ...sol(exp),
-  ]);
+  ]); // the rest follows the story: a rover's lines when it is chosen, SOL's ending when the last one wakes
+
 }
 function guideSay(key, then) {
   const full = T(key, S.lang);
@@ -924,6 +939,7 @@ function startWarp(id) {
   pendingWarp = null;
   guideUI.land.classList.remove('loading');
   S.focus = SITES.findIndex((x) => x.id === id);
+  prefetchVoices('rover', S.focus);
   setStage('warp'); guide.hide(); speech.stop();
   audio.whoosh(2.9);
   if (reduceMotion) { fadeTo(0, 0.4); later(0.45, enterSurface); return; }
@@ -1195,6 +1211,7 @@ function leaveExpedition(where) {
 // ---------- explore panels (timeline, photo, game, quiz) and the About dialog ----------
 const explore = createExplore({
   getLang: () => S.lang,
+  onWitness: () => witness.open(),
   audio,
   onBadge: (k) => { if (S.badges.has(k)) return; S.badges.add(k); toast('★ ' + T('savedSpirit', S.lang)); },
   onClose: () => { document.body.classList.remove('sheet-open'); speech.stop(); },
@@ -1210,6 +1227,15 @@ ui.explore.addEventListener('click', () => {
   explore.open(rovers[S.focus]);
 });
 $('#about-btn').addEventListener('click', () => explore.openAbout());
+// the home column scrolls on small or crowded screens: the dust copy of the title stays put, so it fades while scrolled
+document.querySelector('.home-col').addEventListener('scroll', (e) => opening.setDustOff(e.currentTarget.scrollTop > 4), { passive: true });
+// Ask SOL: recorded answers once they exist (sol_ask_<id>_<lang>.mp3), the device voice until then
+const ASK_FILES = false;
+const askSol = createAskSol({ getLang: () => S.lang,
+  speak: (id, text) => speech.speak({ file: VOICE_FILES && ASK_FILES && id ? `audio/v/sol_ask_${id}_${S.lang}.mp3` : null, lang: S.lang, role: 'sol', text: ttsText(text, S.lang) }),
+  stop: () => speech.stop() });
+$('#ask-btn').addEventListener('click', () => askSol.open());
+$('#challenge-data').addEventListener('click', () => explore.openScience());
 ui.statsBtn.addEventListener('click', () => { statsOpen = !statsOpen; setStats(statsOpen); });
 
 // "Source" buttons beside every Fact open one shared popover

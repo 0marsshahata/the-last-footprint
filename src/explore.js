@@ -4,6 +4,8 @@ import { T } from './ui.js';
 import { srcButton } from './sources.js';
 import { GROUP, DATA_ENDPOINT, okGroup } from './learn.js';
 import { WORLD } from './worldid.js';
+import { ROVERS } from './data.js';
+import { reviveHTML } from './witness.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -13,14 +15,14 @@ const num = (n, L) => (L === 'ar' ? Number(n).toLocaleString('ar-EG') : Number(n
 function reveal(el) { el.hidden = false; void el.offsetWidth; el.classList.add('open'); }
 function conceal(el, ms) { el.classList.remove('open'); setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, ms); }
 
-export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say, stopSay }) {
+export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say, stopSay, onWitness }) {
   const sheet = $('#explore'), body = $('#explore-body'), title = $('#explore-title');
   const game = $('#game'), gameBody = $('#game-body');
   const about = $('#about'), aboutBody = $('#about-body');
   const cmp = $('#compare'), cmpBody = $('#compare-body');
   let current = null, lastFocus = null, tab = 'life';
   const visible = (q) => [...sheet.querySelectorAll(q)].find((b) => b.offsetParent !== null);
-  const TABS = ['life', 'finds', 'last', 'play'];
+  const TABS = ['life', 'finds', 'last', 'revive', 'play'];
 
   // ---------- explore sheet ----------
   function timelineHTML(id, L) {
@@ -75,11 +77,25 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
         <h3>${T(h, L)}</h3>${fig(v, T(alt, L))}<p>${esc(v[L])}</p>
         <button type="button" class="mini say" data-act="say" data-part="${k}"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${T('listen', L)}</button>
         <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(v.src, L)}</p></section>`;
-    return part(d.last, 'lastTitle', 'lastImgAlt', 'last') + part(d.now, 'nowTitle', 'nowImgAlt', 'now');
+    const wit = id === 'eagle' ? `<section class="ex-sec"><button type="button" class="primary" data-act="witness">${T('witFromEagle', L)}</button></section>` : '';
+    return part(d.last, 'lastTitle', 'lastImgAlt', 'last') + part(d.now, 'nowTitle', 'nowImgAlt', 'now') + wit;
   }
 
+  // "Fact or Story?": four of the machine's own lines; the child guesses the label, then sees it and its source
+  function fsHTML(id, L) {
+    const r = ROVERS.find((x) => x.id === id); if (!r) return '';
+    const story = r.lines.map((l, i) => i).filter((i) => r.lines[i].kind !== 'fact');
+    const fact = r.lines.map((l, i) => i).filter((i) => r.lines[i].kind === 'fact');
+    const pick = [...story.slice(0, 2), ...fact.slice(1, 1 + 4 - Math.min(2, story.length))].sort((a, b) => a - b);
+    return `<section class="ex-sec fs-game"><h3>${T('fsTitle', L)}</h3><p>${T('fsIntro', L)}</p><ol class="fs-list">${pick.map((i) => {
+      const l = r.lines[i];
+      return `<li class="q fsq" data-line="${i}"><p class="fs-line">«${esc(l[L])}»</p>
+        <div class="fs-btns"><button type="button" class="mini" data-fs="fact">${T('fact', L)}</button><button type="button" class="mini" data-fs="story">${T('story', L)}</button></div>
+        <p class="qw" aria-live="polite"></p><p class="src-line fs-src" hidden>${l.kind === 'fact' && l.src ? srcButton(l.src, L) : ''}</p></li>`;
+    }).join('')}</ol></section>`;
+  }
   function playHTML(id, L) {
-    return (id === 'spirit' ? `<section class="ex-sec"><h3>${T('gameTitle', L)}</h3><p>${T('gameIntro', L)}</p><button type="button" class="primary" data-act="game">${T('playGame', L)}</button></section>` : '')
+    return fsHTML(id, L) + (id === 'spirit' ? `<section class="ex-sec"><h3>${T('gameTitle', L)}</h3><p>${T('gameIntro', L)}</p><button type="button" class="primary" data-act="game">${T('playGame', L)}</button></section>` : '')
       + (id === 'opportunity' ? quizHTML(L) : '')
       + `<section class="ex-sec"><h3>${T('compareTitle', L)}</h3><p>${T('compareIntro', L)}</p><button type="button" class="primary" data-act="compare">${T('compareBtn', L)}</button></section>`;
   }
@@ -88,7 +104,7 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
     if (!current) return;
     const L = getLang(), id = current.id;
     title.textContent = current.name;
-    const panes = { life: timelineHTML(id, L), finds: cardsHTML(id, L), last: lastHTML(id, L), play: playHTML(id, L) };
+    const panes = { life: timelineHTML(id, L), finds: cardsHTML(id, L), last: lastHTML(id, L), revive: reviveHTML(id, L, getLang), play: playHTML(id, L) };
     body.innerHTML = `<div class="ex-tabs" role="tablist" aria-label="${T('exploreBtn', L)}">${TABS.map((k) => `<button type="button" role="tab" id="ext-${k}" aria-controls="exp-${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}">${T('tab_' + k, L)}</button>`).join('')}</div>`
       + TABS.map((k) => `<div class="ex-pane" role="tabpanel" id="exp-${k}" aria-labelledby="ext-${k}" ${k === tab ? '' : 'hidden'}>${panes[k]}</div>`).join('');
     if (tab === 'life') requestAnimationFrame(() => sheet.querySelector('.life-fill')?.classList.add('go'));
@@ -134,8 +150,20 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
     if (b.dataset.act === 'say') { const v = LAST[current.id]?.[b.dataset.part]; if (v) say?.(current.id, b.dataset.part, v[getLang()]); return; }
     if (b.dataset.act === 'game') openGame();
     if (b.dataset.act === 'compare') openCompare();
+    if (b.dataset.act === 'witness') onWitness?.();
     if (b.dataset.act === 'legacy') onLegacy?.(+b.dataset.at);
     if (b.dataset.act === 'photo') { setTab('finds'); document.getElementById('card-photo')?.scrollIntoView({ block: 'start' }); }
+    if (b.dataset.fs) {
+      const box = b.closest('.fsq'); const L = getLang();
+      const line = ROVERS.find((x) => x.id === current.id).lines[+box.dataset.line];
+      const truth = line.kind === 'fact' ? 'fact' : 'story', right = b.dataset.fs === truth;
+      box.querySelectorAll('[data-fs]').forEach((x) => { x.disabled = true; x.classList.toggle('right', x.dataset.fs === truth); });
+      if (!right) b.classList.add('wrong');
+      box.querySelector('.qw').textContent = `${right ? T('correct', L) : T('notQuite', L)} ${T(truth === 'fact' ? 'fsWhyFact' : 'fsWhyStory', L)}`;
+      const src = box.querySelector('.fs-src'); if (src.innerHTML.trim()) src.hidden = false;
+      audio.beep(right ? 2 : 0);
+      return;
+    }
     if (b.dataset.ans != null) {
       const box = b.closest('.q'); const q = QUIZ[+box.dataset.q]; const L = getLang();
       const right = (b.dataset.ans === '1') === q.answer;
@@ -295,6 +323,7 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
 
   return {
     open, close, openAbout, closeAbout,
+    openScience() { aboutTab = 'science'; openAbout(); },
     openResults(code) { aboutTab = 'teacher'; openAbout(); if (code) loadResults(code); },
     refresh() { if (!sheet.hidden) render(); if (!about.hidden) renderAbout(); if (!game.hidden) renderGame(); if (!cmp.hidden) renderCompare(); },
     get isOpen() { return !sheet.hidden || !game.hidden || !about.hidden || !cmp.hidden; },

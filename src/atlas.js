@@ -6,11 +6,12 @@ import { ATLAS, MOON_STORY } from './content.js';
 import { WORLD, worldURL } from './worldid.js';
 import { T } from './ui.js';
 import { srcButton } from './sources.js';
+import { ILRS_TOTAL } from './witness.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const digits = (s, L) => (L === 'ar' ? String(s).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(s));
 
-export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz }) {
+export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz, onWitness, onCauses }) {
   const root = document.getElementById('atlas');
   const dlg = document.getElementById('atlas-dlg');
   const body = dlg.querySelector('.atlas-list');
@@ -27,6 +28,8 @@ export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz }) {
         <span class="ac-txt"><b>${T('w_' + w.id, L)}</b><small>${meta}</small></span>
         <span class="ac-tag">${T(here ? 'tagStart' : 'tagGo', L)}</span></button>`;
     }).join('');
+    root.querySelector('.atlas-extra').innerHTML = `<button type="button" class="wit-card" data-act="witness"><span class="wit-ico" aria-hidden="true"><i></i></span><span><b>${T('witCard', L)}</b><small>${T('witCardSub', L).replace('{n}', digits(ILRS_TOTAL, L))}</small></span></button>
+      <button type="button" class="wit-card cz-card" data-act="causes"><span class="cz-ico" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${T('czCard', L)}</b><small>${T('czCardSub', L)}</small></span></button>`;
     root.querySelector('.atlas-credit').innerHTML = `${T('imgCredit', L)} NASA (Galileo · Viking · Dawn) ${srcButton(ATLAS.worlds.flatMap((w) => w.imgSrc), L)}`;
   }
 
@@ -97,6 +100,8 @@ export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz }) {
   }
 
   root.addEventListener('click', (e) => {
+    if (e.target.closest('[data-act=witness]')) { onWitness?.(); return; }
+    if (e.target.closest('[data-act=causes]')) { onCauses?.(); return; }
     const b = e.target.closest('.atlas-card'); if (!b) return;
     if (b.dataset.world === WORLD) onMars(); else { b.classList.add('going'); location.href = worldURL(b.dataset.world); }
   });

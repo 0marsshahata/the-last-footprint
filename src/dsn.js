@@ -28,13 +28,20 @@ const SILENT = { mars: 'Spirit', moon: 'Surveyor 3', space: 'Pioneer 10' };
 
 const dig = (s, L) => (L === 'ar' ? String(s).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g, '٫') : String(s));
 function distance(km, L) {
-  if (km >= 1e9) return `${dig((km / 1e9).toFixed(1), L)} ${L === 'ar' ? 'مليار كم' : 'billion km'}`;
+  if (km >= 1e9) return `${dig((km / 1e9).toFixed(1).replace(/\.0$/, ''), L)} ${L === 'ar' ? 'مليار كم' : 'billion km'}`;
   if (km >= 1e6) return `${dig(Math.round(km / 1e6), L)} ${L === 'ar' ? 'مليون كم' : 'million km'}`;
   return `${dig(Math.round(km / 1000), L)} ${L === 'ar' ? 'ألف كم' : 'thousand km'}`;
 }
+// Arabic counts: 1 ساعة, 2 ساعتين, 3–10 ساعات, 11+ ساعة
+const arCount = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${dig(n, 'ar')} ${few}` : `${dig(n, 'ar')} ${many}`);
 function lightTime(sec, L) {
-  if (sec >= 3600) { const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return L === 'ar' ? `${dig(h, L)} ساعة و${dig(m, L)} دقيقة` : `${h} h ${m} min`; }
-  if (sec >= 90) return L === 'ar' ? `${dig(Math.round(sec / 60), L)} دقيقة` : `${Math.round(sec / 60)} min`;
+  if (sec >= 3600) {
+    const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+    if (L !== 'ar') return `${h} h ${m} min`;
+    const hs = arCount(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة');
+    return m ? `${hs} و${arCount(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة')}` : hs;
+  }
+  if (sec >= 90) { const m = Math.round(sec / 60); return L === 'ar' ? arCount(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : `${m} min`; }
   return L === 'ar' ? `${dig(sec.toFixed(1), L)} ثانية` : `${sec.toFixed(1)} s`;
 }
 

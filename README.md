@@ -132,15 +132,17 @@ Then you jump to **today**, where Spirit is silent, and you wake it.
 - Results appear only when **3 or more** children have finished, and never with names.
 - **[Consent form and test steps (PDF, Arabic)](https://0marsshahata.github.io/the-last-footprint/assets/parent-consent-and-test-steps.pdf)**.
 
-**Early results (real visitors, 18 November to 4 December 2026).** 9 visitors finished the whole journey with the anonymous box ticked; 8 of them were aged 15 or under. Our own team tests are left out.
+**Results so far (real visitors, updated 10 December 2026).** More people try the journey every day: we share it every day with more children among our families and friends, and new answers keep arriving. Sharing answers is optional, so only visitors who tick the anonymous box are counted below, and our own team tests are left out.
 
 | Measure | Result |
 |---|---|
-| Average on the same 3 questions | 1.8 / 3 before → **2.3 / 3 after** |
-| Improved / stayed the same / dropped | 6 / 2 / 1 |
-| Final five-question quiz, average | 3.8 / 5 |
+| Visitors who shared anonymous answers | **24** (and growing every day) |
+| Finished the whole journey | **13**, of them 9 aged 15 or under |
+| Average on the same 3 questions | 1.6 / 3 before → **2.1 / 3 after** |
+| Improved / stayed the same / dropped | **8** / 3 / 2 |
+| Final five-question quiz, average | **3.5 / 5** (3.7 / 5 for children aged 15 or under) |
 
-This is a small, self-selected group with no control group. We read it as a first signal, not as proof. The next step is a proper before/after pilot with whole groups of children.
+Most children who finish know more at the end than at the start. There is no control group yet, so the next step is a full before/after pilot with whole classes, using the group links above.
 
 ## Business model
 

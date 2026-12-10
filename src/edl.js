@@ -20,7 +20,10 @@ function glowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
-export const WINDOWS = { chute: [11.5, 8.5], bags: [10, 6] }; // km of altitude, seconds before touchdown
+// km of altitude, seconds before touchdown. Wide on purpose (about 10 s for the parachute, 5 s for the airbags):
+// a child or a judge should not miss it by a blink, and the button counts the window down.
+export const WINDOWS = { chute: [12.5, 7.0], bags: [11, 4] };
+const RATE = { chute: 0.55, bags: 1.35 }; // how fast altitude (km/s) and time-to-ground (s/s) fall in those phases
 
 // the lander's petals: grey-white panels with seams, a gold-foil edge
 function petalTexture() {
@@ -276,5 +279,11 @@ export function buildEDL(scene, { rover = null, env = null } = {}) {
     root, start, stop, update, press,
     get phase() { return st.phase; },
     hud() { return { alt: st.alt, speed: Math.round(st.speed), tg: st.tg, bounces: st.bounces }; },
+    // seconds left in the open window, or null when it is not open
+    windowLeft() {
+      if (st.phase === 'fall' && st.alt <= WINDOWS.chute[0]) return Math.max(0, (st.alt - WINDOWS.chute[1]) / RATE.chute);
+      if (st.phase === 'drop' && !bags.visible && st.tg <= WINDOWS.bags[0]) return Math.max(0, (st.tg - WINDOWS.bags[1]) / RATE.bags);
+      return null;
+    },
   };
 }

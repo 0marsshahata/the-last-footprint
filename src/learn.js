@@ -82,7 +82,7 @@ export function createLearn({ getLang, audio, onOpen, onClose, onQuestions }) {
           </fieldset>
           <p class="pre-err" id="pre-err" role="alert"></p>
         </div>
-        <div class="pre-acts"><button type="button" class="primary" data-act="start">${T('preStart', L)}</button><button type="button" class="ghost" data-act="skip">${T('preSkip', L)}</button></div>`;
+        <div class="pre-acts"><button type="button" class="primary" data-act="start">${T('preStart', L)}</button><button type="button" class="ghost pre-skip" data-act="skip">${T('preSkip', L)}</button></div>`;
       return;
     }
     if (step === 'q') {
@@ -93,7 +93,8 @@ export function createLearn({ getLang, audio, onOpen, onClose, onQuestions }) {
         <p class="fq-n">${T('qOf', L).replace('{n}', digits(q + 1, L)).replace('{t}', digits(PRE_N, L))}</p>
         <p class="g-s" id="pre-s">${esc(it.s[L])}</p>
         <div class="g-opts" role="group" aria-labelledby="pre-s">${order.map(([o], i) => `<button type="button" data-o="${i}">${esc(o.t[L])}</button>`).join('')}</div>
-        <p class="small">${T('preNoAnswer', L)}</p>`;
+        <p class="small">${T('preNoAnswer', L)}</p>
+        <div class="pre-acts"><button type="button" class="ghost pre-skip" data-act="skipq">${T('preSkipRest', L)}</button></div>`;
       return;
     }
     body.innerHTML = `<div class="g-done"><div class="badge" aria-hidden="true">✓</div><h3>${T('preDoneTitle', L)}</h3><p>${T('preDone', L)}</p>
@@ -125,6 +126,7 @@ export function createLearn({ getLang, audio, onOpen, onClose, onQuestions }) {
     if (b.dataset.act === 'start') finishIntro(false);
     if (b.dataset.act === 'skip') finishIntro(true);
     if (b.dataset.act === 'go') close();
+    if (b.dataset.act === 'skipq') { report(); close(); return; } // part-answered: nothing from it counts as a 'before'
     if (b.dataset.o != null) {
       answers.push(order[+b.dataset.o][0].ok ? 1 : 0);
       audio?.beep(1);

@@ -29,7 +29,7 @@ import { createBorn } from './born.js';
 import { ATLAS } from './content.js';
 import { drawCertificate } from './cert.js';
 import { buildExpedition } from './expedition.js';
-import { buildEDL } from './edl.js';
+import { buildEDL, WINDOWS } from './edl.js';
 import { buildGuide } from './robot.js';
 import { createSpeech } from './speech.js';
 
@@ -455,7 +455,7 @@ function showLine(i, n) {
   ui.kind.className = 'kind ' + line.kind;
   ui.src.innerHTML = line.kind === 'fact' ? srcButton(line.src, L) : '';
   ui.count.textContent = `${n + 1} / ${r.data.lines.length}`;
-  ui.next.textContent = n + 1 < r.data.lines.length ? T('next', L) : T('again', L);
+  ui.next.textContent = n + 1 < r.data.lines.length ? T('next', L) : lastLineLabel(L);
   const step = $('#bubble-step'), last = n + 1 >= r.data.lines.length && S.awake.some((a) => !a);
   step.hidden = !last; step.innerHTML = last ? nextStepHTML() : '';
   const full = L === 'ar' ? line.ar : line.en;
@@ -555,9 +555,18 @@ window.addEventListener('keyup', (e) => {
 });
 window.addEventListener('blur', () => { if (S.holding) setHolding(false); });
 
+// the last line's button always moves the visit forward (next sleeping rover, or the ending), never back to line 1
+function lastLineAction() {
+  const sleeper = S.awake.findIndex((a, k) => !a && k !== S.focus);
+  if (sleeper >= 0) return { key: 'lastGo', name: rovers[sleeper].data.name, go: () => { audio.start(); focusRover(sleeper); } };
+  if (allAwake()) return { key: 'lastEnd', go: () => goEnding() };
+  return { key: 'again', go: () => { S.line[S.focus] = 0; showLine(S.focus, 0); } }; // only this rover still asleep: nowhere forward to go
+}
+function lastLineLabel(L) { const a = lastLineAction(); return T(a.key, L).replace('{r}', a.name || ''); }
 ui.next.addEventListener('click', () => {
   const i = S.focus, n = rovers[i].data.lines.length;
-  S.line[i] = (S.line[i] + 1) % n; showLine(i, S.line[i]);
+  if (S.line[i] + 1 >= n) { lastLineAction().go(); return; }
+  S.line[i] = S.line[i] + 1; showLine(i, S.line[i]);
 });
 ui.text.addEventListener('click', () => { typing.shown = 1e9; ui.text.textContent = typing.full; });
 
@@ -1067,14 +1076,20 @@ function renderExpHUD(force) {
   } else if (S.stage === 'edl' && edl) {
     const h = edl.hud(), ph = edl.phase;
     if (ph === 'fall' || ph === 'chute') {
-      const inWin = ph === 'fall' && h.alt <= 11.5;
+      const inWin = ph === 'fall' && h.alt <= WINDOWS.chute[0];
       html = cell('hAlt', `${n(h.alt, 1)} ${T('uKm', L)}`, inWin ? 'go' : '') + cell('hSpeed', `${n(Math.round(h.speed / 10) * 10)} ${T('uKmh', L)}`);
     } else if (ph === 'drop') {
-      const inWin = h.tg <= 10 && h.tg >= 6;
-      html = cell('hGround', `${n(h.tg, 1)} ${T('uSec', L)}`, inWin ? 'go' : h.tg < 6 ? 'warn' : '') + cell('hSpeed', `~${n(300)} ${T('uKmh', L)}`);
+      const inWin = h.tg <= WINDOWS.bags[0] && h.tg >= WINDOWS.bags[1];
+      html = cell('hGround', `${n(h.tg, 1)} ${T('uSec', L)}`, inWin ? 'go' : h.tg < WINDOWS.bags[1] ? 'warn' : '') + cell('hSpeed', `~${n(300)} ${T('uKmh', L)}`);
     } else html = cell('hBounces', n(h.bounces)) + cell('hSpeed', `${n(h.speed)} ${T('uKmh', L)}`);
   }
   if (force || expUI.hud._html !== html) { expUI.hud.innerHTML = html; expUI.hud._html = html; }
+  // while the parachute / airbag window is open, the button counts the seconds left
+  if (S.stage === 'edl' && edl && (xp.kind === 'chute' || xp.kind === 'bags') && !expUI.act.hidden) {
+    const left = edl.windowLeft(), base = T(xp.kind === 'chute' ? 'expChuteBtn' : 'expBagsBtn', L);
+    const label = left == null ? base : `${base} · ${n(Math.ceil(left))}`;
+    if (expUI.act.textContent !== label) expUI.act.textContent = label;
+  }
 }
 
 async function startExpedition() {
@@ -1240,8 +1255,9 @@ $('#about-btn').addEventListener('click', () => explore.openAbout());
 document.querySelector('.home-col').addEventListener('scroll', (e) => { const up = e.currentTarget.scrollTop > 4; opening.setDustOff(up); document.body.classList.toggle('home-scrolled', up); }, { passive: true });
 // Ask SOL: recorded answers once they exist (sol_ask_<id>_<lang>.mp3), the device voice until then
 const ASK_FILES = true;
+const ASK_REDO = new Set(['m2']); // answers whose text changed since recording: device voice until the new file is in
 const askSol = createAskSol({ getLang: () => S.lang,
-  speak: (id, text) => speech.speak({ file: VOICE_FILES && ASK_FILES && id ? `audio/v/sol_ask_${id}_${S.lang}.mp3` : null, lang: S.lang, role: 'sol', text: ttsText(text, S.lang) }),
+  speak: (id, text) => speech.speak({ file: VOICE_FILES && ASK_FILES && id && !ASK_REDO.has(id) ? `audio/v/sol_ask_${id}_${S.lang}.mp3` : null, lang: S.lang, role: 'sol', text: ttsText(text, S.lang) }),
   stop: () => speech.stop() });
 $('#ask-btn').addEventListener('click', () => askSol.open());
 $('#challenge-data').addEventListener('click', () => {

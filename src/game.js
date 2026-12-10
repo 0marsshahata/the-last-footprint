@@ -24,7 +24,7 @@ const X = {
 const Q = { ar: 'ليه سكتت؟', en: 'Why did it go silent?' };
 
 export const GAME = [
-  { id: 'opportunity', sit: { ar: 'Opportunity اشتغلت على المريخ أكتر من ١٤ سنة، وسنة ٢٠١٨ بعتت آخر رسالة.', en: 'Opportunity worked on Mars for more than 14 years. In 2018 it sent its last message.' },
+  { id: 'opportunity', sit: { ar: 'مهمة Opportunity على المريخ كمّلت حوالي ١٥ سنة، من ٢٠٠٤ لـ ٢٠١٩. آخر رسالة منها وصلت سنة ٢٠١٨.', en: 'Opportunity\'s mission on Mars lasted about 15 years, from 2004 to 2019. Its last message arrived in 2018.' },
     right: { ar: 'عاصفة تراب حجبت الشمس عن ألواحها', en: 'A dust storm blocked the Sun from its panels' }, wrong: [X.fuel, X.off] },
   { id: 'spirit', sit: { ar: 'Spirit لفّت المريخ ٦ سنين. سنة ٢٠٠٩ عجلها غرز في رملة ناعمة، والشتا كان جاي.', en: 'Spirit roamed Mars for 6 years. In 2009 its wheels sank into soft sand, and winter was coming.' },
     right: { ar: 'مقدرتش تدفّي نفسها في البرد', en: 'It could not keep itself warm in the cold' }, wrong: [X.fuel, X.off] },

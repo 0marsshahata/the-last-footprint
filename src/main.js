@@ -25,6 +25,7 @@ import { srcButton, initSourcePopover } from './sources.js';
 import { createLearn } from './learn.js';
 import { createAtlas } from './atlas.js';
 import { createGame } from './game.js';
+import { createBorn } from './born.js';
 import { ATLAS } from './content.js';
 import { drawCertificate } from './cert.js';
 import { buildExpedition } from './expedition.js';
@@ -70,6 +71,7 @@ const atlas = createAtlas({
     document.body.classList.remove('atlas-on'); audio.beep(1); requestAnimationFrame(() => $('#go-warp').focus({ preventScroll: true })); },
   onQuiz: (i, ok) => audio.beep(ok ? 2 : 0),
 });
+const born = createBorn({ getLang: () => S.lang });
 const game = createGame({
   getLang: () => S.lang,
   sound: (ok) => { if (ok) audio.beep(2); }, // no error sound for a wrong pick
@@ -589,7 +591,7 @@ $('#lang').addEventListener('click', () => {
   try { localStorage.setItem('tlf-lang', S.lang); } catch (e) {}
   applyLang(S.lang); renderTag(); if (S.started) prefetchVoices();
   opening.resize(S.lang); rebuildTitle(); renderCounter(); renderSiteStatus();
-  layoutGuide(); renderChips(); renderJourney(); explore.refresh(); finale.refresh(); learn.refresh(); atlas.refresh(); game.render(); witness.render(); causes.render(); dsn.refresh(); askSol.render(); renderGhostChips();
+  layoutGuide(); renderChips(); renderJourney(); explore.refresh(); finale.refresh(); learn.refresh(); atlas.refresh(); game.render(); born.render(); witness.render(); causes.render(); dsn.refresh(); askSol.render(); renderGhostChips();
   if ((S.stage === 'pick' || S.stage === 'ending' || S.stage === 'exp' || S.stage === 'edl') && guideUI.typing.key) guideSay(guideUI.typing.key, guideUI.typing.then);
   renderExpButton(); renderExpHUD(true); if (xp.step) setStep(xp.step);
   if (ui.bubble.classList.contains('show')) showLine(S.focus, S.line[S.focus]);

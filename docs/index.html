@@ -917,6 +917,22 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 .wg-err{margin:0;min-height:1em;font-size:13px;color:#ffc2a6}
 .wg-again{align-self:center;min-height:40px}
 @media (prefers-reduced-motion:reduce){.wg-opt{transition:none}}
+
+/* ---------- what year were you born? ---------- */
+.born{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-4px;text-align:center}
+.born-btn{align-self:center;min-height:34px;font-size:13.5px;color:#bff4ff;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+.born-form{display:flex;gap:8px;align-items:center}
+.born-form[hidden]{display:none}
+.born-form input{width:7.5em;min-height:42px;padding:0 12px;border-radius:12px;font-size:17px;text-align:center;color:var(--ink);background:rgba(0,0,0,.5);border:1px solid var(--line)}
+.born-form input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.born-go{min-height:42px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14.5px;color:#0c1418;background:linear-gradient(180deg,#bff4ff,#6fd9f5);transition:transform .14s ease-out}
+.born-go:active{transform:scale(.97)}
+.born-out{margin:0;max-width:30em;font-size:14px;line-height:1.6;color:var(--ink);text-shadow:0 1px 3px rgba(0,0,0,.95)}
+.born-out:empty{display:none}
+.born-out b{display:block;font-weight:600;color:#ffe2c8}
+.born-names{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.born-err{color:#ffd7ad}
+@media (min-width:601px) and (min-aspect-ratio:19/20){.born{align-items:flex-start;text-align:start}.born-btn{align-self:flex-start}}
 </style>
 </head>
 <body>
@@ -949,6 +965,15 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
         <span class="pulse" aria-hidden="true"></span>
         <span><span data-t="silentA">Spirit ساكت بقاله</span> <b id="c-days">0</b> <span data-t="silentB">يوم</span></span>
         <span id="c-clock" class="c-clock">00:00:00</span>
+      </div>
+      <div class="born">
+        <button type="button" id="born-btn" class="link-btn born-btn" aria-expanded="false" aria-controls="born-form" data-t="bornAsk">إنت اتولدت سنة كام؟</button>
+        <form id="born-form" class="born-form" hidden novalidate>
+          <label for="born-year" class="sr-only" data-t="bornLabel">سنة ميلادك</label>
+          <input id="born-year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" spellcheck="false" aria-describedby="born-out">
+          <button type="submit" class="born-go" data-t="bornGo">احسب</button>
+        </form>
+        <p id="born-out" class="born-out" aria-live="polite"></p>
       </div>
       <div id="atlas" class="atlas">
         <div class="home-tabs" role="tablist" aria-label="">
@@ -1158,7 +1183,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 <p id="credit" class="ui hall-ui" data-t="credit"></p>
 <div id="fps"></div>
 
-<script src="models/space-tex.js?v=988b8f2f9b90"></script>
-<script src="app.js?v=988b8f2f9b90"></script>
+<script src="models/space-tex.js?v=cc67c23b46dc"></script>
+<script src="app.js?v=cc67c23b46dc"></script>
 </body>
 </html>

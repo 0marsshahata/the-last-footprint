@@ -84,6 +84,8 @@ This is a small, self-selected group with no control group, so we read it as a f
 
 ## The Ghost Hardware Atlas (the first screen)
 
+Under the silence counter, **What year were you born?** counts how many of the nine machines were already silent before you were born and how many went silent that year (Eagle is never counted: the mirror beside it still answers). The year is never saved or sent.
+
 The site opens on two tabs. **The journey** is the door for children: Mars with its Start button, then the Moon and deep space, then **Play: why did they go silent?** (nine machines, one at a time: a short situation, one question, three big choices; a wrong pick is shown gently, the machine's silence clock starts, and the end gives a score out of 9 and a certificate; no timer, nothing stored). **For the curious** holds the data: the live Deep Space Network card, the Moon's laser mirrors and the “Why did they go silent?” board, plus all 105 sources.
 
 The journey is an atlas of machines people sent out and left behind, in three worlds. Each world is the same experience: a 3D globe or map lit as it is today, SOL the guide, three machines to wake with the Power Pulse, their stories (every line labelled **Fact** or **Story**, every Fact with a **Source**), Explore, the mission chain, a quiz and a certificate.

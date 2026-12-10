@@ -13,6 +13,8 @@ Built by **Team 3M** for **NASA Space Apps Challenge 2026 · Kafr El Sheikh**, c
 ▶ **Live site:** https://0marsshahata.github.io/the-last-footprint/
 English by default; Arabic is one tap away (the language button), or open https://0marsshahata.github.io/the-last-footprint/?lang=ar
 
+🎬 **30-second demo video:** https://drive.google.com/file/d/180Pk5kfNfo7NKqB3RRFmBGg8ggTrTucM/view (narrated by SOL, English captions; SOL's voice is AI-generated with Microsoft Azure TTS)
+
 ---
 
 ## For judges: see it in 3 minutes
@@ -21,8 +23,8 @@ English by default; Arabic is one tap away (the language button), or open https:
 |---|---|---|
 | 0:00 | Open the **[live site](https://0marsshahata.github.io/the-last-footprint/)** on a phone or laptop, tap the signal, choose **Mars → Instant Warp** | Mars lit by the Sun as it is *right now* (NASA Mars24 algorithm), a live “Spirit, silent for … days” counter |
 | 0:45 | Pick a landing site, **press and hold** to wake the rover, then open **Explore** | Each line is labelled **Fact** or **Story**; every Fact has a **Source** button to the NASA page |
-| 1:45 | Back on the home screen (**Start** button), choose **Moon** or **Deep space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
 | 1:15 | On the home screen, open the **For the curious** tab (or tap **See the data**): **Who is listening right now?**, then **Some still answer… in another language** and **Why did they go silent?** | Live from NASA's Deep Space Network: which dish is hearing which spacecraft now. Laser mirrors on the Moon still answering (163 times in the past year, ILRS), and Lunokhod 1, lost for 39 years. Nine machines classified by why they fell silent, with live silence clocks |
+| 1:45 | Back on the home screen (**Start** button), choose **Moon** or **Deep space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
 | 2:15 | **ⓘ → Science & data**, then **ⓘ → For teachers** | The NASA data behind every part, and the teacher tools (lesson plan, group link, anonymous class results) |
 | 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 167 checked items against 105 sources (92 from NASA/JPL); how the project sustains itself |
 

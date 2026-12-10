@@ -51,7 +51,7 @@ Works in **Arabic and English**, on phones, tablets and computers, and offline a
 - **Why did they go silent?** All nine machines in one board, grouped by cause: dust, cold, power, lost link, fuel, or left on purpose. Each has a live silence clock, the reason, and what the next mission took from it, each with its NASA source.
 - **Revival** (a tab in Explore): every documented try to wake each machine, with dates and numbers. Opportunity: more than 1,000 commands over about eight months, from June 2018 to February 2019. NEAR: one try, on 10 December 2002.
 - **Who is listening right now?** NASA's Deep Space Network, live. The same network once listened for Spirit; in 2011 NASA needed it to prepare for Curiosity and stopped trying to wake her.
-- **Ask SOL:** 20 questions children ask, each answered from NASA sources. Children can type their own; SOL finds the closest question it knows, or says it doesn't know yet. No live AI.
+- **Ask SOL:** 20 questions children ask, each answered from NASA sources. Children can type their own; SOL finds the closest question it knows, or says it doesn't know yet. The 20 answers are recorded in SOL's voice in both languages. No live AI.
 
 ## Testing with children (pilot kit)
 
@@ -80,7 +80,7 @@ This is a small, self-selected group with no control group, so we read it as a f
 - A **live rover tracker**: today’s position and last photo of Curiosity and Perseverance from NASA’s public data, next to the silent rovers.
 - Real **traverse maps** of each rover’s drive, more quizzes, and a short “today’s footprint” fact.
 - More machines in each world (for example Lunokhod on the Moon and Voyager in deep space).
-- **Ask SOL**: more questions, and recorded answers in SOL's voice.
+- **Ask SOL**: more questions.
 
 ## The Ghost Hardware Atlas (the first screen)
 

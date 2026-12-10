@@ -376,6 +376,7 @@ const STR = {
   teach3: { ar: '٥ دقايق: لعبة إنقاذ Spirit، و«من أثر لأثر»، واختبار «اتعلمت إيه؟» في الآخر.', en: '5 min: the “save Spirit” game, “From Footprint to Footprint” and the final “What did you learn?” quiz.' },
   teach4: { ar: 'دقيقتين: كل طالب يسيب أثره وياخد شهادته.', en: '2 min: each student leaves a footprint and gets a certificate.' },
   teachQ: { ar: 'أسئلة للنقاش:', en: 'Discussion questions:' },
+  bmPdf: { ar: 'نموذج العمل (PDF): مين بيدفع، والأثر بعدد الأطفال، والمبلغ المطلوب', en: 'Business model (PDF): who pays, the impact in children, and what we ask for' },
   teachPdf: { ar: 'حمّل دليل المدرس (PDF، صفحة عربي وصفحة إنجليزي)', en: 'Download the teacher guide (PDF, one page in Arabic, one in English)' },
   groupOn: { ar: 'كود المجموعة:', en: 'Group code:' },
   resTitle: { ar: 'نتايج مجموعتك', en: 'Your group’s results' },

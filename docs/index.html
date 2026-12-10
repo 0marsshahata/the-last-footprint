@@ -874,7 +874,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 .home-panel{display:flex;flex-direction:column;gap:10px}
 .home-panel[hidden]{display:none}
 .data-lead{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
-.data-all{align-self:flex-start;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+.data-all{display:inline-flex;align-items:center;align-self:flex-start;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
 @media (max-width:600px),(max-aspect-ratio:19/20){
   #hp-trip .atlas-head{display:none}
   .data-lead{padding:6px 2px;text-shadow:0 1px 3px rgba(0,0,0,.95)}
@@ -933,6 +933,28 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 .born-names{display:block;font-size:12.5px;color:var(--ink-2);margin-top:2px}
 .born-err{color:#ffd7ad}
 @media (min-width:601px) and (min-aspect-ratio:19/20){.born{align-items:flex-start;text-align:start}.born-btn{align-self:flex-start}}
+
+/* ---------- phone polish: header fade, solid cards over the planet, cause chips in the card, top bar fits 375 ---------- */
+.cz-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cz-top .cz-w{margin-inline-start:auto}
+.cz-list{margin-top:12px}
+@media (max-width:600px),(max-aspect-ratio:19/20){
+  .home-col{-webkit-mask-image:linear-gradient(180deg,transparent calc(58px + var(--safe-t)),rgba(0,0,0,.35) calc(84px + var(--safe-t)),#000 calc(122px + var(--safe-t)));mask-image:linear-gradient(180deg,transparent calc(58px + var(--safe-t)),rgba(0,0,0,.35) calc(84px + var(--safe-t)),#000 calc(122px + var(--safe-t)))}
+  .atlas-card,.atlas-card.story{background:rgba(16,9,7,.93)}
+  .atlas-card.ready{background:linear-gradient(180deg,rgba(26,44,52,.95),rgba(16,9,7,.95))}
+  .wg{background:linear-gradient(160deg,rgba(52,30,17,.96),rgba(16,9,7,.96))}
+  .wit-card{background:linear-gradient(135deg,rgba(24,40,50,.95),rgba(16,9,7,.95))}
+  .cz-card{background:linear-gradient(135deg,rgba(52,36,20,.95),rgba(16,9,7,.95))}
+  #hp-data .dsn,.home-tabs{background:rgba(16,9,7,.93)}
+}
+@media (max-width:400px){
+  #top{gap:4px;inset-inline:10px}
+  #top .chip-btn{height:36px;min-width:36px;padding:0 9px;font-size:13px}
+  #mute{width:36px}
+  #journey{height:36px;padding:0 5px}
+  #journey li{width:15px}
+  #journey li svg{width:13px;height:17px}
+}
 </style>
 </head>
 <body>
@@ -991,6 +1013,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
           <div id="dsn" class="dsn glass" hidden></div>
           <div class="atlas-extra"></div>
           <button type="button" class="link-btn data-all" id="data-all"></button>
+          <a class="link-btn data-all" id="data-bm" href="assets/business-model.pdf" target="_blank" rel="noopener" data-t="bmPdf"></a>
         </div>
       </div>
       <button id="atlas-back" class="link-btn atlas-back" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-t="atlasBack">أطلس الأجهزة المنسية</span></button>
@@ -1183,7 +1206,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 <p id="credit" class="ui hall-ui" data-t="credit"></p>
 <div id="fps"></div>
 
-<script src="models/space-tex.js?v=e30f2f7987cf"></script>
-<script src="app.js?v=e30f2f7987cf"></script>
+<script src="models/space-tex.js?v=78c8cf681144"></script>
+<script src="app.js?v=78c8cf681144"></script>
 </body>
 </html>

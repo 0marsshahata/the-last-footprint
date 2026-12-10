@@ -24,7 +24,7 @@ English by default; Arabic is one tap away (the language button), or open https:
 | 1:45 | Back on the home screen (**Start** button), choose **Moon** or **Deep space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
 | 1:15 | On the home screen, open the **For the curious** tab (or tap **See the data**): **Who is listening right now?**, then **Some still answer… in another language** and **Why did they go silent?** | Live from NASA's Deep Space Network: which dish is hearing which spacecraft now. Laser mirrors on the Moon still answering (163 times in the past year, ILRS), and Lunokhod 1, lost for 39 years. Nine machines classified by why they fell silent, with live silence clocks |
 | 2:15 | **ⓘ → Science & data**, then **ⓘ → For teachers** | The NASA data behind every part, and the teacher tools (lesson plan, group link, anonymous class results) |
-| 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 149 checked items against 105 sources (92 from NASA/JPL); how the project sustains itself |
+| 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 167 checked items against 105 sources (92 from NASA/JPL); how the project sustains itself |
 
 Works in **Arabic and English**, on phones, tablets and computers, and offline after the first visit. No sign-up, no names.
 
@@ -73,7 +73,7 @@ This is a small, self-selected group with no control group, so we read it as a f
 
 ## Business model (summary)
 
-**Free for every child. Paid for by institutions.** Schools buy a yearly package (hypothesis: **EGP 50 per student**, about the price of one month on other Egyptian learning platforms), plus workshops for clubs and science centres, and chapter or video sponsorships. Each paying school funds the same package for one public school. The site costs almost nothing to run (a static site on GitHub Pages, voices generated once). A natural partner is the **Egyptian Space Agency**, which runs school visits and a summer training for students aged 12–17; we have not contacted them yet. Full canvas, market numbers and sources: **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)**.
+**Every school that pays gives one public school the same package, free.** Free for every child, paid for by institutions: schools buy a yearly package (hypothesis: **EGP 50 per student**, about the price of one month on other Egyptian learning platforms), plus workshops for clubs and science centres, and chapter or video sponsorships. The site costs almost nothing to run (a static site on GitHub Pages, voices generated once). A natural partner is the **Egyptian Space Agency**, which runs school visits and a summer training for students aged 12–17; we have not contacted them yet. Year 1 (hypothesis): 20 schools and about 6,500 children, 3,000 of them in public schools; we ask for EGP 250,000 over 12 months. No school has said yes yet; the next step is one teacher and one school in Kafr El Sheikh. Full canvas, market numbers and sources: **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)**.
 
 ## What comes next
 

@@ -252,17 +252,15 @@ export function createCauses({ getLang, onWitness }) {
     dlg.querySelector('#cz-eye').textContent = T('czEye', L);
     dlg.querySelector('#cz-title').textContent = T('czTitle', L);
     dlg.querySelector('.close').setAttribute('aria-label', T('close', L));
-    const groups = Object.keys(CAUSES).map((k) => {
-      const ms = MACHINES.filter((m) => m.cause === k); if (!ms.length) return '';
-      const c = CAUSES[k];
-      return `<section class="cz-group"><h3><span class="cause" style="--cc:${c.c}">${c[L]}</span> <small>${dig(ms.length, L)}</small></h3>
-        <ul class="cz-list">${ms.map((m) => `<li class="cz-m"><div class="cz-top"><b translate="no">${m.name}</b><span class="cz-w">${W[m.world][L]}</span></div>
+    // one flat list, grouped by cause; each card carries its cause chip in its own header row
+    const order = Object.keys(CAUSES);
+    const ms = [...MACHINES].sort((a, b) => order.indexOf(a.cause) - order.indexOf(b.cause));
+    const groups = `<ul class="cz-list">${ms.map((m) => { const c = CAUSES[m.cause]; return `<li class="cz-m"><div class="cz-top"><b translate="no">${m.name}</b><span class="cause" style="--cc:${c.c}">${c[L]}</span><span class="cz-w">${W[m.world][L]}</span></div>
           <p class="verdict">${esc(m.verdict[L])}</p>
           ${counterHTML(m, L)}
           <p><span class="cz-k">${T('whySilent', L)}</span> ${esc(m.why[L])}</p>
           <p><span class="cz-k">${T('whatNext', L)}</span> ${esc(lessonText(m, L))}</p>
-          <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton([...m.whySrc, ...m.lessonSrc], L)}${m.still ? ` <button type="button" class="mini" data-act="witness">${T('witFromEagle', L)}</button>` : ''}</p></li>`).join('')}</ul></section>`;
-    }).join('');
+          <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton([...m.whySrc, ...m.lessonSrc], L)}${m.still ? ` <button type="button" class="mini" data-act="witness">${T('witFromEagle', L)}</button>` : ''}</p></li>`; }).join('')}</ul>`;
     body.innerHTML = `<p class="wit-lead">${T('czLead', L)}</p><div class="cz-legend">${Object.keys(CAUSES).map((k) => `<span class="cause" style="--cc:${CAUSES[k].c}">${CAUSES[k][L]} ${dig(MACHINES.filter((m) => m.cause === k).length, L)}</span>`).join('')}</div>${groups}`;
     startTicks(getLang);
   }

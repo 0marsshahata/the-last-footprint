@@ -7,7 +7,7 @@ An interactive 3D story for children aged 10–15. It is about NASA machines tha
 Built by **Team 3M** for **NASA Space Apps Challenge 2026 · Kafr El Sheikh**, challenge *“Abandoned but not Forgotten”*.
 
 - ▶ **Live site:** **https://0marsshahata.github.io/the-last-footprint/** (Arabic: add `?lang=ar`, or tap the language button)
-- 🎬 **30-second demo:** **[watch on Google Drive](https://drive.google.com/file/d/1Ju4Ciu15P0r6002ERUORS0hyIv_CKa2x/view)**, narrated by SOL, with English captions
+- 🎬 **30-second demo:** **[watch on Google Drive](https://drive.google.com/file/d/1lN9dLy5NN02eMcHjKl3HMYyerbz2_h8q/view)**, narrated by SOL, with English captions
 - 📄 **Business model:** **[PDF, 2 pages](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)**
 - 📁 **Project folder (Google Drive):** **[video, business model, teacher guide and a start-here page](https://drive.google.com/drive/folders/1IGPe1w2UlD_WINEickJtyJyPlMWBWfAc)**
 - ✅ **Fact check:** **[FACT-CHECK.md](FACT-CHECK.md)**, 167 checked items against 105 sources (92 from NASA/JPL)

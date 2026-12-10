@@ -286,16 +286,19 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
   });
 
   // ---------- About / sources / teachers / AI ----------
+  const TEAM = [['Mariam Belal', 'team1'], ['Malak Delewar', 'team2'], ['Jomana Mikhial', 'team3'], ['Omar Shahata', 'team4', true], ['Jomana Helmy', 'team5'], ['Safa Omar', 'team6']];
+  const ABOUT_TABS = ['project', 'team', 'science', 'teacher', 'sources', 'ai'];
   let aboutTab = 'project';
   function renderAbout() {
     const L = getLang();
-    const tabs = ['project', 'science', 'teacher', 'sources', 'ai'];
+    const tabs = ABOUT_TABS;
     const content = {
       project: `<p>${T('aboutP1', L)}</p><p>${T('aboutP2', L)}</p><ul>${['aboutL8', 'aboutL1', 'aboutL5', 'aboutL6', 'aboutL2', 'aboutL3', 'aboutL7', 'aboutL4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul><p><a class="btn pdf" href="assets/business-model.pdf" target="_blank" rel="noopener">${T('bmPdf', L)}</a></p><p class="team">${T('teamLine', L)}</p>`,
+      team: `<p>${T('teamIntro', L)}</p><ul class="sci crew">${TEAM.map(([n, k, lead]) => `<li><h4><bdi dir="ltr">${n}</bdi> <span class="by">${T(k + 'r', L)}${lead ? ' · ' + T('teamLead', L) : ''}</span></h4><p>${T(k, L)}</p></li>`).join('')}</ul>`,
       science: `<p>${T('sciIntro', L)}</p><ul class="sci">${SCIENCE.map((d) => `<li><h4>${esc(d.t[L])} <span class="by" dir="ltr">${esc(d.by)}</span></h4><p><span class="u">${T('sciUse', L)}</span> ${esc(d.use[L])}</p><ul class="sci-links" dir="ltr">${d.links.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></li>`).join('')}</ul><p class="sci-facts">${T('sciFacts', L)} <a href="https://github.com/0marsshahata/the-last-footprint/blob/main/FACT-CHECK.md" target="_blank" rel="noopener">${T('sciFactsLink', L)}</a></p><p class="small">${T('sciOther', L)}</p>`,
       teacher: `<p>${T('teachP1', L)}</p><ol>${['teach1', 'teach2', 'teach3', 'teach4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ol><p>${T('teachQ', L)}</p><ul>${['teachQ1', 'teachQ2', 'teachQ3', 'teachQ4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul><p><a class="btn pdf" href="assets/teacher-guide.pdf" target="_blank" rel="noopener" download>${T('teachPdf', L)}</a></p>${resultsHTML(L)}`,
       sources: `<ul class="src">${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="small">${T('factNote', L)}</p>`,
-      ai: `<p>${T('aiP1', L)}</p><ul>${['ai1', 'ai2', 'ai3', 'ai4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul>`,
+      ai: `<p>${T('aiP1', L)}</p><ul>${['ai1', 'ai1b', 'ai2', 'ai3', 'ai4'].map((k) => `<li>${T(k, L)}</li>`).join('')}</ul>`,
     };
     aboutBody.innerHTML = `<div class="tabs" role="tablist">${tabs.map((t) => `<button type="button" role="tab" id="tab-${t}" aria-controls="tabpanel" aria-selected="${t === aboutTab}" tabindex="${t === aboutTab ? 0 : -1}" data-tab="${t}">${T('tab_' + t, L)}</button>`).join('')}</div><div class="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby="tab-${aboutTab}" tabindex="0">${content[aboutTab]}</div>`;
   }
@@ -306,7 +309,7 @@ export function createExplore({ getLang, onBadge, audio, onClose, onLegacy, say,
   // arrow keys move between the tabs (WAI-ARIA tabs pattern)
   aboutBody.addEventListener('keydown', (e) => {
     if (!e.target.closest('[role=tab]') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-    const tabs = ['project', 'science', 'teacher', 'sources', 'ai']; const rtl = document.documentElement.dir === 'rtl';
+    const tabs = ABOUT_TABS; const rtl = document.documentElement.dir === 'rtl';
     const step = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
     aboutTab = tabs[(tabs.indexOf(aboutTab) + step + tabs.length) % tabs.length]; renderAbout();
     aboutBody.querySelector(`[data-tab="${aboutTab}"]`)?.focus(); e.preventDefault();

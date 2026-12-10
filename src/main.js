@@ -61,6 +61,7 @@ const dsn = createDSN({ getLang: () => S.lang });
 const causes = createCauses({ getLang: () => S.lang, onWitness: () => witness.open() });
 const atlas = createAtlas({
   onWitness: () => witness.open(),
+  onSources: () => explore.openScience(),
   onCauses: () => causes.open(),
   getLang: () => S.lang,
   onMars: () => {
@@ -1235,7 +1236,10 @@ const askSol = createAskSol({ getLang: () => S.lang,
   speak: (id, text) => speech.speak({ file: VOICE_FILES && ASK_FILES && id ? `audio/v/sol_ask_${id}_${S.lang}.mp3` : null, lang: S.lang, role: 'sol', text: ttsText(text, S.lang) }),
   stop: () => speech.stop() });
 $('#ask-btn').addEventListener('click', () => askSol.open());
-$('#challenge-data').addEventListener('click', () => explore.openScience());
+$('#challenge-data').addEventListener('click', () => {
+  document.body.classList.add('atlas-on'); atlas.showTab('data', true);
+  $('#ht-data').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 ui.statsBtn.addEventListener('click', () => { statsOpen = !statsOpen; setStats(statsOpen); });
 
 // "Source" buttons beside every Fact open one shared popover

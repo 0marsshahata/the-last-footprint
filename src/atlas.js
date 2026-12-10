@@ -7,11 +7,12 @@ import { WORLD, worldURL } from './worldid.js';
 import { T } from './ui.js';
 import { srcButton } from './sources.js';
 import { ILRS_TOTAL } from './witness.js';
+import { SOURCES } from './content.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const digits = (s, L) => (L === 'ar' ? String(s).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(s));
 
-export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz, onWitness, onCauses }) {
+export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz, onWitness, onCauses, onSources }) {
   const root = document.getElementById('atlas');
   const dlg = document.getElementById('atlas-dlg');
   const body = dlg.querySelector('.atlas-list');
@@ -30,6 +31,8 @@ export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz, onWitnes
     }).join('');
     root.querySelector('.atlas-extra').innerHTML = `<button type="button" class="wit-card" data-act="witness"><span class="wit-ico" aria-hidden="true"><i></i></span><span><b>${T('witCard', L)}</b><small>${T('witCardSub', L).replace('{n}', digits(ILRS_TOTAL, L))}</small></span></button>
       <button type="button" class="wit-card cz-card" data-act="causes"><span class="cz-ico" aria-hidden="true"><i></i><i></i><i></i></span><span><b>${T('czCard', L)}</b><small>${T('czCardSub', L)}</small></span></button>`;
+    root.querySelector('.home-tabs').setAttribute('aria-label', T('tabsLabel', L));
+    root.querySelector('#data-all').textContent = T('dataAll', L).replace('{n}', digits(SOURCES.length, L));
     root.querySelector('.atlas-credit').innerHTML = `${T('imgCredit', L)} NASA (Galileo · Viking · Dawn) ${srcButton(ATLAS.worlds.flatMap((w) => w.imgSrc), L)}`;
   }
 
@@ -123,9 +126,32 @@ export function createAtlas({ getLang, onMars, onOpen, onClose, onQuiz, onWitnes
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dlg.hidden && document.getElementById('srcpop')?.hidden !== false) { e.stopImmediatePropagation(); close(); } }, true);
 
   renderCards();
+  // two doors on the home screen: the journey (children) and the data (the curious)
+  const tabs = [...root.querySelectorAll('[role=tab]')];
+  function showTab(name, focus) {
+    tabs.forEach((t) => {
+      const on = t.id === 'ht-' + name;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus({ preventScroll: true });
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showTab(t.id.slice(3)));
+    t.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1, Home: -9, End: 9 }[e.key];
+      if (k == null) return;
+      e.preventDefault();
+      const rtl = document.documentElement.dir === 'rtl' && Math.abs(k) === 1 ? -1 : 1;
+      const j = Math.max(0, Math.min(tabs.length - 1, Math.abs(k) === 9 ? (k > 0 ? 9 : 0) : i + k * rtl));
+      showTab(tabs[j].id.slice(3), true);
+    });
+  });
+  root.querySelector('#data-all').addEventListener('click', () => onSources?.());
   return {
     open, close,
     get isOpen() { return !dlg.hidden; },
+    showTab,
     refresh() { renderCards(); if (!dlg.hidden) renderList(); },
   };
 }

@@ -864,6 +864,21 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
   .atlas-card:not(.ready) .ac-tag{grid-area:tag;position:static;justify-self:start}
   .ac-txt b{overflow-wrap:anywhere}
 }
+
+/* ---------- home tabs: the journey for children, the data for the curious ---------- */
+.home-tabs{scroll-margin-top:calc(70px + var(--safe-t));display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(9,5,4,.62);border:1px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.home-tabs [role=tab]{min-height:40px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink-2);transition:background .18s ease-out,color .18s ease-out}
+.home-tabs [role=tab][aria-selected=true]{color:#0c1418;background:linear-gradient(180deg,#e9fbff,#bff4ff)}
+.home-tabs [role=tab]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.home-tabs [role=tab][aria-selected=false]:hover{color:var(--ink);background:rgba(255,255,255,.06)}}
+.home-panel{display:flex;flex-direction:column;gap:10px}
+.home-panel[hidden]{display:none}
+.data-lead{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.data-all{align-self:flex-start;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+@media (max-width:600px),(max-aspect-ratio:19/20){
+  #hp-trip .atlas-head{display:none}
+  .data-lead{padding:6px 2px;text-shadow:0 1px 3px rgba(0,0,0,.95)}
+}
 </style>
 </head>
 <body>
@@ -898,11 +913,21 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
         <span id="c-clock" class="c-clock">00:00:00</span>
       </div>
       <div id="atlas" class="atlas">
-        <p class="atlas-head"><span class="eyebrow-sm" data-t="atlasEyebrow">أطلس الأجهزة المنسية</span><span class="atlas-lead" data-t="atlasLead">اختار هتستكشف فين</span></p>
-        <div class="atlas-cards"></div>
-        <div id="dsn" class="dsn glass" hidden></div>
-        <div class="atlas-extra"></div>
-        <p class="atlas-credit"></p>
+        <div class="home-tabs" role="tablist" aria-label="">
+          <button type="button" role="tab" id="ht-trip" aria-controls="hp-trip" aria-selected="true" data-t="tabTrip">الرحلة</button>
+          <button type="button" role="tab" id="ht-data" aria-controls="hp-data" aria-selected="false" tabindex="-1" data-t="tabData">للمهتمين</button>
+        </div>
+        <div id="hp-trip" class="home-panel" role="tabpanel" aria-labelledby="ht-trip">
+          <p class="atlas-head"><span class="eyebrow-sm" data-t="atlasEyebrow">أطلس الأجهزة المنسية</span><span class="atlas-lead" data-t="atlasLead">اختار هتستكشف فين</span></p>
+          <div class="atlas-cards"></div>
+          <p class="atlas-credit"></p>
+        </div>
+        <div id="hp-data" class="home-panel" role="tabpanel" aria-labelledby="ht-data" hidden>
+          <p class="data-lead" data-t="dataLead"></p>
+          <div id="dsn" class="dsn glass" hidden></div>
+          <div class="atlas-extra"></div>
+          <button type="button" class="link-btn data-all" id="data-all"></button>
+        </div>
       </div>
       <button id="atlas-back" class="link-btn atlas-back" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-t="atlasBack">أطلس الأجهزة المنسية</span></button>
       <div class="portals">
@@ -1094,7 +1119,7 @@ body.home-scrolled[data-stage=home] #top::before{opacity:1}
 <p id="credit" class="ui hall-ui" data-t="credit"></p>
 <div id="fps"></div>
 
-<script src="models/space-tex.js?v=5d0a4039fb97"></script>
-<script src="app.js?v=5d0a4039fb97"></script>
+<script src="models/space-tex.js?v=be91226fed98"></script>
+<script src="app.js?v=be91226fed98"></script>
 </body>
 </html>

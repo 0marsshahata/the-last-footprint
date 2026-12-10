@@ -21,8 +21,8 @@ English by default; Arabic is one tap away (the language button), or open https:
 |---|---|---|
 | 0:00 | Open the **[live site](https://0marsshahata.github.io/the-last-footprint/)** on a phone or laptop, tap the signal, choose **Mars → Instant Warp** | Mars lit by the Sun as it is *right now* (NASA Mars24 algorithm), a live “Spirit, silent for … days” counter |
 | 0:45 | Pick a landing site, **press and hold** to wake the rover, then open **Explore** | Each line is labelled **Fact** or **Story**; every Fact has a **Source** button to the NASA page |
-| 1:45 | Back on the home screen (**Start** button), choose **The Moon** or **Deeper in space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
-| 1:15 | On the home screen: **Who is listening right now?**, then **Some still answer… in another language** and **Why did they go silent?** | Live from NASA's Deep Space Network: which dish is hearing which spacecraft now. Laser mirrors on the Moon still answering (163 times in the past year, ILRS), and Lunokhod 1, lost for 39 years. Nine machines classified by why they fell silent, with live silence clocks |
+| 1:45 | Back on the home screen (**Start** button), choose **Moon** or **Deep space** | The same 3D experience in two more worlds: a Moon globe lit by today's phase, a map of the solar system, three machines to wake in each |
+| 1:15 | On the home screen, open the **For the curious** tab (or tap **See the data**): **Who is listening right now?**, then **Some still answer… in another language** and **Why did they go silent?** | Live from NASA's Deep Space Network: which dish is hearing which spacecraft now. Laser mirrors on the Moon still answering (163 times in the past year, ILRS), and Lunokhod 1, lost for 39 years. Nine machines classified by why they fell silent, with live silence clocks |
 | 2:15 | **ⓘ → Science & data**, then **ⓘ → For teachers** | The NASA data behind every part, and the teacher tools (lesson plan, group link, anonymous class results) |
 | 2:45 | Skim **[FACT-CHECK.md](FACT-CHECK.md)** and the **[business model (PDF)](https://0marsshahata.github.io/the-last-footprint/assets/business-model.pdf)** | 149 checked items against 105 sources (92 from NASA/JPL); how the project sustains itself |
 
@@ -40,7 +40,7 @@ Works in **Arabic and English**, on phones, tablets and computers, and offline a
 | **NASA NSSDCA** master catalog | Every machine in the Ghost Hardware Atlas (Viking, Phoenix, InSight, Apollo, Pioneer, Dawn, …) |
 | **NASA mission pages and JPL news** | Every date and number the rovers say; Apollo 17 facts (NASA history features) |
 | **NASA APOD / Lunar Reconnaissance Orbiter** (NASA/GSFC/ASU) | What the Apollo 11, 12 and 17 sites look like today, tracks included |
-| **NASA Deep Space Network Now** live feed (`eyes.nasa.gov/dsn/data/dsn.xml`) | “Who is listening right now?” on the home screen: dish, place, spacecraft, distance, signal time |
+| **NASA Deep Space Network Now** live feed (`eyes.nasa.gov/dsn/data/dsn.xml`) | “Who is listening right now?” in the home screen's **For the curious** tab: dish, place, spacecraft, distance, signal time |
 | **ILRS global report card** (NASA CDDIS), October 2026, Table L1 | How many times each laser mirror on the Moon answered in the past year |
 | **NASA and JPL end-of-mission releases** (Pathfinder, Spirit, Opportunity, Pioneer 10, NEAR, Dawn) | Why each machine went silent, and every try to wake it (Explore → Revival) |
 | **NASA Science, NASA History and JPL mission pages** for Surveyor 3, Apollo 11, 12 and 17, Pioneer 10, NEAR Shoemaker, Dawn, Artemis II and Psyche | Every fact the Moon and deep-space machines say |
@@ -84,7 +84,9 @@ This is a small, self-selected group with no control group, so we read it as a f
 
 ## The Ghost Hardware Atlas (the first screen)
 
-The site opens on an atlas of machines people sent out and left behind, in three worlds. Each world is the same experience: a 3D globe or map lit as it is today, SOL the guide, three machines to wake with the Power Pulse, their stories (every line labelled **Fact** or **Story**, every Fact with a **Source**), Explore, the mission chain, a quiz and a certificate.
+The site opens on two tabs. **The journey** is the door for children: Mars with its Start button, then the Moon and deep space. **For the curious** holds the data: the live Deep Space Network card, the Moon's laser mirrors and the “Why did they go silent?” board, plus all 105 sources.
+
+The journey is an atlas of machines people sent out and left behind, in three worlds. Each world is the same experience: a 3D globe or map lit as it is today, SOL the guide, three machines to wake with the Power Pulse, their stories (every line labelled **Fact** or **Story**, every Fact with a **Source**), Explore, the mission chain, a quiz and a certificate.
 
 - **Mars** — the full experience below, including the Immersive Expedition. On the landing-site globe, grey “ghost” pins also mark the other Mars machines that are still there: Viking 1 and 2, the Pathfinder lander, Phoenix, InSight and Ingenuity.
 - **The Moon** — a Moon globe lit by today's lunar phase, then the grey valley floor with Earth in the black sky. Wake **Surveyor 3** (the robot that dug the Moon's soil before people came, and the only robot ever visited by astronauts), **Eagle** (Apollo 11, the first humans, and the laser mirror still in use) and the **Apollo 17 rover** (the last human footprint, its tracks still visible from orbit). The chain runs to LRO and Artemis II (April 2026).

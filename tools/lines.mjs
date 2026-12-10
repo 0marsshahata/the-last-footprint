@@ -74,3 +74,10 @@ for (const [w, c] of [['moon', MOON], ['space', SPACE]]) for (const lang of ['ar
 }
 fs.writeFileSync('tools/voice_lines_worlds.json', JSON.stringify(worlds, null, 0));
 console.log('Moon + deep space:', worlds.length, 'lines,', worlds.reduce((a, b) => a + b.text.length, 0), 'chars');
+
+// Ask SOL: the 20 answers, in SOL's voice (sol_ask_<id>_<lang>)
+const { ASK } = await import('../src/asksol.js');
+const ask = [];
+for (const lang of ['ar', 'en']) for (const q of ASK) { const [voice, pitch, rate] = VOICE.sol[lang]; ask.push({ id: `sol_ask_${q.id}_${lang}`, lang, voice, pitch, rate, text: clean(q.a[lang], lang) }); }
+fs.writeFileSync('tools/voice_lines_ask.json', JSON.stringify(ask, null, 0));
+console.log('Ask SOL:', ask.length, 'lines,', ask.reduce((a, b) => a + b.text.length, 0), 'chars');

@@ -175,7 +175,7 @@ We are open about how we used AI tools:
 - Post-processing: bloom, colour grade, film grain.
 - Web Audio API for the sound design; pre-rendered Azure neural voices, with the browser's Web Speech API as a fallback.
 - Textures and the 3D model are embedded in small scripts, so the site also runs from a double-click (`file://`), with no internet.
-- Fast on slow connections: the rover model is meshopt-compressed (`models/MER.glb`, about 1 MB) and starts downloading at once; the voices (mono MP3, 5 MB in all) download quietly in the background in the order the story needs them and play from memory; the Earth texture for the Expedition is fetched while you explore.
+- Fast on slow connections: the rover model is meshopt-compressed (`models/MER.glb`, about 1 MB) and starts downloading at once; the voices (mono MP3, about 5 MB for the Mars story, 12.5 MB with the Moon, deep space and Ask SOL) download quietly in the background in the order the story needs them and play from memory; the Earth texture for the Expedition is fetched while you explore.
 - After the first visit a service worker (`sw.js`) keeps the site on the device, so it opens instantly and works offline; each new version replaces the old copy.
 
 ```

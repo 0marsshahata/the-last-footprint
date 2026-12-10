@@ -36,13 +36,13 @@ function distance(km, L) {
 // Arabic counts: 1 ساعة, 2 ساعتين, 3–10 ساعات, 11+ ساعة
 const arCount = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${dig(n, 'ar')} ${few}` : `${dig(n, 'ar')} ${many}`);
 function lightTime(sec, L) {
-  if (sec >= 3600) {
-    const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
-    if (L !== 'ar') return `${h} h ${m} min`;
+  if (sec >= 3570) { // round to whole minutes first, so 23 h 59.6 min reads 24 h, never "23 h 60 min"
+    const total = Math.round(sec / 60), h = Math.floor(total / 60), m = total % 60;
+    if (L !== 'ar') return m ? `${h} h ${m} min` : `${h} h`;
     const hs = arCount(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة');
     return m ? `${hs} و${arCount(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة')}` : hs;
   }
-  if (sec >= 90) { const m = Math.round(sec / 60); return L === 'ar' ? arCount(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : `${m} min`; }
+  if (sec >= 90) { const m = Math.round(sec / 60); /* under 59.5 min here */ return L === 'ar' ? arCount(m, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : `${m} min`; }
   return L === 'ar' ? `${dig(sec.toFixed(1), L)} ثانية` : `${sec.toFixed(1)} s`;
 }
 

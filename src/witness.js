@@ -120,6 +120,7 @@ const W = { mars: { ar: 'المريخ', en: 'Mars' }, moon: { ar: 'القمر', 
 
 export const MACHINES = [
   { id: 'sojourner', name: 'Sojourner', world: 'mars', silent: Date.UTC(1997, 8, 27), cause: 'comms',
+    verdict: { ar: 'كانت بتكلّم الأرض عن طريق المركبة اللي نزّلتها، ولما المركبة سكتت، سكتت معاها.', en: 'It talked to Earth through the lander that brought it. When the lander went quiet, so did it.' }, verdictSrc: 'whySrc',
     why: { ar: 'ماكانش ليها طريق للأرض غير المركبة اللي نزّلتها. بطارية المركبة خلصت ودرجة حرارتها وقعت، فالاتنين سكتوا مع بعض.', en: 'Its only way to Earth was the lander that brought it. The lander\'s battery ran down and it got too cold, so both fell silent together.' }, whySrc: ['mpfFact', 'mpfEnd'],
     lesson: { ar: 'الهبوط بأكياس الهوا رجع تاني مع Spirit وOpportunity، وتصميم العجل الست بقى أساس كل روفر بعدها.', en: 'Airbag landings came back for Spirit and Opportunity, and the six-wheel design became the basis of every rover since.' }, lessonSrc: ['mpfJpl', 'mpf25'],
     revive: [
@@ -128,6 +129,7 @@ export const MACHINES = [
       { date: { ar: 'مارس ١٩٩٨', en: 'March 1998' }, t: { ar: 'آخر محاولة. مفيش رد.', en: 'The last attempt. No answer.' }, src: ['mpfFact'] },
     ] },
   { id: 'spirit', name: 'Spirit', world: 'mars', silent: Date.UTC(2010, 2, 22), cause: 'cold',
+    verdict: { ar: 'علقت في رملة، ومقدرتش تدفّي نفسها في الشتا.', en: 'It got stuck in sand and could not keep itself warm through the winter.' }, verdictSrc: 'whySrc',
     why: { ar: 'عجلها غرز في رمل ناعم، فماقدرتش تميّل ألواحها للشمس في الشتا. الطاقة ماكفتش تشغّل الدفايات، والبرد غالبًا بوّظ أجزاء جواها.', en: 'Stuck in soft sand, it could not tilt its panels to the winter Sun. There was not enough power to run its heaters, and the cold probably damaged parts inside.' }, whySrc: ['spiritEnd', 'spiritStop'],
     lesson: { ar: 'السؤال كبر: مش بس «كان فيه مية؟» لكن «هل المريخ كان ممكن يعيش فيه كائنات؟».', en: 'The question grew: not just "was there water?" but "could Mars have supported life?"' }, lessonSrc: ['silica', 'twins20jpl'],
     revive: [
@@ -136,6 +138,7 @@ export const MACHINES = [
       { date: { ar: '٢٥ مايو ٢٠١١', en: '25 May 2011' }, t: { ar: 'آخر رسالة اتبعتت. مفيش رد.', en: 'The last message is sent. No answer.' }, src: ['spiritStop'] },
     ] },
   { id: 'opportunity', name: 'Opportunity', world: 'mars', silent: Date.UTC(2018, 5, 10), cause: 'dust',
+    verdict: { ar: 'عاصفة تراب غطّت السما، والشمس ماوصلتش لألواحها.', en: 'A dust storm filled the sky, and sunlight could not reach its panels.' }, verdictSrc: 'whySrc',
     why: { ar: 'عاصفة غبار غطّت المريخ كله وحجبت الشمس عن ألواحها، فالبطارية ماعرفتش تتشحن.', en: 'A dust storm that covered all of Mars blocked the Sun from its panels, so its battery could not recharge.' }, whySrc: ['oppEndNasa', 'twins'],
     lesson: { ar: 'Curiosity اللي جت بعدها شغالة ببطارية نووية، فنفس العاصفة دي ماكانتش خطر عليها.', en: 'Curiosity, which came next, runs on a nuclear-powered battery, so the same storm was no danger to it.' }, lessonSrc: ['jplStorm'],
     revive: [
@@ -145,20 +148,24 @@ export const MACHINES = [
       { date: { ar: '١٣ فبراير ٢٠١٩', en: '13 February 2019' }, t: { ar: 'ناسا أعلنت إن المهمة خلصت.', en: 'NASA declares the mission over.' }, src: ['oppEndNasa'] },
     ] },
   { id: 'surveyor3', name: 'Surveyor 3', world: 'moon', silent: Date.UTC(1967, 4, 4), cause: 'power',
+    verdict: { ar: 'كانت شغالة بنور الشمس، ولما ليل القمر جه سكتت ومارجعتش.', en: 'It ran on sunlight. When night came on the Moon, it went silent and never came back.' }, verdictSrc: 'whySrc',
     why: { ar: 'الليل جه على القمر، والألواح الشمسية مالقتش نور، فسكتت بعد يومين.', en: 'Night fell on the Moon, its solar panels found no light, and it went silent two days later.' }, whySrc: ['s3Nasa'],
     lesson: { ar: 'أثبتت إن تربة القمر بتشيل مركبة، فبقى فيه ثقة إن مركبة فيها بشر تقدر تنزل بأمان.', en: 'It showed the Moon\'s soil can hold a spacecraft, which gave confidence that a crewed lander could touch down safely.' }, lessonSrc: ['s3Nasa', 'nsS3'],
     revive: [
       { date: { ar: 'نوفمبر ١٩٦٩', en: 'November 1969' }, t: { ar: 'محدش صحّاها بالراديو… بس رواد Apollo 12 نزلوا على بعد حوالي ١٦٠ متر منها ومشيوا لحد عندها، ورجّعوا الكاميرا والجاروف الأرض.', en: 'Nobody woke it by radio… but the Apollo 12 crew landed about 160 m away, walked over, and took its camera and scoop back to Earth.' }, src: ['s3Apollo12'] },
     ] },
   { id: 'eagle', name: 'Eagle', world: 'moon', silent: null, still: true, cause: 'design',
+    verdict: { ar: 'هي نفسها مش بترد، لكن المراية اللي جنبها لسه بترجّع الليزر لحد النهارده.', en: 'It does not answer itself, but the mirror beside it still sends the laser back today.' }, verdictSrc: 'lessonSrc',
     why: { ar: 'النص الفوقاني استخدمه منصة إطلاق ورجع لـ Columbia، وده كان مخطط من الأول.', en: 'Its top half used it as a launch pad and flew back to Columbia, exactly as planned.' }, whySrc: ['a11Overview'],
     lesson: { ar: 'مراية الليزر اللي جنبه لسه بترد: اترصدت {n} مرة في آخر سنة.', en: 'The laser mirror beside it still answers: ranged {n} times in the past year.' }, lessonSrc: ['ilrsOct26', 'a11Laser'], lessonN: 'a11',
     revive: [] },
   { id: 'lrv', name: 'LRV', world: 'moon', silent: Date.UTC(1972, 11, 14, 22, 54), cause: 'design',
+    verdict: { ar: 'اتركنت هناك بالقصد عشان تصوّر الرواد وهما بيطيروا راجعين.', en: 'It was parked there on purpose to film the crew flying home.' }, verdictSrc: 'whySrc',
     why: { ar: 'اتركنت مخصوص على بعد حوالي ١٥٨ متر عشان كاميرتها تصوّر الإقلاع. الرحلة كانت مخططة ترجع بالرواد بس.', en: 'It was parked about 158 m away on purpose, so its camera could film the liftoff. The trip home was only ever for the crew.' }, whySrc: ['a17Home'],
     lesson: { ar: 'الصخور اللي اتجمعت بمساعدتها العلما لسه بيدرسوها لحد النهارده.', en: 'Scientists still study the rocks it helped collect.' }, lessonSrc: ['a17Mission', 'lrvNssdc'],
     revive: [] },
   { id: 'pioneer10', name: 'Pioneer 10', world: 'space', silent: Date.UTC(2003, 0, 23), cause: 'power',
+    verdict: { ar: 'مصدر طاقتها النووي ضعف، لحد ما صوتها بقى أوطى من إننا نسمعه.', en: 'Its nuclear power faded until its voice was too faint for us to hear.' }, verdictSrc: 'whySrc',
     why: { ar: 'مولّدها النووي ضعف مع السنين لحد ما إشارتها بقت أضعف من إننا نسمعها.', en: 'Its nuclear power source decayed over the years until its signal was too faint to hear.' }, whySrc: ['pioneerLast'],
     lesson: { ar: 'أثبتت إن مركبة تقدر تعدّي حزام الكويكبات، وفتحت الطريق للرحلات اللي بعدها لبرّه المجموعة الشمسية.', en: 'It proved a spacecraft could cross the asteroid belt and opened the way for later trips to the outer solar system.' }, lessonSrc: ['p10Nasa'],
     revive: [
@@ -167,6 +174,7 @@ export const MACHINES = [
       { date: { ar: '٣ لـ ٥ مارس ٢٠٠٦', en: '3–5 March 2006' }, t: { ar: 'آخر محاولة. ولا حتى أضعف نغمة رجعت.', en: 'A final attempt. Not even a faint carrier tone comes back.' }, src: ['pioneerLast'] },
     ] },
   { id: 'near', name: 'NEAR Shoemaker', world: 'space', silent: Date.UTC(2001, 1, 28), cause: 'cold',
+    verdict: { ar: 'نزلت على كويكب، وفضلت هناك في برد ١٧٣ درجة تحت الصفر.', en: 'It landed on an asteroid and stayed there, in cold of 173 degrees below zero.' }, verdictSrc: 'whySrc',
     why: { ar: 'قعدت على Eros في برد حوالي ١٧٣ درجة تحت الصفر.', en: 'It sat on Eros in cold of about 173 degrees below zero.' }, whySrc: ['nearNasa'],
     lesson: { ar: 'عرفنا إزاي نقرّب من جسم صغير جاذبيته ضعيفة ونلف حواليه وننزل عليه.', en: 'We learned how to approach, orbit and land on a small body with very weak gravity.' }, lessonSrc: ['nearNasa'],
     revive: [
@@ -174,6 +182,7 @@ export const MACHINES = [
       { date: { ar: '١٠ ديسمبر ٢٠٠٢', en: '10 December 2002' }, t: { ar: 'ناسا حاولت تصحّيها. المحاولة فشلت، والسبب غالبًا البرد.', en: 'NASA tries to wake it. The attempt fails, most likely because of the cold.' }, src: ['nearNasa'] },
     ] },
   { id: 'dawn', name: 'Dawn', world: 'space', silent: Date.UTC(2018, 9, 31), cause: 'fuel',
+    verdict: { ar: 'خلص الوقود اللي كانت بتتلفّت بيه، فماعدتش تقدر تبص ناحية الأرض.', en: 'It ran out of the fuel it used to turn, so it could no longer face Earth.' }, verdictSrc: 'whySrc',
     why: { ar: 'الوقود اللي بيوجّهها خلص، فماقدرتش توجّه الإريال للأرض.', en: 'It ran out of the fuel it used to point itself, so it could no longer aim its antenna at Earth.' }, whySrc: ['dawnJplEnd'],
     lesson: { ar: 'أثبتت إن الموتور الأيوني ياخد مركبة لأكتر من مكان في رحلة واحدة. ودلوقتي Psyche رايحة كويكب معدني بموتور كهربا شمسي.', en: 'It proved ion engines can take one spacecraft to several places. Psyche is now flying to a metal-rich asteroid on solar electric propulsion.' }, lessonSrc: ['dawnLegacy', 'psyche'],
     revive: [] },
@@ -191,6 +200,7 @@ export function silentFor(ms, L) {
   const days = L === 'ar' ? d.toLocaleString('ar-EG') : d.toLocaleString('en-US');
   return { days, clock: dig(`${hh}:${mm}:${ss}`, L) };
 }
+export const verdictSrc = (m) => m[m.verdictSrc];
 const mirrorN = (id) => { const m = ILRS.mirrors.find((x) => x.id === id); return m ? total(m) : 0; };
 const lessonText = (m, L) => m.lesson[L].replace('{n}', dig(m.lessonN ? mirrorN(m.lessonN) : '', L));
 
@@ -219,7 +229,7 @@ export function reviveHTML(id, L, getLang) {
       <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(s.src, L)}</p></li>`).join('')}</ol>`
     : `<p class="rv-none">${esc(NO_REVIVE[id][L])}</p><p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(NO_REVIVE[id].src, L)}</p>${NO_REVIVE[id].wit ? `<button type="button" class="primary" data-act="witness">${T('witFromEagle', L)}</button>` : ''}`;
   setTimeout(() => startTicks(getLang), 0);
-  return `<section class="ex-sec rv-head">${counterHTML(m, L)}</section>
+  return `<section class="ex-sec rv-head"><p class="verdict">${esc(m.verdict[L])}</p>${counterHTML(m, L)}</section>
     <section class="ex-sec"><h3><span class="cause" style="--cc:${c.c}">${c[L]}</span> ${T('whySilent', L)}</h3><p>${esc(m.why[L])}</p>
       <p class="src-line"><span class="pill">${T('factLabel', L)}</span> ${srcButton(m.whySrc, L)}</p></section>
     <section class="ex-sec"><h3>${T('whatNext', L)}</h3><p>${esc(lessonText(m, L))}</p>
@@ -247,6 +257,7 @@ export function createCauses({ getLang, onWitness }) {
       const c = CAUSES[k];
       return `<section class="cz-group"><h3><span class="cause" style="--cc:${c.c}">${c[L]}</span> <small>${dig(ms.length, L)}</small></h3>
         <ul class="cz-list">${ms.map((m) => `<li class="cz-m"><div class="cz-top"><b translate="no">${m.name}</b><span class="cz-w">${W[m.world][L]}</span></div>
+          <p class="verdict">${esc(m.verdict[L])}</p>
           ${counterHTML(m, L)}
           <p><span class="cz-k">${T('whySilent', L)}</span> ${esc(m.why[L])}</p>
           <p><span class="cz-k">${T('whatNext', L)}</span> ${esc(lessonText(m, L))}</p>

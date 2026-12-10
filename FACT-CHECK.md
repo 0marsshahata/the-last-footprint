@@ -317,6 +317,20 @@ Counts are the "Passes" cells of Table L1 in the ILRS report card for October 20
 | NEAR Shoemaker | 2001-02-28 | Cold | It sat on Eros in cold of about 173 degrees below zero. | We learned how to approach, orbit and land on a small body with very weak gravity. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/)<br>[NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
 | Dawn | 2018-10-31 | Fuel | It ran out of the fuel it used to point itself, so it could no longer aim its antenna at Earth. | It proved ion engines can take one spacecraft to several places. Psyche is now flying to a metal-rich asteroid on solar electric propulsion. | [NASA JPL — NASA’s Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end)<br>[NASA JPL — Legacy of NASA’s Dawn, near the end of its mission (Vesta 14 months)](https://www.jpl.nasa.gov/news/legacy-of-nasas-dawn-near-the-end-of-its-mission)<br>[NASA — Psyche mission overview (launched 13 Oct 2023, arrives July 2029)](https://science.nasa.gov/mission/psyche/mission-overview) |
 
+### One line for children, per machine
+
+| Machine | Line (English; the Arabic says the same) | Source |
+|---|---|---|
+| Sojourner | It talked to Earth through the lander that brought it. When the lander went quiet, so did it. | [JPL fact sheet — Mars Pathfinder (landing on 4 July 1997 in the Ares Vallis flood plain, carved by a catastrophic flood)](https://webarchive.library.unt.edu/web/20090813031850/http:/jpl.nasa.gov/news/fact_sheets/mpf.pdf)<br>[JPL — Mars Pathfinder winds down (last data on 27 Sep 1997, sol 83; rover worked 12 times its 7-day design life)](https://www.jpl.nasa.gov/news/mars-pathfinder-winds-down-after-phenomenal-mission/) |
+| Spirit | It got stuck in sand and could not keep itself warm through the winter. | [JPL — NASA’s Spirit Rover Completes Mission on Mars (last communication 22 March 2010)](https://www.jpl.nasa.gov/news/nasas-spirit-rover-completes-mission-on-mars)<br>[JPL — NASA concludes attempts to contact Mars rover Spirit (last transmission 25 May 2011; too cold without heaters)](https://www.jpl.nasa.gov/news/nasa-concludes-attempts-to-contact-mars-rover-spirit/) |
+| Opportunity | A dust storm filled the sky, and sunlight could not reach its panels. | [NASA — Record-setting Opportunity rover mission on Mars comes to end (more than a thousand commands to restore contact)](https://www.nasa.gov/press-release/nasas-record-setting-opportunity-rover-mission-on-mars-comes-to-end)<br>[NASA Science — Mars Exploration Rovers Spirit and Opportunity (Opportunity last communicated on 10 June 2018)](https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/) |
+| Surveyor 3 | It ran on sunlight. When night came on the Moon, it went silent and never came back. | [NASA Science — Surveyor 3 (bounced twice, last contact 4 May 1967)](https://science.nasa.gov/mission/surveyor-3) |
+| Eagle | It does not answer itself, but the mirror beside it still sends the laser back today. | [ILRS (NASA CDDIS) — Global report card, October 2026, Table L1: lunar laser ranging in the past year (1 Nov 2025 – 31 Oct 2026)](https://ilrs.cddis.eosdis.nasa.gov/network/system_performance/global_report_cards/monthly/2026/10/2026_10_Monthly_report_card.html)<br>[NASA JPL — The Apollo experiment that keeps on giving (laser reflectors)](https://www.jpl.nasa.gov/news/the-apollo-experiment-that-keeps-on-giving/) |
+| LRV | It was parked there on purpose to film the crew flying home. | [NASA — 50 Years Ago: Apollo 17 Heads Home to Earth](https://www.nasa.gov/feature/50-years-ago-apollo-17-heads-home-to-earth) |
+| Pioneer 10 | Its nuclear power faded until its voice was too faint for us to hear. | [NASA Science — Pioneer 10 sends last signal (and Pioneer 11, 1995)](https://science.nasa.gov/missions/pioneer/pioneer-10-sends-last-signal/) |
+| NEAR Shoemaker | It landed on an asteroid and stayed there, in cold of 173 degrees below zero. | [NASA Science — NEAR Shoemaker (first to orbit and land on an asteroid)](https://science.nasa.gov/mission/near-shoemaker/) |
+| Dawn | It ran out of the fuel it used to turn, so it could no longer face Earth. | [NASA JPL — NASA’s Dawn mission to asteroid belt comes to end (1 Nov 2018)](https://www.jpl.nasa.gov/news/nasas-dawn-mission-to-asteroid-belt-comes-to-end) |
+
 ## Tries to wake them
 
 | Machine | When | What happened | Checked against |
@@ -471,4 +485,4 @@ Counts are the "Passes" cells of Table L1 in the ILRS report card for October 20
 - [JPL — NASA encounters the perfect storm for science (Curiosity has a nuclear-powered battery)](https://www.jpl.nasa.gov/news/nasa-encounters-the-perfect-storm-for-science)
 - [NASA — Deep Space Network Now (live feed of every dish and spacecraft)](https://eyes.nasa.gov/dsn/dsn.html)
 
-_149 checked items, 105 sources._
+_158 checked items, 105 sources._
